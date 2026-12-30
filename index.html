@@ -4,8 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>확장 프로그램 개인정보처리방침 | Chrome Extension Privacy Policies</title>
-<meta name="description" content="Chrome 웹 스토어 확장 프로그램 ChatPack, YT Note, UnitPrice의 개인정보처리방침 목록입니다. 사용자 데이터를 수집하지 않습니다.">
+<title>무료 도구 &amp; 크롬 확장 허브 | Free Tools Hub</title>
+<meta name="description" content="직접 만든 무료 웹 도구(슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice)을 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
+<meta name="author" content="tjdgml1000">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구 &amp; 크롬 확장 허브">
+<meta property="og:title" content="무료 도구 &amp; 크롬 확장 허브">
+<meta property="og:description" content="무료 웹 도구 2종(슬립타임·트립스플릿)과 크롬 확장 3종(ChatPack·YT Note·UnitPrice)을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
+<meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무료 도구 &amp; 크롬 확장 허브">
+<meta name="twitter:description" content="무료 웹 도구 2종과 크롬 확장 3종을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
 <link rel="icon" href="data:,">
 <style>
 :root {
@@ -19,8 +31,14 @@
   --accent-soft: #e8effd;
   --on-accent: #ffffff;
   --code-bg: #f0f2f6;
-  --radius: 14px;
+  --radius: 16px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .05);
+  --shadow-hover: 0 2px 4px rgba(16, 24, 40, .06), 0 14px 34px rgba(16, 24, 40, .10);
+  --live-bg: #e3f5eb;
+  --live-ink: #0d6b3f;
+  --soon-bg: #fff1d6;
+  --soon-ink: #8a5200;
+  --thumb-bg: #e9edf3;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -35,24 +53,37 @@
     --on-accent: #0b1220;
     --code-bg: #1d242d;
     --shadow: none;
+    --shadow-hover: 0 0 0 1px var(--border);
+    --live-bg: #123524;
+    --live-ink: #7ee2b0;
+    --soon-bg: #3a2c10;
+    --soon-ink: #ffd98f;
+    --thumb-bg: #11161c;
   }
 }
-.accent-chatpack { --accent: #6d28d9; --accent-soft: #f0eafc; --on-accent: #ffffff; }
-.accent-ytnote { --accent: #c81e3a; --accent-soft: #fdecef; --on-accent: #ffffff; }
-.accent-unitprice { --accent: #047857; --accent-soft: #e6f6ef; --on-accent: #ffffff; }
+/* Per-tool accents */
+.t-sleeptime { --accent: #4338ca; --accent-soft: #e8e7fb; --on-accent: #ffffff; }
+.t-tripsplit { --accent: #0f766e; --accent-soft: #d9f5ef; --on-accent: #ffffff; }
+.t-chatpack  { --accent: #6d28d9; --accent-soft: #f0eafc; --on-accent: #ffffff; }
+.t-ytnote    { --accent: #c81e3a; --accent-soft: #fdecef; --on-accent: #ffffff; }
+.t-unitprice { --accent: #047857; --accent-soft: #e6f6ef; --on-accent: #ffffff; }
 @media (prefers-color-scheme: dark) {
-  .accent-chatpack { --accent: #c4b0ff; --accent-soft: #2a2145; --on-accent: #1b1236; }
-  .accent-ytnote { --accent: #ff93a6; --accent-soft: #3d1a22; --on-accent: #3a0d16; }
-  .accent-unitprice { --accent: #5fe0a8; --accent-soft: #103125; --on-accent: #04231a; }
+  .t-sleeptime { --accent: #a5b4fc; --accent-soft: #22264a; --on-accent: #141736; }
+  .t-tripsplit { --accent: #5eead4; --accent-soft: #103a35; --on-accent: #04231f; }
+  .t-chatpack  { --accent: #c4b0ff; --accent-soft: #2a2145; --on-accent: #1b1236; }
+  .t-ytnote    { --accent: #ff93a6; --accent-soft: #3d1a22; --on-accent: #3a0d16; }
+  .t-unitprice { --accent: #5fe0a8; --accent-soft: #103125; --on-accent: #04231a; }
 }
+
 *, *::before, *::after { box-sizing: border-box; }
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: 72px;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .tool-card, .policy-link, .btn { transition: none !important; }
 }
 body {
   margin: 0;
@@ -61,16 +92,17 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo",
     "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.72;
+  line-height: 1.7;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .wrap { width: 100%; max-width: 840px; margin: 0 auto; padding: 0 20px; }
 .wrap--wide { max-width: 1060px; }
 
+/* ---------- Header ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -82,9 +114,9 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 8px 16px;
   flex-wrap: wrap;
-  min-height: 58px;
+  min-height: 56px;
   padding-top: 8px;
   padding-bottom: 8px;
 }
@@ -109,294 +141,534 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: .82rem;
   font-weight: 800;
 }
-.header-note { color: var(--text-muted); font-size: .84rem; }
-.lang-nav { display: flex; gap: 6px; }
-.lang-nav a {
+.header-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.header-nav a {
   display: inline-block;
-  padding: 6px 13px;
+  padding: 5px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  font-size: .875rem;
+  font-size: .84rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
 }
-.lang-nav a:hover { border-color: var(--accent); color: var(--accent); }
+.header-nav a:hover { border-color: var(--accent); color: var(--accent); }
 
-main { padding-top: 26px; padding-bottom: 48px; }
-.crumbs { margin: 0 0 14px; font-size: .9rem; }
-.crumbs a { color: var(--text-muted); text-decoration: none; }
-.crumbs a:hover { color: var(--accent); text-decoration: underline; }
+main { padding-top: 28px; padding-bottom: 44px; }
 
-.doc-head {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px 24px 20px;
-  box-shadow: var(--shadow);
-}
+/* ---------- Hero ---------- */
+.hero { padding: 6px 0 6px; }
 .eyebrow {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: var(--accent);
   font-size: .76rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.5rem, 3.4vw, 1.95rem);
-  line-height: 1.3;
-  letter-spacing: -.02em;
-  word-break: keep-all;
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
-.lead { margin: 0 0 16px; color: var(--text-muted); font-size: .97rem; }
-.meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 22px;
+.hero-lead {
+  max-width: 62ch;
   margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-.meta div { min-width: 0; }
-.meta dt {
   color: var(--text-muted);
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
+  font-size: 1rem;
 }
-.meta dd { margin: 2px 0 0; font-size: .93rem; line-height: 1.5; overflow-wrap: anywhere; }
-.meta dd a { font-weight: 600; }
-
-.policy {
-  margin-top: 26px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 4px 24px 22px;
-  box-shadow: var(--shadow);
-}
-.policy + .policy { margin-top: 20px; }
-.lang-title {
+.hero-stats {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 0 2px;
-  font-size: 1.22rem;
-  line-height: 1.4;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.lang-title::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 22px;
-  border-radius: 4px;
-  background: var(--accent);
-}
-.policy h3 { margin: 24px 0 4px; font-size: 1.02rem; line-height: 1.5; }
-.policy h3 .num { color: var(--accent); margin-right: .4em; font-variant-numeric: tabular-nums; }
-.policy p { margin: 0 0 10px; }
-.policy ul { margin: 6px 0 12px; padding-left: 1.3em; }
-.policy li { margin: 5px 0; }
-.policy li::marker { color: var(--text-muted); }
-.policy strong { font-weight: 700; }
-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: .87em;
-  background: var(--code-bg);
-  padding: 1px 6px;
-  border-radius: 6px;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-}
-.table-wrap {
-  width: 100%;
-  margin: 8px 0 14px;
-  overflow-x: auto;
+.hero-stats li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 13px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: .83rem;
+  line-height: 1.5;
 }
-table { width: 100%; border-collapse: collapse; font-size: .94rem; line-height: 1.6; }
-th, td {
-  padding: 10px 12px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-th { background: var(--surface-2); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
-tr:last-child td { border-bottom: 0; }
-table.perms th:first-child { width: 34%; }
-.to-top { margin: 22px 0 0; text-align: right; font-size: .875rem; }
-.to-top a { color: var(--text-muted); text-decoration: none; }
-.to-top a:hover { color: var(--accent); text-decoration: underline; }
+.hero-stats strong { color: var(--text); font-size: .95rem; }
 
-.hero { padding: 14px 0 4px; }
-.hero .eyebrow { margin-bottom: 8px; }
-.hero h1 { font-size: clamp(1.7rem, 4.4vw, 2.35rem); margin-bottom: 10px; }
-.hero p { max-width: 62ch; margin: 0; color: var(--text-muted); }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
+/* ---------- Sections ---------- */
+.section { margin-top: 38px; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
-.card {
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 2.6vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.section-head p { margin: 0; color: var(--text-muted); font-size: .88rem; }
+
+/* ---------- Tool grid ---------- */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+.tool-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
+  overflow: hidden;
   box-shadow: var(--shadow);
+  transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
 }
-.mono {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 1.05rem;
+.tool-card--web { grid-column: span 3; }
+.tool-card--ext { grid-column: span 2; }
+.tool-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.thumb {
+  display: block;
+  background: var(--thumb-bg);
+  border-bottom: 1px solid var(--border);
+  line-height: 0;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tool-card--web .thumb img { aspect-ratio: 1200 / 630; object-fit: cover; }
+.tool-card--ext .thumb img { aspect-ratio: 1280 / 800; object-fit: cover; }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+  font-size: .78rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: .76rem;
   font-weight: 800;
-  letter-spacing: -.02em;
+  line-height: 1.6;
+  letter-spacing: .01em;
 }
-.card h2 { margin: 0 0 2px; font-size: 1.16rem; line-height: 1.4; }
-.card .sub { margin: 0 0 12px; color: var(--text-muted); font-size: .84rem; overflow-wrap: anywhere; }
-.card p { margin: 0 0 16px; color: var(--text-muted); font-size: .94rem; }
-.card .meta-line { margin: auto 0 12px; color: var(--text-muted); font-size: .8rem; }
-.card .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.badge--live { background: var(--live-bg); color: var(--live-ink); }
+.badge--live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge--soon { background: var(--soon-bg); color: var(--soon-ink); }
+.kind { color: var(--text-muted); font-weight: 600; }
+.tool-card h3 {
+  margin: 0 0 2px;
+  font-size: 1.22rem;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.tool-card h3 .ver {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .68em;
+  font-weight: 800;
+  vertical-align: .18em;
+  white-space: nowrap;
+}
+.sub {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: .84rem;
+}
+.desc {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: .93rem;
+  line-height: 1.68;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .75rem;
+  line-height: 1.6;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: auto;
+}
 .btn {
   display: inline-flex;
   align-items: center;
-  padding: 8px 15px;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 17px;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
   font-size: .88rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
   text-decoration: none;
+  transition: filter .15s ease;
 }
-.btn:hover { filter: brightness(1.06); text-decoration: none; }
-.lang-links { display: inline-flex; gap: 10px; font-size: .86rem; font-weight: 600; }
-.lang-links a { color: var(--text-muted); text-decoration: none; }
-.lang-links a:hover { color: var(--accent); text-decoration: underline; }
+.btn:hover { filter: brightness(1.07); text-decoration: none; }
+.link-sub {
+  color: var(--accent);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
+/* ---------- Privacy section ---------- */
+.privacy {
+  margin-top: 46px;
+  padding: 26px 24px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.privacy .eyebrow { margin-bottom: 4px; }
+.privacy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 3.2vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.privacy-lead {
+  max-width: 68ch;
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.policy-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.policy-link:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.policy-link .mono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.policy-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; }
+.policy-text strong { font-size: 1.04rem; font-weight: 800; }
+.policy-text span { color: var(--text-muted); font-size: .8rem; margin-top: 2px; }
+.policy-link .arrow {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.contact {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .92rem;
+}
+.contact a { font-weight: 700; }
+
+/* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 20px 0 34px;
+  padding: 22px 0 36px;
   color: var(--text-muted);
   font-size: .85rem;
 }
-.site-footer p { margin: 0 0 4px; }
+.site-footer p { margin: 0 0 6px; }
 .site-footer a { font-weight: 600; }
+.footer-tools { margin: 0 0 12px; font-size: .86rem; }
+.footer-tools a { color: var(--text); }
+.footer-sep { margin: 0 0.45em; opacity: .5; }
 .nowrap { white-space: nowrap; }
 
+/* ---------- Responsive ---------- */
+@media (max-width: 940px) {
+  .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool-card--web, .tool-card--ext { grid-column: span 1; }
+  .privacy-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
   main { padding-top: 20px; }
-  .doc-head { padding: 20px 18px 16px; }
-  .meta { grid-template-columns: 1fr; gap: 9px; }
-  .policy { padding: 2px 18px 18px; }
-  .lang-title { margin-top: 16px; }
-  th, td { padding: 9px 10px; }
-  table.perms, table.perms tbody, table.perms tr, table.perms td { display: block; width: 100%; }
-  table.perms thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  table.perms tr { border-bottom: 1px solid var(--border); padding: 8px 0; }
-  table.perms tr:last-child { border-bottom: 0; }
-  table.perms td { border: 0; padding: 6px 12px; }
-  table.perms td:first-child { padding-bottom: 0; font-weight: 700; }
-  .card { padding: 20px 18px; }
+  .tool-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tool-card--web, .tool-card--ext { grid-column: auto; }
+  .card-body { padding: 16px 16px 18px; }
+  .privacy { padding: 20px 16px 18px; }
+  .btn { flex: 1 1 auto; }
+  .header-nav a { padding: 4px 10px; font-size: .8rem; }
+}
+@media (max-width: 380px) {
+  .header-nav { display: none; }
 }
 @media print {
-  :root {
-    --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f4; --text: #111111;
-    --text-muted: #444444; --border: #cccccc; --shadow: none; --code-bg: #f2f2f2;
-  }
-  .site-header, .crumbs, .to-top, .site-footer { display: none; }
+  .site-header, .header-nav, .site-footer { display: none; }
   body { font-size: 11pt; }
-  main { padding: 0; }
-  .doc-head, .policy { border: 0; padding-left: 0; padding-right: 0; box-shadow: none; }
-  .policy { break-inside: auto; }
-  h1, h3, .lang-title { break-after: avoid; }
+  .tool-card, .privacy { box-shadow: none; break-inside: avoid; }
 }
 </style>
 </head>
-<body id="top" class="">
+<body id="top">
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P</span>Privacy Policies</a>
-    <span class="header-note">3 extensions</span>
+  <div class="wrap wrap--wide header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">T</span>무료 도구 &amp; 크롬 확장 허브</a>
+    <nav class="header-nav" aria-label="페이지 바로가기">
+      <a href="#tools">도구 5종</a>
+      <a href="#privacy">개인정보처리방침</a>
+    </nav>
   </div>
 </header>
+
 <main class="wrap wrap--wide">
-  <div class="hero">
-    <p class="eyebrow">Chrome Web Store · Privacy Policies</p>
-    <h1>확장 프로그램 개인정보처리방침</h1>
-    <p>Chrome 확장 프로그램 3종(ChatPack · YT Note · UnitPrice)의 개인정보처리방침입니다. 세 확장 모두 사용자 데이터를 수집하지 않으며 브라우저 안에서만 동작합니다. Each extension collects no personal data and runs entirely in your browser.</p>
-  </div>
+  <section class="hero" aria-labelledby="hub-title">
+    <p class="eyebrow">Free Tools · Chrome Extensions</p>
+    <h1 id="hub-title">직접 만든 무료 도구와 크롬 확장을 한곳에</h1>
+    <p class="hero-lead">수면 계산기, 여행 경비 정산, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 모두 무료이고 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
+    <ul class="hero-stats">
+      <li><strong>2</strong> 웹 도구 <span class="badge badge--live">라이브</span></li>
+      <li><strong>3</strong> 크롬 확장 <span class="badge badge--soon">스토어 출시 준비중</span></li>
+      <li><strong>0</strong> 광고·트래커</li>
+    </ul>
+  </section>
 
-  <div class="cards" id="policies">
-    <article class="card accent-chatpack">
-      <div class="mono" aria-hidden="true">CP</div>
-      <h2>ChatPack</h2>
-      <p class="sub">ChatPack – AI Chat Exporter &amp; Prompts</p>
-      <p>ChatGPT · Claude · Gemini 대화를 Markdown·PDF로 내보내고 프롬프트를 로컬에 보관하는 도구. 대화 내용은 기기 밖으로 나가지 않습니다.</p>
-      <p class="meta-line">v1.0.0 · 시행일 2026-12-30 · 한국어 / English</p>
-      <div class="links">
-        <a class="btn" href="chatpack.html">방침 보기 →</a>
-        <span class="lang-links"><a href="chatpack.html#ko">한국어</a><a href="chatpack.html#en">English</a></span>
-      </div>
-    </article>
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <div class="section-head">
+      <h2 id="tools-title">만든 도구 5종</h2>
+      <p>웹 도구는 바로 사용, 크롬 확장은 스토어 출시 준비중입니다.</p>
+    </div>
 
-    <article class="card accent-ytnote">
-      <div class="mono" aria-hidden="true">YT</div>
-      <h2>YT Note</h2>
-      <p class="sub">YT Note — 유튜브 자막·타임스탬프 노트<br>YT Note — YouTube Captions to Markdown Notes</p>
-      <p>유튜브 자막과 타임스탬프를 마크다운 노트로 정리. 자막은 사용자의 브라우저 안에서만 읽고 처리합니다.</p>
-      <p class="meta-line">v1.0.0 · 시행일 2026-12-30 · 한국어 / English</p>
-      <div class="links">
-        <a class="btn" href="yt-note.html">방침 보기 →</a>
-        <span class="lang-links"><a href="yt-note.html#ko">한국어</a><a href="yt-note.html#en">English</a></span>
-      </div>
-    </article>
+    <div class="tool-grid">
+      <!-- 슬립타임 (웹 도구 · 라이브) -->
+      <article class="tool-card tool-card--web t-sleeptime">
+        <a class="thumb" href="https://tjdgml1000.github.io/sleeptime/" tabindex="-1" aria-hidden="true">
+          <img src="hub/thumb-sleeptime.webp" width="600" height="315" alt="" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--live">라이브</span>
+            <span class="kind">웹 도구 · 무료</span>
+          </div>
+          <h3>슬립타임</h3>
+          <p class="sub">SleepTime — 90분 수면주기 계산기</p>
+          <p class="desc">지금 잠들면 몇 시에 일어나는지, 이때 일어나려면 몇 시에 자야 하는지 90분 주기와 입면 15분으로 계산해 주고, 추천 시간을 캘린더(.ics)로 저장합니다.</p>
+          <ul class="tags">
+            <li>수면주기 계산</li>
+            <li>.ics 캘린더 저장</li>
+            <li>한국어 / English</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="https://tjdgml1000.github.io/sleeptime/">바로 사용하기 →</a>
+          </div>
+        </div>
+      </article>
 
-    <article class="card accent-unitprice">
-      <div class="mono" aria-hidden="true">UP</div>
-      <h2>UnitPrice</h2>
-      <p class="sub">UnitPrice — 단위당 최저가 배지<br>UnitPrice — Real Unit Price Badge</p>
-      <p>쿠팡·알리익스프레스·아마존·네이버 스마트스토어 상품 가격 옆에 100ml당·100g당 등 단가 배지를 표시. 외부 서버 통신이 없습니다.</p>
-      <p class="meta-line">v1.0.0 · 시행일 2026-12-30 · 한국어 / English</p>
-      <div class="links">
-        <a class="btn" href="unitprice.html">방침 보기 →</a>
-        <span class="lang-links"><a href="unitprice.html#ko">한국어</a><a href="unitprice.html#en">English</a></span>
-      </div>
-    </article>
-  </div>
+      <!-- 트립스플릿 v1.1 (웹 도구 · 라이브) -->
+      <article class="tool-card tool-card--web t-tripsplit">
+        <a class="thumb" href="https://tjdgml1000.github.io/tripsplit/" tabindex="-1" aria-hidden="true">
+          <img src="hub/thumb-tripsplit.webp" width="600" height="315" alt="" loading="lazy" decoding="async">
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--live">라이브</span>
+            <span class="kind">웹 도구 · 무료</span>
+          </div>
+          <h3>트립스플릿 <span class="ver">v1.1</span></h3>
+          <p class="sub">TripSplit — 일본 여행 환전 정산 · 해외여행 더치페이 최소송금</p>
+          <p class="desc">엔화·달러 등 6개 통화로 낸 여행 경비를 원화로 환산해 1인 부담과 최소 송금 횟수(최대 n−1건)의 정산안을 만들고, 결과 링크·텍스트로 공유합니다.</p>
+          <ul class="tags">
+            <li>6개 통화 환산</li>
+            <li>최소송금 정산</li>
+            <li>링크·텍스트 공유</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="https://tjdgml1000.github.io/tripsplit/">바로 사용하기 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ChatPack (크롬 확장 · 출시 준비중) -->
+      <article class="tool-card tool-card--ext t-chatpack">
+        <div class="thumb">
+          <img src="hub/thumb-chatpack.webp" width="640" height="400" alt="ChatPack — ChatGPT·Claude·Gemini 대화를 마크다운·PDF로 내보내는 팝업 미리보기" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--soon">스토어 출시 준비중</span>
+            <span class="kind">크롬 확장 · MV3</span>
+          </div>
+          <h3>ChatPack</h3>
+          <p class="sub">AI Chat Exporter &amp; Prompts</p>
+          <p class="desc">ChatGPT · Claude · Gemini 대화를 표·코드블록까지 살린 Markdown이나 인쇄용 PDF로 내보내고, 자주 쓰는 프롬프트를 로컬에 보관합니다.</p>
+          <ul class="tags">
+            <li>Markdown·PDF</li>
+            <li>프롬프트 보관</li>
+            <li>서버 없음</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="chatpack.html">개인정보처리방침 →</a>
+            <a class="link-sub" href="02-ai-chat-exporter/store/screenshots/01-hero-ko-light.png" target="_blank" rel="noopener">스크린샷 보기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- YT Note (크롬 확장 · 출시 준비중) -->
+      <article class="tool-card tool-card--ext t-ytnote">
+        <div class="thumb">
+          <img src="hub/thumb-ytnote.webp" width="640" height="400" alt="YT Note — 유튜브 자막을 타임스탬프 마크다운 노트로 정리하는 팝업 미리보기" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--soon">스토어 출시 준비중</span>
+            <span class="kind">크롬 확장 · MV3</span>
+          </div>
+          <h3>YT Note</h3>
+          <p class="sub">유튜브 자막·타임스탬프 노트</p>
+          <p class="desc">유튜브 자막을 [분:초] 타임스탬프가 붙은 마크다운 노트로 정리해 복사·저장합니다. AI 요약용 프롬프트 헤더와 글자·단어·예상 읽기 시간 통계도 함께 줍니다.</p>
+          <ul class="tags">
+            <li>타임스탬프 노트</li>
+            <li>AI 프롬프트</li>
+            <li>.md 저장</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="yt-note.html">개인정보처리방침 →</a>
+            <a class="link-sub" href="01-yt-transcript-note/store/screenshots/01-hero-ko-light.png" target="_blank" rel="noopener">스크린샷 보기</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- UnitPrice (크롬 확장 · 출시 준비중) -->
+      <article class="tool-card tool-card--ext t-unitprice">
+        <div class="thumb">
+          <img src="hub/thumb-unitprice.webp" width="640" height="400" alt="UnitPrice — 쿠팡·알리익스프레스·아마존·네이버 스마트스토어 가격 옆에 단위당 가격 배지를 붙이는 미리보기" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--soon">스토어 출시 준비중</span>
+            <span class="kind">크롬 확장 · MV3</span>
+          </div>
+          <h3>UnitPrice</h3>
+          <p class="sub">단위당 최저가 배지</p>
+          <p class="desc">쿠팡 · 알리익스프레스 · 아마존 · 네이버 스마트스토어 상품 가격 옆에 100ml당·100g당·1개당 단가 배지를 자동으로 표시합니다. 외부 서버 통신이 없습니다.</p>
+          <ul class="tags">
+            <li>100ml·100g·1개당</li>
+            <li>4개 사이트</li>
+            <li>100% 로컬</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="unitprice.html">개인정보처리방침 →</a>
+            <a class="link-sub" href="03-unit-price-badge/store/screenshots/01-price-badges-ko.png" target="_blank" rel="noopener">스크린샷 보기</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <p class="eyebrow">Privacy Policies · 한국어 / English</p>
+    <h2 id="privacy-title">개인정보처리방침</h2>
+    <p class="privacy-lead">Chrome 확장 프로그램 3종은 사용자 데이터를 수집·전송하지 않으며 브라우저 안에서만 동작합니다. 각 확장의 개인정보처리방침을 아래에서 확인하세요. Each extension collects no personal data and runs entirely in your browser.</p>
+    <div class="privacy-grid">
+      <a class="policy-link t-chatpack" href="chatpack.html">
+        <span class="mono" aria-hidden="true">CP</span>
+        <span class="policy-text"><strong>ChatPack</strong><span>개인정보처리방침 보기</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="policy-link t-ytnote" href="yt-note.html">
+        <span class="mono" aria-hidden="true">YT</span>
+        <span class="policy-text"><strong>YT Note</strong><span>개인정보처리방침 보기</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="policy-link t-unitprice" href="unitprice.html">
+        <span class="mono" aria-hidden="true">UP</span>
+        <span class="policy-text"><strong>UnitPrice</strong><span>개인정보처리방침 보기</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="contact">문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
+  </section>
 </main>
+
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
+    <nav class="footer-tools" aria-label="다른 무료 도구">
+      <span>다른 무료 도구:</span>
+      <a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a>
+    </nav>
     <p>문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
-    <p><a href="index.html">확장 프로그램 3종 개인정보처리방침 목록</a> · <span class="nowrap">시행일 2026-12-30</span> · <span class="nowrap">v1.0.0</span></p>
+    <p><a href="./">무료 도구 &amp; 크롬 확장 허브</a> · <a href="chatpack.html">ChatPack 방침</a> · <a href="yt-note.html">YT Note 방침</a> · <a href="unitprice.html">UnitPrice 방침</a> · <span class="nowrap">시행일 2026-12-30</span> · <span class="nowrap">v1.0.0</span></p>
   </div>
 </footer>
 </body>

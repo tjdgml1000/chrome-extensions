@@ -1,10 +1,12 @@
-# Chrome Extensions — YT Note · ChatPack · UnitPrice
+# Chrome Extensions — 무료 도구 & 크롬 확장 허브
 
-Chrome 웹 스토어용 확장 프로그램 3종의 소스와 스토어 등록 자료, 개인정보처리방침 페이지를 담은 저장소입니다. 세 확장 모두 사용자 데이터를 수집·전송하지 않으며 브라우저 로컬에서만 동작합니다.
+무료 웹 도구 2종(**슬립타임** · **트립스플릿 v1.1**)과 Chrome 웹 스토어용 확장 프로그램 3종(**ChatPack** · **YT Note** · **UnitPrice**)을 한곳에 모은 허브 페이지와, 확장 3종의 소스·스토어 등록 자료·개인정보처리방침 페이지를 담은 저장소입니다. 세 확장 모두 사용자 데이터를 수집·전송하지 않으며 브라우저 로컬에서만 동작합니다.
 
-## 개인정보처리방침 (GitHub Pages)
+## 무료 도구 허브 (GitHub Pages)
 
 - 허브: https://tjdgml1000.github.io/chrome-extensions/
+- 슬립타임 (수면주기 계산기): https://tjdgml1000.github.io/sleeptime/
+- 트립스플릿 v1.1 (일본 여행 환전 정산): https://tjdgml1000.github.io/tripsplit/
 - **YT Note** — https://tjdgml1000.github.io/chrome-extensions/yt-note.html
 - **ChatPack** — https://tjdgml1000.github.io/chrome-extensions/chatpack.html
 - **UnitPrice** — https://tjdgml1000.github.io/chrome-extensions/unitprice.html
@@ -25,7 +27,9 @@ Chrome 웹 스토어용 확장 프로그램 3종의 소스와 스토어 등록 �
 
 ```text
 .
-├── index.html · chatpack.html · yt-note.html · unitprice.html   # 개인정보처리방침 정적 페이지 (GitHub Pages 루트)
+├── index.html                # 무료 도구 & 크롬 확장 허브 (단일 HTML + 인라인 CSS, 외부 요청 0)
+├── hub/                      # 허브 카드용 스크린샷 썸네일 5종 (WebP, 저장소 내 원본에서 축소)
+├── chatpack.html · yt-note.html · unitprice.html   # 개인정보처리방침 정적 페이지 (GitHub Pages 루트)
 ├── 01-yt-transcript-note/    # YT Note 확장 소스 · README · PRIVACY.md · store/
 ├── 02-ai-chat-exporter/      # ChatPack 확장 소스 · README · PRIVACY.md · store/
 ├── 03-unit-price-badge/      # UnitPrice 확장 소스 · README · PRIVACY.md · store/
