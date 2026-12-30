@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Note</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon" width="30" height="30">
+        <div class="brand-text">
+          <span class="brand-name">YT Note</span>
+          <span class="brand-sub" data-i18n="tagline">유튜브 자막 → 마크다운 노트</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="langToggle" class="chip-btn" data-i18n-title="langToggleTitle" data-i18n-aria="langToggleTitle">EN</button>
+        <button type="button" id="themeToggle" class="chip-btn icon" data-i18n-title="theme_system" data-i18n-aria="themeToggleTitle">🖥</button>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner" hidden data-i18n="demoBanner">데모 미리보기</div>
+
+    <main>
+      <section id="viewLoading" class="state-card" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2 data-i18n="loading">영상에서 자막을 추출하는 중…</h2>
+        <p data-i18n="loadingDetail">자막 트랙을 확인하고 있어요</p>
+      </section>
+
+      <section id="viewEmpty" class="state-card" hidden>
+        <div id="emptyIcon" class="state-icon" aria-hidden="true">💬</div>
+        <h2 id="emptyTitle"></h2>
+        <p id="emptyDesc"></p>
+        <p id="emptyDetail" class="empty-detail" hidden></p>
+        <button type="button" id="retryBtn" class="btn secondary" data-i18n="retry" hidden>다시 시도</button>
+      </section>
+
+      <section id="viewReady" hidden>
+        <div class="card video-card">
+          <span id="sourceBadge" class="badge" data-source="manual">수동 자막</span>
+          <h1 id="videoTitle" class="video-title"></h1>
+          <div class="video-meta">
+            <span id="videoChannel"></span>
+            <span class="dot" id="metaDot" aria-hidden="true">·</span>
+            <span id="videoDuration"></span>
+          </div>
+          <div id="trackRow" class="track-row" hidden>
+            <label for="trackSelect" data-i18n="tracksLabel">자막 언어</label>
+            <select id="trackSelect"></select>
+          </div>
+        </div>
+
+        <div class="card options-card">
+          <div class="card-label" data-i18n="optionsTitle">내보내기 옵션</div>
+          <label class="switch-row">
+            <span class="switch-text">
+              <span class="switch-title" data-i18n="timestampsLabel">타임스탬프 포함</span>
+              <small data-i18n="timestampsHint">각 줄 앞에 [분:초] 표시</small>
+            </span>
+            <input type="checkbox" id="optTimestamps" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="switch-row">
+            <span class="switch-text">
+              <span class="switch-title" data-i18n="promptLabel">AI 요약 프롬프트 헤더</span>
+              <small data-i18n="promptHint">ChatGPT·Claude에 붙여넣을 요약 지시문 추가</small>
+            </span>
+            <input type="checkbox" id="optPrompt" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="stats-row" role="group">
+          <div class="stat"><strong id="statChars">0</strong><span data-i18n="statChars">글자</span></div>
+          <div class="stat"><strong id="statWords">0</strong><span data-i18n="statWords">단어</span></div>
+          <div class="stat"><strong id="statLines">0</strong><span data-i18n="statLines">줄</span></div>
+          <div class="stat"><strong id="statRead">0초</strong><span data-i18n="statRead">읽는 시간</span></div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-head">
+            <span data-i18n="previewLabel">미리보기 (Markdown)</span>
+            <button type="button" id="refreshBtn" class="link-btn" data-i18n-title="refreshBtn" data-i18n-aria="refreshBtn">↻</button>
+          </div>
+          <pre id="preview" class="preview" tabindex="0"></pre>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="copyBtn" class="btn primary" data-i18n="copyBtn">Markdown 복사</button>
+          <button type="button" id="downloadBtn" class="btn secondary" data-i18n="downloadBtn">.md 다운로드</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card pro-card" id="proCard">
+      <div class="pro-head">
+        <span class="pro-badge">PRO</span>
+        <span class="pro-title" data-i18n="proTitle">Pro 기능 미리보기</span>
+        <span class="pro-soon" data-i18n="proDesc">출시 예정 — 지금은 모든 기능을 무료로 써 볼 수 있어요.</span>
+      </div>
+      <div class="pro-grid">
+        <button type="button" class="pro-item" data-feature="batch"><span class="pro-ico" aria-hidden="true">📚</span><span data-i18n="pro_batch">재생목록 일괄 내보내기</span><span class="pro-lock" aria-hidden="true">🔒</span></button>
+        <button type="button" class="pro-item" data-feature="notion"><span class="pro-ico" aria-hidden="true">🗂️</span><span data-i18n="pro_notion">Notion 페이지로 내보내기</span><span class="pro-lock" aria-hidden="true">🔒</span></button>
+        <button type="button" class="pro-item" data-feature="ai"><span class="pro-ico" aria-hidden="true">✨</span><span data-i18n="pro_ai">AI 요약 원클릭 전송</span><span class="pro-lock" aria-hidden="true">🔒</span></button>
+        <button type="button" class="pro-item" data-feature="obsidian"><span class="pro-ico" aria-hidden="true">💎</span><span data-i18n="pro_obsidian">Obsidian 볼트 자동 저장</span><span class="pro-lock" aria-hidden="true">🔒</span></button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="lib/core.js"></script>
+  <script src="lib/i18n.js"></script>
+  <script src="config.js"></script>
+  <script src="demo.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

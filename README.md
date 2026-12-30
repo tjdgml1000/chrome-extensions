@@ -1,0 +1,44 @@
+# Chrome Extensions — YT Note · ChatPack · UnitPrice
+
+Chrome 웹 스토어용 확장 프로그램 3종의 소스와 스토어 등록 자료, 개인정보처리방침 페이지를 담은 저장소입니다. 세 확장 모두 사용자 데이터를 수집·전송하지 않으며 브라우저 로컬에서만 동작합니다.
+
+## 개인정보처리방침 (GitHub Pages)
+
+- 허브: https://tjdgml1000.github.io/chrome-extensions/
+- **YT Note** — https://tjdgml1000.github.io/chrome-extensions/yt-note.html
+- **ChatPack** — https://tjdgml1000.github.io/chrome-extensions/chatpack.html
+- **UnitPrice** — https://tjdgml1000.github.io/chrome-extensions/unitprice.html
+
+문의: tjdgml1000@gmail.com
+
+## 확장 프로그램
+
+| 확장 | 폴더 | 패키지 | 설명 |
+|---|---|---|---|
+| **YT Note** — 유튜브 자막·타임스탬프 노트 | `01-yt-transcript-note/` | `dist/yt-note-v1.0.0.zip` | 유튜브 자막을 [분:초] 타임스탬프 마크다운 노트로 정리·복사·저장 |
+| **ChatPack** – AI Chat Exporter & Prompts | `02-ai-chat-exporter/` | `dist/chatpack-v1.0.0.zip` | ChatGPT·Claude·Gemini 대화를 Markdown·인쇄용 PDF로 내보내기 |
+| **UnitPrice** — 단위당 최저가 배지 | `03-unit-price-badge/` | `dist/unitprice-v1.0.0.zip` | 쿠팡·알리익스프레스·아마존·네이버 스마트스토어 상품에 단위당 가격 배지 표시 |
+
+각 폴더에는 Manifest V3 확장 소스, `README.md`, `PRIVACY.md`, 스토어용 아이콘·스크린샷(`store/`)이 들어 있습니다.
+
+## 파일 구조
+
+```text
+.
+├── index.html · chatpack.html · yt-note.html · unitprice.html   # 개인정보처리방침 정적 페이지 (GitHub Pages 루트)
+├── 01-yt-transcript-note/    # YT Note 확장 소스 · README · PRIVACY.md · store/
+├── 02-ai-chat-exporter/      # ChatPack 확장 소스 · README · PRIVACY.md · store/
+├── 03-unit-price-badge/      # UnitPrice 확장 소스 · README · PRIVACY.md · store/
+├── dist/                     # Chrome 웹 스토어 업로드용 ZIP 3종 (런타임 파일만 포함)
+├── STORE_LAUNCH_GUIDE.md     # 스토어 등록 문안 · 권한 사유 · 제출 체크리스트
+└── .nojekyll                 # GitHub Pages에서 Jekyll 처리 생략
+```
+
+## 로컬에서 확장 로드
+
+1. Chrome 주소창에 `chrome://extensions` 입력 → 우측 상단 **개발자 모드** 켜기
+2. **압축해제된 확장 프로그램을 로드** → 각 확장 폴더(`01-…`, `02-…`, `03-…`) 선택
+
+## 배포
+
+개인정보처리방침 페이지는 GitHub Pages(`main` 브랜치 루트)로 서비스됩니다. 확장을 수정했다면 각 폴더의 `README.md`와 `STORE_LAUNCH_GUIDE.md`를 참고해 `dist/*.zip`을 다시 패키징한 뒤 함께 push하세요.

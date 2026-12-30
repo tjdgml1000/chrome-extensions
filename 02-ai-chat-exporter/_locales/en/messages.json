@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "ChatPack – AI Chat Exporter & Prompts",
+    "description": "Extension name shown in Chrome and the Web Store (max 45 chars for the store title)."
+  },
+  "extensionDescription": {
+    "message": "Export ChatGPT, Claude & Gemini chats to clean Markdown or print-ready PDF. Local prompt drawer. 100% private.",
+    "description": "Short description shown in chrome://extensions and the Web Store (max 132 chars)."
+  }
+}

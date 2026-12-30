@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "UnitPrice — 단위당 최저가 배지",
+  "short_name": "UnitPrice",
+  "version": "1.0.0",
+  "description": "상품 가격 옆에 100ml당·100g당·10매당·1개당 진짜 단가를 자동 표시. 쿠팡·알리익스프레스·아마존·네이버 스마트스토어 지원. 외부 서버 없음.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "UnitPrice — 단위당 최저가 배지",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.coupang.com/*",
+        "https://*.aliexpress.com/*",
+        "https://*.amazon.com/*",
+        "https://smartstore.naver.com/*"
+      ],
+      "js": ["unit-parser.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

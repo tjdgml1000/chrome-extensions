@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YT Note — 유튜브 자막·타임스탬프 노트",
+    "description": "확장 프로그램 이름 (Chrome Web Store 제목과 동일)"
+  },
+  "extDesc": {
+    "message": "유튜브 자막과 타임스탬프를 마크다운 노트로 추출해 복사·.md 다운로드·AI 요약 프롬프트까지 한 번에. 서버 없이 브라우저에서만 동작합니다.",
+    "description": "확장 프로그램 설명 (132자 이내)"
+  }
+}

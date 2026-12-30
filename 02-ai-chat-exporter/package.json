@@ -1,0 +1,16 @@
+{
+  "name": "chatpack-ai-chat-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatPack — Chrome MV3 extension that exports ChatGPT / Claude / Gemini conversations to clean Markdown or print-ready PDF, with a local prompt drawer.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check popup.js && node --check content.js && node --check print.js && node --check lib/converter.js && node --check lib/extract.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "verify": "npm run check && npm test",
+    "icons": "python3 scripts/make_icons.py"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

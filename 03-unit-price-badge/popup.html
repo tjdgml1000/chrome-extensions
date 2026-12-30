@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnitPrice</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand__icon" src="icons/icon48.png" alt="" width="38" height="38">
+        <div class="brand__text">
+          <h1 class="brand__name">UnitPrice</h1>
+          <p class="brand__tag" data-i18n="tagline">단위당 진짜 최저가</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel" aria-labelledby="settingsHeading">
+        <h2 class="sr-only" id="settingsHeading" data-i18n="settingsHeading">설정</h2>
+        <div class="setting-row">
+          <div class="setting-text">
+            <span class="setting-title" id="badgeToggleLabel" data-i18n="badgeToggleTitle">자동 단가 배지</span>
+            <span class="setting-desc" data-i18n="badgeToggleDesc">상품 가격 옆에 단위당 가격을 표시합니다</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="badgeToggle" checked aria-labelledby="badgeToggleLabel">
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-text">
+            <label class="setting-title" for="currencySelect" data-i18n="currencyTitle">표시 통화</label>
+            <span class="setting-desc" data-i18n="currencyDesc">자동은 페이지의 가격 표시를 따라갑니다</span>
+          </div>
+          <select id="currencySelect" class="select">
+            <option value="auto" data-i18n="currencyAuto">자동</option>
+            <option value="KRW">₩ KRW</option>
+            <option value="USD">$ USD</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel panel--calc" aria-labelledby="compareTitle">
+        <div class="section-head">
+          <h2 class="section-title" id="compareTitle" data-i18n="compareTitle">단가 비교 계산기</h2>
+          <button type="button" id="fillExample" class="link-btn" data-i18n="exampleBtn">예시 채우기</button>
+        </div>
+
+        <div class="products">
+          <div class="product-card" id="cardA">
+            <div class="product-card__head">
+              <span class="chip chip--a" aria-hidden="true">A</span>
+              <span class="best-badge" id="bestA" data-i18n="bestLabel" hidden>최저가</span>
+            </div>
+            <label class="field-label" for="priceA" data-i18n="priceLabel">가격</label>
+            <input id="priceA" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+            <label class="field-label" for="specA" data-i18n="specLabel">용량 · 수량</label>
+            <input id="specA" class="input" type="text" autocomplete="off" spellcheck="false">
+            <p class="result-line" id="resultA" aria-live="polite"></p>
+          </div>
+          <div class="product-card" id="cardB">
+            <div class="product-card__head">
+              <span class="chip chip--b" aria-hidden="true">B</span>
+              <span class="best-badge" id="bestB" data-i18n="bestLabel" hidden>최저가</span>
+            </div>
+            <label class="field-label" for="priceB" data-i18n="priceLabel">가격</label>
+            <input id="priceB" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+            <label class="field-label" for="specB" data-i18n="specLabel">용량 · 수량</label>
+            <input id="specB" class="input" type="text" autocomplete="off" spellcheck="false">
+            <p class="result-line" id="resultB" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdict" role="status" aria-live="polite" hidden></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="footerNote">모든 계산은 이 브라우저 안에서만 처리됩니다.</span>
+      <span class="footer__ver">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="unit-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

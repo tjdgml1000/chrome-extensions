@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YT Note — YouTube Captions to Markdown Notes",
+    "description": "Extension name (same as the Chrome Web Store title)"
+  },
+  "extDesc": {
+    "message": "Turn YouTube captions and timestamps into clean Markdown notes. Copy, download .md, and add an AI summary prompt — 100% local.",
+    "description": "Extension description (max 132 characters)"
+  }
+}

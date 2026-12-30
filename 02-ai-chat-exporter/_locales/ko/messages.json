@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "ChatPack – AI 대화 내보내기 & 프롬프트",
+    "description": "크롬 및 웹스토어에 표시되는 확장 이름 (스토어 제목 45자 이내)."
+  },
+  "extensionDescription": {
+    "message": "ChatGPT·Claude·Gemini 대화를 깨끗한 Markdown이나 인쇄용 PDF로 내보내고, 자주 쓰는 프롬프트를 보관하세요. 100% 로컬.",
+    "description": "chrome://extensions 및 웹스토어에 표시되는 짧은 설명 (132자 이내)."
+  }
+}
