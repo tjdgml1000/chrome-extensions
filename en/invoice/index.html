@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Free Sales Tax / VAT Calculator &amp; Printable Invoice (Letter / A4) | DailyKitLab</title>
+<meta name="description" content="Free sales tax and VAT calculator with tax-exclusive and tax-inclusive modes, plus a live printable invoice. Enter an amount and rate to get subtotal, tax and total, then fill in your business and client details to print or save the invoice as PDF on US Letter or A4. No sign-up, runs in your browser.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F2F5F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Free Sales Tax / VAT Calculator &amp; Printable Invoice (Letter / A4)">
+<meta property="og:description" content="Sales tax and VAT in seconds — exclusive or inclusive — with a live invoice you can print or save as PDF. Free, private, runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyKitLab · Free Business Tools">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/en/invoice/">
+<meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/en/invoice/">
+<link rel="alternate" hreflang="en" href="https://tjdgml1000.github.io/chrome-extensions/en/invoice/">
+<link rel="alternate" hreflang="ko" href="https://tjdgml1000.github.io/chrome-extensions/b2b/quote/">
+<link rel="alternate" hreflang="x-default" href="https://tjdgml1000.github.io/chrome-extensions/en/invoice/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Sales Tax / VAT Calculator &amp; Printable Invoice">
+<meta name="twitter:description" content="Tax-exclusive or tax-inclusive in seconds, with a live printable invoice on US Letter or A4.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F4E79'/%3E%3Cpath d='M18 14h20l8 8v28H18z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M25 30h14M25 38h14' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sales Tax / VAT & Invoice Calculator","url":"https://tjdgml1000.github.io/chrome-extensions/en/invoice/","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free sales tax and VAT calculator with exclusive and inclusive modes and a live printable invoice preview for US Letter or A4 paper.","featureList":["Tax-exclusive and tax-inclusive calculation for any sales tax or VAT rate","Live invoice preview with business and client details","Print or save as PDF on US Letter or A4","Runs entirely in the browser with no sign-up"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate sales tax on an invoice?","acceptedAnswer":{"@type":"Answer","text":"Multiply the pre-tax subtotal by the sales tax rate: tax = subtotal × rate. For example, $1,500 at 8.25% gives $123.75 of sales tax and a $1,623.75 total. Use tax-exclusive mode when your state adds tax on top of your price."}},{"@type":"Question","name":"What is the difference between tax-exclusive and tax-inclusive?","acceptedAnswer":{"@type":"Answer","text":"Tax-exclusive means the amount you type is the price before tax, and tax is added on top (common for US sales tax). Tax-inclusive means the amount already contains the tax, and the net subtotal and tax are back-calculated from the total (common for EU and UK VAT and many retail prices)."}},{"@type":"Question","name":"How do I reverse-calculate VAT from a tax-inclusive price?","acceptedAnswer":{"@type":"Answer","text":"Divide the gross amount by 1 + the VAT rate: net = gross ÷ (1 + rate), then VAT = gross − net. For example, a gross amount of 120 at 20% VAT gives a net subtotal of 100 and 20 of VAT."}},{"@type":"Question","name":"Which tax rates can I use?","acceptedAnswer":{"@type":"Answer","text":"Any rate you like. Type the rate where you sell — for example 0–10% for most US state and local sales taxes, 20% for UK VAT, or 19–25% for EU and Nordic VAT — or tap one of the preset chips."}},{"@type":"Question","name":"Can I print the invoice on US Letter or A4 paper?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose US Letter or A4 and the preview and print page size update immediately. Press Print / Save as PDF, then choose Save as PDF in the print dialog to keep a PDF copy."}},{"@type":"Question","name":"Is this invoice calculator free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up. Everything you type stays in your browser and is never uploaded, stored on a server or shared."}}]}
+</script>
+<style id="pageStyle">@page{size:letter;margin:12mm}</style>
+<style>
+:root{
+  --bg:#F2F5F9; --bg2:#E9EEF5; --card:#FFFFFF; --ink:#14202B; --muted:#5C6B7A;
+  --line:#DCE4EC; --line-soft:#EAF0F5; --brand:#1F4E79; --brand-2:#2E6DA4; --brand-soft:#E8F0F8;
+  --accent:#B36A14; --accent-soft:#FDF1DE; --ok:#1E7A56; --input:#FFF3B8; --shadow:0 10px 30px rgba(20,32,43,.08);
+  --chip:#F3F6FA; --sheet-line:#C9D3DD;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141B; --bg2:#121A23; --card:#17212C; --ink:#E8EEF5; --muted:#93A3B4;
+    --line:#2A3847; --line-soft:#213040; --brand:#6FA8DC; --brand-2:#8FBEEA; --brand-soft:#1B2A3A;
+    --accent:#F0B35A; --accent-soft:#33270F; --ok:#5CC79A; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --chip:#1C2836; --sheet-line:#33465A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141B; --bg2:#121A23; --card:#17212C; --ink:#E8EEF5; --muted:#93A3B4;
+  --line:#2A3847; --line-soft:#213040; --brand:#6FA8DC; --brand-2:#8FBEEA; --brand-soft:#1B2A3A;
+  --accent:#F0B35A; --accent-soft:#33270F; --ok:#5CC79A; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --chip:#1C2836; --sheet-line:#33465A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  color:var(--ink); line-height:1.5; min-height:100vh;
+  -webkit-font-smoothing:antialiased; overflow-wrap:anywhere;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:20px;height:20px;display:block}
+.brand h1{font-size:15px;line-height:1.25;margin:0;letter-spacing:-.01em}
+.brand p{margin:1px 0 0;font-size:11px;color:var(--muted)}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;height:36px;padding:0 12px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;flex:none}
+.theme-btn:active{transform:scale(.97)}
+.hero{margin-top:6px}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 10px}
+.hero h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin:10px 0 6px;font-weight:900}
+.hero h2 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-top:12px}
+.card h3{font-size:13px;margin:0 0 10px;color:var(--brand);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.step{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;align-items:center;justify-content:center;font-weight:700;flex:none}
+:root[data-theme="dark"] .step{color:#0E141B}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .step{color:#0E141B} }
+
+label.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px}
+label.lbl small{font-weight:500;opacity:.85}
+.amount-row{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--bg);transition:border-color .15s}
+.amount-row:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.amount-row .cur{font-size:18px;font-weight:800;color:var(--muted);flex:none}
+#amount{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:26px;font-weight:800;text-align:right;letter-spacing:-.01em;padding:6px 0;font-variant-numeric:tabular-nums}
+#amount::placeholder{color:var(--muted);opacity:.45;font-weight:600}
+.clear-btn{border:0;background:var(--chip);color:var(--muted);border-radius:999px;height:28px;padding:0 10px;font-size:11px;font-weight:600;cursor:pointer;flex:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--chip);border-radius:12px;padding:4px;margin-top:10px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 6px;border-radius:9px;cursor:pointer;line-height:1.25;font-family:inherit}
+.seg button small{display:block;font-size:10px;font-weight:500;opacity:.85;margin-top:1px}
+.seg button[aria-checked="true"]{background:var(--card);color:var(--brand);box-shadow:0 2px 8px rgba(20,32,43,.12)}
+:root[data-theme="dark"] .seg button[aria-checked="true"]{background:#223447}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .seg button[aria-checked="true"]{background:#223447} }
+
+.rate-row{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--bg);margin-top:10px}
+.rate-row:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.rate-row label{font-size:12px;font-weight:700;color:var(--muted);flex:1;min-width:0}
+#rate{width:84px;border:0;outline:0;background:transparent;color:var(--ink);font-size:18px;font-weight:800;text-align:right;padding:6px 0;font-variant-numeric:tabular-nums;font-family:inherit}
+.rate-row .pct{font-weight:800;color:var(--muted);font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;height:30px;padding:0 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.chips button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.chips button:active{transform:scale(.97)}
+
+.result{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.res-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+.res-line span{font-size:13px;color:var(--muted);font-weight:600}
+.res-line b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-line.total{background:var(--brand);border-bottom:0;color:#fff}
+.res-line.total span{color:rgba(255,255,255,.85)}
+.res-line.total b{font-size:24px;letter-spacing:-.01em}
+:root[data-theme="dark"] .res-line.total{background:var(--brand);color:#0B1118}
+:root[data-theme="dark"] .res-line.total span{color:rgba(11,17,24,.78)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .res-line.total{background:var(--brand);color:#0B1118} :root:not([data-theme="light"]) .res-line.total span{color:rgba(11,17,24,.78)} }
+.hint{font-size:11px;color:var(--muted);margin:8px 2px 0;line-height:1.5}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{min-width:0}
+.field.full{grid-column:1 / -1}
+.field input,.field select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 11px;font-size:14px;outline:0;min-width:0;font-family:inherit}
+.field input:focus,.field select:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.field input::placeholder{color:var(--muted);opacity:.6}
+.subhead{font-size:11.5px;font-weight:800;color:var(--brand);letter-spacing:.04em;text-transform:uppercase;margin:14px 0 8px}
+.subhead:first-of-type{margin-top:2px}
+.paper-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.paper-row .pl{font-size:12px;font-weight:700;color:var(--muted)}
+.paper-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--chip);border-radius:10px;padding:3px}
+.paper-seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit}
+.paper-seg button[aria-checked="true"]{background:var(--card);color:var(--brand);box-shadow:0 1px 6px rgba(20,32,43,.12)}
+:root[data-theme="dark"] .paper-seg button[aria-checked="true"]{background:#223447}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .paper-seg button[aria-checked="true"]{background:#223447} }
+
+.print-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;padding:14px 12px;cursor:pointer;box-shadow:0 8px 20px rgba(179,106,20,.28);font-family:inherit}
+.print-btn:active{transform:scale(.985)}
+.print-btn svg{width:18px;height:18px}
+
+.preview-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 2px 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.preview-shell{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+
+/* --- invoice sheet (screen preview + print) --- */
+.sheet{background:#fff;color:#1B2430;padding:22px 18px 18px;font-size:11.5px;line-height:1.5;width:100%;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .s-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #1F4E79;padding-bottom:11px}
+.s-from{min-width:0;max-width:58%}
+.s-from .s-biz{font-size:16px;font-weight:800;color:#1F4E79;line-height:1.25;word-break:break-word}
+.s-from div{font-size:10.5px;color:#536273;line-height:1.5;word-break:break-word}
+.s-inv{text-align:right;min-width:130px;flex:1 1 130px}
+.s-inv .s-title{margin:0;font-size:22px;letter-spacing:.16em;color:#1F4E79;font-weight:800;line-height:1.1}
+.s-inv dl{margin:6px 0 0;display:grid;grid-template-columns:auto auto;gap:1px 8px;font-size:10.5px;justify-content:end}
+.s-inv dt{color:#6B7A88;text-align:right;margin:0}
+.s-inv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.s-parties{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.s-party b{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#1F4E79;margin-bottom:2px}
+.s-party .nm{font-weight:800;font-size:12px;color:#1B2430}
+.s-party div{font-size:10.5px;color:#536273;line-height:1.5;word-break:break-word}
+.sheet table.items{width:100%;border-collapse:collapse;margin-top:12px;font-size:10.5px;table-layout:fixed}
+.sheet table.items th{background:#1F4E79;color:#fff;font-weight:700;padding:6px 5px;text-align:left;vertical-align:bottom}
+.sheet table.items td{padding:8px 5px;border-bottom:1px solid #D7DEE6;vertical-align:top;font-variant-numeric:tabular-nums}
+.sheet table.items th.r,.sheet table.items td.r{text-align:right}
+.sheet table.items th.c,.sheet table.items td.c{text-align:center}
+.sheet table.items td.num{white-space:nowrap}
+.sheet .item-desc{font-weight:700;color:#1B2430;word-break:break-word}
+.sheet .s-total{margin-top:10px;margin-left:auto;width:min(100%,240px);border-collapse:collapse}
+.sheet .s-total td{border:0;padding:3px 4px;font-size:11px}
+.sheet .s-total td:first-child{color:#4A5866;text-align:right}
+.sheet .s-total td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet .s-total tr.grand td{background:#FCEFD9;color:#8A520F;font-size:13.5px;font-weight:800;border-top:2px solid #B36A14;border-bottom:2px solid #B36A14}
+.sheet .s-note{margin-top:12px;font-size:10px;color:#536273;border-top:1px dashed #C9D3DD;padding-top:8px;white-space:pre-line;line-height:1.55}
+.sheet .s-foot{margin-top:12px;font-size:8.5px;color:#8A97A4;text-align:center}
+
+.cta{margin-top:16px;border-radius:18px;padding:18px 16px;background:linear-gradient(135deg,#1F4E79 0%,#2E6DA4 100%);color:#fff;box-shadow:0 14px 34px rgba(31,78,121,.28)}
+.cta .badge2{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:11px;font-weight:700;padding:3px 9px;margin-bottom:8px}
+.cta h2{margin:0;font-size:18px;line-height:1.35;letter-spacing:-.01em;color:#fff}
+.cta p.desc{margin:8px 0 12px;font-size:12.5px;opacity:.92}
+.cta ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:5px;font-size:12.5px}
+.cta li{display:flex;gap:7px;align-items:flex-start}
+.cta li svg{flex:none;width:15px;height:15px;margin-top:2px}
+.cta a.buy{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:#fff;color:#1F4E79;font-weight:800;font-size:15px;border-radius:13px;padding:14px 12px;text-align:center}
+.cta a.buy:active{transform:scale(.985)}
+.cta .sub{margin:8px 0 0;font-size:11px;text-align:center;opacity:.82;line-height:1.5}
+.cta .sub a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+.faq{margin-top:18px}
+.faq h2{font-size:15px;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.faq summary{font-size:13.5px;font-weight:800;cursor:pointer;margin-left:14px}
+.faq details p{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer.foot{margin-top:18px;font-size:11px;color:var(--muted);text-align:center;padding:0 8px;line-height:1.6}
+footer.foot p{margin:4px 0}
+footer.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:8px;font-weight:700}
+footer.foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- print ---------- */
+@media print{
+  html,body{background:#fff !important;color:#000 !important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .no-print{display:none !important}
+  .preview-shell{border:0;box-shadow:none;border-radius:0;background:#fff;overflow:visible}
+  .sheet{padding:0;font-size:10.5pt;line-height:1.45;min-height:0 !important}
+  .sheet .s-from .s-biz{font-size:17pt}
+  .sheet .s-inv .s-title{font-size:24pt}
+  .sheet table.items{font-size:9.5pt}
+  .sheet .s-party div,.sheet .s-from div,.sheet .s-inv dl{font-size:9pt}
+  .sheet .s-total{width:60%}
+  .sheet .s-total td{font-size:10pt}
+  .sheet .s-total tr.grand td{font-size:12pt}
+  .sheet a{color:inherit;text-decoration:none}
+  .sheet .s-note{font-size:9pt}
+}
+@media (min-width:640px){
+  .wrap{max-width:760px;padding:0 24px 48px}
+  .hero h2{font-size:36px}
+  #amount{font-size:30px}
+}
+@media (max-width:360px){
+  .hero h2{font-size:25px}
+  .sheet{padding:18px 14px 14px}
+  .sheet table.items{font-size:9.5px}
+  .sheet .s-inv .s-title{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top no-print">
+    <a class="brand" href="https://tjdgml1000.github.io/chrome-extensions/">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>
+      </div>
+      <div>
+        <h1>Sales Tax / VAT &amp; Invoice Calculator</h1>
+        <p>DailyKitLab · Free Business Tools</p>
+      </div>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light / dark mode">
+      <span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Auto</span>
+    </button>
+  </header>
+
+  <section class="hero no-print">
+    <span class="badge">Free · No sign-up · Runs in your browser</span>
+    <h2>Sales tax in seconds.<br><em>Invoice ready to print.</em></h2>
+    <p>Switch between <strong>tax-exclusive</strong> and <strong>tax-inclusive</strong>, pick any sales tax or VAT rate, and watch the invoice preview update live. Print it or save it as a PDF on US Letter or A4 paper.</p>
+  </section>
+
+  <main>
+    <!-- 1 · tax calculator -->
+    <section class="card no-print" aria-labelledby="calcTitle">
+      <h3 id="calcTitle"><span class="step">1</span>Tax calculator — amount in, tax out</h3>
+
+      <div class="row2">
+        <div class="field" style="grid-column:1 / -1">
+          <label class="lbl" for="currency">Currency</label>
+          <select id="currency" data-testid="currency">
+            <option value="USD" selected>USD — $ (US Dollar)</option>
+            <option value="EUR">EUR — € (Euro)</option>
+            <option value="GBP">GBP — £ (British Pound)</option>
+            <option value="CAD">CAD — CA$ (Canadian Dollar)</option>
+            <option value="AUD">AUD — A$ (Australian Dollar)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="lbl" for="amount" style="margin-top:12px">Amount (<span data-cur>$</span>)</label>
+      <div class="amount-row">
+        <span class="cur" data-cur>$</span>
+        <input id="amount" name="amount" data-testid="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="1,500" aria-describedby="calcHint">
+        <button class="clear-btn" id="clearBtn" type="button">Clear</button>
+      </div>
+
+      <div class="seg" role="radiogroup" aria-label="Tax mode">
+        <button type="button" id="modeExcl" role="radio" aria-checked="true" data-mode="excl">Tax exclusive<small>Amount is before tax · tax added</small></button>
+        <button type="button" id="modeIncl" role="radio" aria-checked="false" data-mode="incl">Tax inclusive<small>Amount includes tax · tax back-calculated</small></button>
+      </div>
+
+      <div class="seg" role="radiogroup" aria-label="Tax type" style="grid-template-columns:1fr 1fr">
+        <button type="button" id="typeSales" role="radio" aria-checked="true" data-type="sales">Sales Tax<small>US &amp; Canada style</small></button>
+        <button type="button" id="typeVat" role="radio" aria-checked="false" data-type="vat">VAT<small>UK, EU &amp; global</small></button>
+      </div>
+
+      <div class="rate-row">
+        <label for="rate">Tax rate</label>
+        <input id="rate" data-testid="rate" type="text" inputmode="decimal" autocomplete="off" value="8.25" aria-label="Tax rate in percent">
+        <span class="pct">%</span>
+      </div>
+      <div class="chips" aria-label="Quick tax rates">
+        <button type="button" data-rate="0">0%</button>
+        <button type="button" data-rate="5">5%</button>
+        <button type="button" data-rate="7">7%</button>
+        <button type="button" data-rate="8.25">8.25%</button>
+        <button type="button" data-rate="10">10%</button>
+        <button type="button" data-rate="20">20%</button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="res-line"><span>Subtotal (before tax)</span><b id="outSubtotal" data-testid="outSubtotal">$1,500.00</b></div>
+        <div class="res-line"><span id="outTaxLabel" data-testid="outTaxLabel">Sales Tax (8.25%)</span><b id="outTax" data-testid="outTax">$123.75</b></div>
+        <div class="res-line total"><span id="outTotalLabel">Total</span><b id="outTotal" data-testid="outTotal">$1,623.75</b></div>
+      </div>
+      <p class="hint" id="calcHint">US sales tax is usually added on top of the price (tax exclusive). UK and EU VAT prices are usually shown with tax included. Amounts are rounded to the cent.</p>
+    </section>
+
+    <!-- 2 · invoice builder -->
+    <section class="card no-print" aria-labelledby="invTitle">
+      <h3 id="invTitle"><span class="step">2</span>Invoice details (optional)</h3>
+
+      <div class="subhead">From — your business</div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="fromName">Business name</label><input id="fromName" type="text" value="Evergreen Design Co." autocomplete="organization"></div>
+        <div class="field"><label class="lbl" for="fromTax">Tax ID / VAT no. <small>(optional)</small></label><input id="fromTax" type="text" value="EIN 00-0000000" autocomplete="off"></div>
+        <div class="field full"><label class="lbl" for="fromAddr">Address</label><input id="fromAddr" type="text" value="123 Market Street, Suite 200, San Francisco, CA 94105" autocomplete="street-address"></div>
+        <div class="field full"><label class="lbl" for="fromContact">Email or phone</label><input id="fromContact" type="text" value="hello@evergreendesign.co · (415) 555-0134" autocomplete="email"></div>
+      </div>
+
+      <div class="subhead">Bill to — your client</div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="toName">Client name</label><input id="toName" type="text" value="Acme Retail Inc." autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="toEmail">Client email <small>(optional)</small></label><input id="toEmail" type="email" value="ap@acmeretail.com" autocomplete="off"></div>
+        <div class="field full"><label class="lbl" for="toAddr">Client address</label><input id="toAddr" type="text" value="500 Commerce Ave, Austin, TX 78701" autocomplete="off"></div>
+      </div>
+
+      <div class="subhead">Invoice</div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="invNo">Invoice #</label><input id="invNo" type="text" value="INV-20261231-001" autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="invDate">Invoice date</label><input id="invDate" type="date"></div>
+        <div class="field"><label class="lbl" for="terms">Payment terms</label>
+          <select id="terms">
+            <option value="0">Due on receipt</option>
+            <option value="7">Net 7 days</option>
+            <option value="14" selected>Net 14 days</option>
+            <option value="30">Net 30 days</option>
+            <option value="45">Net 45 days</option>
+          </select>
+        </div>
+        <div class="field"><label class="lbl" for="qty">Quantity</label><input id="qty" data-testid="qty" type="text" inputmode="numeric" value="1" autocomplete="off"></div>
+        <div class="field full"><label class="lbl" for="itemDesc">Item / service description</label><input id="itemDesc" type="text" value="Brand identity design — logo, style guide &amp; social kit" autocomplete="off"></div>
+        <div class="field full"><label class="lbl" for="notes">Notes / payment instructions <small>(optional)</small></label><input id="notes" type="text" value="Payment due within 14 days. Bank transfer: Evergreen Design Co. · Routing 000000000 · Account 0000000000. Thank you for your business!" autocomplete="off"></div>
+      </div>
+
+      <div class="paper-row">
+        <span class="pl">Paper size</span>
+        <div class="paper-seg" role="radiogroup" aria-label="Paper size">
+          <button type="button" id="paperLetter" role="radio" aria-checked="true" data-paper="letter">US Letter</button>
+          <button type="button" id="paperA4" role="radio" aria-checked="false" data-paper="a4">A4</button>
+        </div>
+      </div>
+
+      <button class="print-btn" id="printBtn" type="button" data-testid="printBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>
+        Print invoice / Save as PDF
+      </button>
+      <p class="hint">In the print dialog choose “Save as PDF” to keep a file. The page is laid out for one sheet of <span id="paperHint">US Letter (8.5 × 11 in)</span>; if your notes run long it continues on a second page.</p>
+    </section>
+
+    <div class="preview-label no-print"><span>Live invoice preview (what prints)</span><span id="paperChip">US Letter · 8.5 × 11 in</span></div>
+    <div class="preview-shell" id="previewShell" data-paper="letter">
+      <article class="sheet" id="sheet" aria-label="Invoice preview">
+        <div class="s-top">
+          <div class="s-from">
+            <div class="s-biz" id="shFromName">Evergreen Design Co.</div>
+            <div id="shFromAddr">123 Market Street, Suite 200, San Francisco, CA 94105</div>
+            <div id="shFromContact">hello@evergreendesign.co · (415) 555-0134</div>
+            <div id="shFromTax">EIN 00-0000000</div>
+          </div>
+          <div class="s-inv">
+            <div class="s-title">INVOICE</div>
+            <dl>
+              <dt>Invoice #</dt><dd id="shNo">INV-20261231-001</dd>
+              <dt>Invoice date</dt><dd id="shDate">2026-12-31</dd>
+              <dt>Due date</dt><dd id="shDue">2027-01-14</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="s-parties">
+          <div class="s-party">
+            <b>Billed to</b>
+            <div class="nm" id="shToName">Acme Retail Inc.</div>
+            <div id="shToAddr">500 Commerce Ave, Austin, TX 78701</div>
+            <div id="shToEmail">ap@acmeretail.com</div>
+          </div>
+          <div class="s-party">
+            <b>Payment terms</b>
+            <div class="nm" id="shTerms">Net 14 days</div>
+            <div id="shDueLine">Due 2027-01-14</div>
+          </div>
+        </div>
+        <table class="items">
+          <colgroup><col style="width:42%"><col style="width:10%"><col style="width:24%"><col style="width:24%"></colgroup>
+          <thead><tr><th>Description</th><th class="c">Qty</th><th class="r">Unit price</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="item-desc" id="shItem">Brand identity design — logo, style guide &amp; social kit</td>
+              <td class="c num" id="shQty">1</td>
+              <td class="r num" id="shUnit">$1,500.00</td>
+              <td class="r num" id="shLineAmount">$1,500.00</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="s-total">
+          <tbody>
+            <tr><td>Subtotal</td><td id="shSubtotal">$1,500.00</td></tr>
+            <tr><td id="shTaxLabel">Sales Tax (8.25%)</td><td id="shTax">$123.75</td></tr>
+            <tr class="grand"><td>Total due</td><td id="shTotal">$1,623.75</td></tr>
+          </tbody>
+        </table>
+        <div class="s-note" id="shNote">Payment due within 14 days. Bank transfer: Evergreen Design Co. · Routing 000000000 · Account 0000000000. Thank you for your business!</div>
+        <div class="s-foot">Thank you for your business. · Created with DailyKitLab's free Sales Tax / VAT &amp; Invoice Calculator</div>
+      </article>
+    </div>
+
+    <!-- 3 · CTA -->
+    <section class="cta no-print" aria-labelledby="ctaTitle">
+      <span class="badge2">Free tools, no sign-up</span>
+      <h2 id="ctaTitle">Running a business? Get the profit numbers behind this invoice.</h2>
+      <p class="desc">Our free break-even calculator turns your price, variable cost and fixed costs into break-even revenue, break-even units and a profit chart.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>USD / EUR / GBP / CAD / AUD — tax exclusive &amp; inclusive</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Live invoice preview, US Letter &amp; A4 print / PDF</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Nothing leaves your browser — no account, no upload</span></li>
+      </ul>
+      <a class="buy" id="ctaLink" data-testid="ctaLink" href="https://tjdgml1000.github.io/chrome-extensions/en/bep/">Open the free Break-Even Point Calculator →</a>
+      <p class="sub">See every free tool on the hub: <a href="https://tjdgml1000.github.io/chrome-extensions/">tjdgml1000.github.io/chrome-extensions</a><br>Korean-language Excel templates &amp; PDFs are in our store: <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">litt.ly/dailykitlab</a> (no English spreadsheet for sale yet).</p>
+    </section>
+
+    <section class="faq no-print" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">Frequently asked questions</h2>
+      <details open>
+        <summary>How do I calculate sales tax on an invoice?</summary>
+        <p>Multiply the pre-tax subtotal by the sales tax rate: tax = subtotal × rate. For example, $1,500 at 8.25% gives $123.75 of sales tax and a $1,623.75 total. Use tax-exclusive mode when your state adds tax on top of your price.</p>
+      </details>
+      <details>
+        <summary>What is the difference between tax-exclusive and tax-inclusive?</summary>
+        <p>Tax-exclusive means the amount you type is the price before tax, and tax is added on top (common for US sales tax). Tax-inclusive means the amount already contains the tax, and the net subtotal and tax are back-calculated from the total (common for EU and UK VAT and many retail prices).</p>
+      </details>
+      <details>
+        <summary>How do I reverse-calculate VAT from a tax-inclusive price?</summary>
+        <p>Divide the gross amount by 1 + the VAT rate: net = gross ÷ (1 + rate), then VAT = gross − net. For example, a gross amount of 120 at 20% VAT gives a net subtotal of 100 and 20 of VAT.</p>
+      </details>
+      <details>
+        <summary>Which tax rates can I use?</summary>
+        <p>Any rate you like. Type the rate where you sell — for example 0–10% for most US state and local sales taxes, 20% for UK VAT, or 19–25% for EU and Nordic VAT — or tap one of the preset chips.</p>
+      </details>
+      <details>
+        <summary>Can I print the invoice on US Letter or A4 paper?</summary>
+        <p>Yes. Choose US Letter or A4 and the preview and print page size update immediately. Press Print / Save as PDF, then choose Save as PDF in the print dialog to keep a PDF copy.</p>
+      </details>
+      <details>
+        <summary>Is this invoice calculator free and private?</summary>
+        <p>Yes. It is free with no sign-up. Everything you type stays in your browser and is never uploaded, stored on a server or shared.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot no-print">
+    <p>This tool calculates entirely in your browser with no external server or CDN, and nothing you type is sent anywhere.</p>
+    <p>For guidance only — not tax or accounting advice. Confirm filing and tax treatment with a qualified accountant or tax professional.</p>
+    <nav aria-label="More tools">
+      <a href="https://tjdgml1000.github.io/chrome-extensions/">Free tools hub</a>
+      <a href="https://tjdgml1000.github.io/chrome-extensions/en/bep/">Break-even (BEP) calculator</a>
+      <a href="https://tjdgml1000.github.io/chrome-extensions/b2b/quote/" hreflang="ko" lang="ko">한국어 부가세·견적서 계산기</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CURRENCIES = { USD:{sym:"$"}, EUR:{sym:"€"}, GBP:{sym:"£"}, CAD:{sym:"CA$"}, AUD:{sym:"A$"} };
+  var PAPERS = {
+    letter: { css: "@page{size:letter;margin:12mm}", ratio: 11 / 8.5, chip: "US Letter · 8.5 × 11 in", hint: "US Letter (8.5 × 11 in)" },
+    a4:     { css: "@page{size:A4;margin:12mm}",     ratio: 297 / 210, chip: "A4 · 210 × 297 mm",     hint: "A4 (210 × 297 mm)" }
+  };
+  var state = { currency: "USD", mode: "excl", taxType: "sales", rate: 8.25, amount: 1500, qty: 1, paper: "letter" };
+  var autoInvNo = "";
+
+  function $(id){ return document.getElementById(id); }
+  function sym(){ return (CURRENCIES[state.currency] || CURRENCIES.USD).sym; }
+  function grp(n, d){ return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function money2(v){
+    var r = Math.round((Number(v) || 0) * 100) / 100;
+    var neg = r < 0; r = Math.abs(r);
+    return (neg ? "-" : "") + sym() + grp(r, 2);
+  }
+  function fmtRate(r){ return (Math.round(r * 100) / 100).toString(); }
+  function taxWord(){ return state.taxType === "vat" ? "VAT" : "Sales Tax"; }
+
+  function parseMoney(str){
+    var s = String(str).replace(/[^0-9.]/g, "");
+    var i = s.indexOf(".");
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "");
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    return Math.round(n * 100) / 100;
+  }
+  function liveMoney(str){
+    var s = String(str).replace(/[^0-9.]/g, "");
+    var i = s.indexOf(".");
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "").slice(0, 2);
+    var parts = s.split(".");
+    var intp = parts[0].replace(/^0+(?=\d)/, "");
+    intp = intp.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (parts.length > 1) return (intp || "0") + "." + parts[1];
+    return intp;
+  }
+  function fmtInputMoney(n){
+    if (!(n > 0)) return "";
+    var s = (Math.round(n * 100) / 100).toString();
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+  function parseRate(str){
+    var s = String(str).replace(/[^0-9.]/g, "");
+    var i = s.indexOf(".");
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "");
+    var n = parseFloat(s);
+    if (!isFinite(n)) return 0;
+    if (n > 100) n = 100;
+    return Math.round(n * 100) / 100;
+  }
+
+  function calc(){
+    var a = state.amount, r = state.rate / 100;
+    if (state.mode === "incl"){
+      var subtotal = r > 0 ? Math.round(a / (1 + r) * 100) / 100 : a;
+      var tax = Math.round((a - subtotal) * 100) / 100;
+      return { subtotal: subtotal, tax: tax, total: a };
+    }
+    var t = Math.round(a * r * 100) / 100;
+    return { subtotal: a, tax: t, total: Math.round((a + t) * 100) / 100 };
+  }
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function isoDate(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function compactDate(d){ return "" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function parseIso(v){
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)){
+      var p = v.split("-");
+      var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      if (!isNaN(d.getTime())) return d;
+    }
+    return null;
+  }
+  function invDate(){ return parseIso($("invDate").value) || new Date(); }
+  function dueDate(){
+    var d = invDate();
+    var days = parseInt($("terms").value, 10) || 0;
+    var due = new Date(d.getTime());
+    due.setDate(due.getDate() + days);
+    return due;
+  }
+  function termsLabel(){
+    var days = parseInt($("terms").value, 10) || 0;
+    if (days === 0) return "Due on receipt";
+    return "Net " + days + " days";
+  }
+
+  function val(id){ return ($(id).value || "").trim(); }
+  function text(id, s, fallback){ $(id).textContent = s || fallback || "—"; }
+
+  function render(){
+    var r = calc();
+    var word = taxWord();
+    var rateTxt = fmtRate(state.rate) + "%";
+
+    // calculator outputs
+    $("outSubtotal").textContent = money2(r.subtotal);
+    $("outTax").textContent = money2(r.tax);
+    $("outTotal").textContent = money2(r.total);
+    $("outTaxLabel").textContent = word + " (" + rateTxt + ")";
+    $("outTotalLabel").textContent = state.mode === "incl" ? "Total (tax included)" : "Total (tax added)";
+    document.querySelectorAll("[data-cur]").forEach(function(n){ n.textContent = sym(); });
+
+    // invoice preview — parties
+    text("shFromName", val("fromName"), "Your business");
+    text("shFromAddr", val("fromAddr"), "");
+    text("shFromContact", val("fromContact"), "");
+    $("shFromTax").textContent = val("fromTax");
+    $("shFromTax").hidden = !val("fromTax");
+
+    text("shToName", val("toName"), "Client name");
+    text("shToAddr", val("toAddr"), "");
+    text("shToEmail", val("toEmail"), "");
+
+    var d = invDate(), due = dueDate();
+    $("shDate").textContent = isoDate(d);
+    $("shDue").textContent = isoDate(due);
+    text("shNo", val("invNo"), "INV-DRAFT");
+    $("shTerms").textContent = termsLabel();
+    $("shDueLine").textContent = "Due " + isoDate(due);
+
+    // line item
+    var qty = Math.max(1, state.qty | 0);
+    var unit = Math.round((r.subtotal / qty) * 100) / 100;
+    text("shItem", val("itemDesc"), "Services");
+    $("shQty").textContent = grp(qty, 0);
+    $("shUnit").textContent = money2(unit);
+    $("shLineAmount").textContent = money2(r.subtotal);
+
+    // totals
+    $("shSubtotal").textContent = money2(r.subtotal);
+    $("shTaxLabel").textContent = word + " (" + rateTxt + ")";
+    $("shTax").textContent = money2(r.tax);
+    $("shTotal").textContent = money2(r.total);
+    $("shNote").textContent = val("notes");
+    $("shNote").hidden = !val("notes");
+
+    // highlight active rate chip
+    document.querySelectorAll(".chips button").forEach(function(b){
+      b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-rate")) === state.rate ? "true" : "false");
+    });
+
+    // paper preview height
+    var paper = PAPERS[state.paper] || PAPERS.letter;
+    var shell = $("previewShell");
+    var sheet = $("sheet");
+    if (window.matchMedia && window.matchMedia("print").matches) {
+      sheet.style.minHeight = "";
+    } else {
+      sheet.style.minHeight = Math.round(shell.clientWidth * paper.ratio) + "px";
+    }
+  }
+
+  function setMode(m){
+    state.mode = m;
+    $("modeExcl").setAttribute("aria-checked", m === "excl" ? "true" : "false");
+    $("modeIncl").setAttribute("aria-checked", m === "incl" ? "true" : "false");
+    render();
+  }
+  function setType(t){
+    state.taxType = t;
+    $("typeSales").setAttribute("aria-checked", t === "sales" ? "true" : "false");
+    $("typeVat").setAttribute("aria-checked", t === "vat" ? "true" : "false");
+    render();
+  }
+  function setPaper(p){
+    state.paper = p === "a4" ? "a4" : "letter";
+    var paper = PAPERS[state.paper];
+    $("pageStyle").textContent = paper.css;
+    $("previewShell").setAttribute("data-paper", state.paper);
+    $("paperLetter").setAttribute("aria-checked", state.paper === "letter" ? "true" : "false");
+    $("paperA4").setAttribute("aria-checked", state.paper === "a4" ? "true" : "false");
+    $("paperChip").textContent = paper.chip;
+    $("paperHint").textContent = paper.hint;
+    render();
+  }
+
+  $("amount").addEventListener("input", function(){
+    $("amount").value = liveMoney($("amount").value);
+    state.amount = parseMoney($("amount").value);
+    render();
+  });
+  $("amount").addEventListener("blur", function(){
+    state.amount = parseMoney($("amount").value);
+    $("amount").value = fmtInputMoney(state.amount);
+    render();
+  });
+  $("amount").addEventListener("focus", function(){ this.select(); });
+  $("clearBtn").addEventListener("click", function(){
+    state.amount = 0; $("amount").value = ""; render(); $("amount").focus();
+  });
+
+  $("rate").addEventListener("input", function(){
+    var s = $("rate").value.replace(/[^0-9.]/g, "");
+    var i = s.indexOf(".");
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "").slice(0, 2);
+    $("rate").value = s;
+    state.rate = parseRate(s);
+    render();
+  });
+  $("rate").addEventListener("blur", function(){
+    state.rate = parseRate($("rate").value);
+    $("rate").value = fmtRate(state.rate);
+    render();
+  });
+  $("rate").addEventListener("focus", function(){ this.select(); });
+
+  $("currency").addEventListener("change", function(){ state.currency = $("currency").value; render(); });
+
+  $("modeExcl").addEventListener("click", function(){ setMode("excl"); });
+  $("modeIncl").addEventListener("click", function(){ setMode("incl"); });
+  $("typeSales").addEventListener("click", function(){ setType("sales"); });
+  $("typeVat").addEventListener("click", function(){ setType("vat"); });
+
+  document.querySelectorAll(".chips button").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.rate = parseFloat(b.getAttribute("data-rate")) || 0;
+      $("rate").value = fmtRate(state.rate);
+      render();
+    });
+  });
+
+  $("qty").addEventListener("input", function(){
+    var digits = $("qty").value.replace(/[^0-9]/g, "");
+    var n = parseInt(digits, 10);
+    if (!isFinite(n) || n < 1) n = 1;
+    if (n > 100000) n = 100000;
+    state.qty = n;
+    if (digits !== "") $("qty").value = grp(n, 0);
+    render();
+  });
+  $("qty").addEventListener("blur", function(){ $("qty").value = grp(state.qty, 0); render(); });
+  $("qty").addEventListener("focus", function(){ this.select(); });
+
+  var textFields = ["fromName","fromTax","fromAddr","fromContact","toName","toEmail","toAddr","invNo","itemDesc","notes"];
+  textFields.forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "invNo") userEditedInvNo = true;
+      render();
+    });
+  });
+  $("terms").addEventListener("change", render);
+  $("invDate").addEventListener("change", function(){
+    var d = invDate();
+    if (!userEditedInvNo || val("invNo") === "" || val("invNo") === autoInvNo){
+      autoInvNo = "INV-" + compactDate(d) + "-001";
+      $("invNo").value = autoInvNo;
+      userEditedInvNo = false;
+    }
+    render();
+  });
+
+  $("paperLetter").addEventListener("click", function(){ setPaper("letter"); });
+  $("paperA4").addEventListener("click", function(){ setPaper("a4"); });
+
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  // theme: auto → light → dark → auto
+  var themeBtn = $("themeBtn");
+  function applyTheme(t){
+    if (t === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", t);
+    $("themeLabel").textContent = t === "light" ? "Light" : (t === "dark" ? "Dark" : "Auto");
+    $("themeIcon").textContent = t === "light" ? "☀" : (t === "dark" ? "☾" : "◐");
+    try { localStorage.setItem("dk-en-invoice-theme", t); } catch(e){}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("dk-en-invoice-theme"); } catch(e){}
+  if (saved === "light" || saved === "dark" || saved === "auto") applyTheme(saved);
+  themeBtn.addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme") || "auto";
+    var next = cur === "auto" ? "light" : (cur === "light" ? "dark" : "auto");
+    applyTheme(next);
+  });
+
+  window.addEventListener("resize", function(){ render(); });
+
+  // defaults: invoice date = today, invoice number from date
+  var today = new Date();
+  $("invDate").value = isoDate(today);
+  autoInvNo = "INV-" + compactDate(today) + "-001";
+  $("invNo").value = autoInvNo;
+  var userEditedInvNo = false;
+
+  setPaper("letter");
+  render();
+})();
+</script>
+</body>
+</html>
