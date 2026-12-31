@@ -557,6 +557,13 @@ main { padding-top: 28px; padding-bottom: 44px; }
   .tool-card--feature .thumb { flex: none; border-right: 0; border-bottom: 1px solid var(--border); }
   .tool-card--feature .card-body { padding: 18px 18px 20px; }
 }
+/* 비교·요약 허브 */
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.compare-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--text); text-decoration: none; }
+.compare-card:hover { border-color: var(--accent); box-shadow: var(--shadow-hover); color: var(--text); }
+.compare-card strong { font-size: 1rem; line-height: 1.45; }
+.compare-card span { color: var(--text-muted); font-size: .86rem; line-height: 1.6; }
+.compare-card em { font-style: normal; font-weight: 800; font-size: .86rem; color: var(--accent); margin-top: 4px; }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
   main { padding-top: 20px; }
@@ -583,6 +590,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">T</span>무료 도구 &amp; 크롬 확장 허브</a>
     <nav class="header-nav" aria-label="페이지 바로가기">
       <a href="#tools">도구 16종</a>
+      <a href="#compare">비교 허브</a>
       <a href="#store">스토어</a>
       <a href="#privacy">개인정보처리방침</a>
     </nav>
@@ -609,6 +617,21 @@ main { padding-top: 28px; padding-bottom: 44px; }
       <p>전기기사 실기 100선 PDF·퀴즈 앱(2,900원), AI 실무 프롬프트 50선, AICE Associate 25선, 2027 가계부 엑셀, 미니멀 UI 아이콘 120종. 결제 즉시 리틀리에서 바로 내려받아요.</p>
     </div>
     <a class="btn btn-store" href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~) →</a>
+  </section>
+
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="section-head">
+      <h2 id="compare-title">비교·요약 허브 5편</h2>
+      <p>숫자로 바로 비교하는 정리표 — 연봉 실수령액 · 연말정산 카드 비율 · 전기기사 vs AICE · 배달 마진 · 간이과세 vs 일반과세.</p>
+    </div>
+    <div class="compare-grid">
+      <a class="compare-card" href="compare/salary-2027-table.html"><strong>2027 연봉 실수령액 비교표</strong><span>3,000만~1억 2,000만 14구간 · 4대보험·소득세 항목별</span><em>표 보기 →</em></a>
+      <a class="compare-card" href="compare/tax-2027-card-ratio.html"><strong>신용 vs 체크카드 황금비율 비교표</strong><span>2026년 귀속 연말정산 · 월세·연금저축 세액공제</span><em>표 보기 →</em></a>
+      <a class="compare-card" href="compare/elec-vs-aice-2027.html"><strong>전기기사 vs AICE Associate</strong><span>2027 일정·응시료·합격률·난이도·준비기간</span><em>표 보기 →</em></a>
+      <a class="compare-card" href="compare/delivery-fee-2027.html"><strong>배달앱 수수료·마진 구조 비교표</strong><span>식당·카페 주문 1건 남는 돈 · 원가 체크표</span><em>표 보기 →</em></a>
+      <a class="compare-card" href="compare/vat-simple-vs-general.html"><strong>간이과세 vs 일반과세 비교표</strong><span>부가세·세금계산서·견적서 차이</span><em>표 보기 →</em></a>
+      <a class="compare-card" href="compare/"><strong>비교·요약 허브 목차</strong><span>5편 목차와 30초 요약을 한 화면에</span><em>허브 열기 →</em></a>
+    </div>
   </section>
 
   <section class="section" id="tools" aria-labelledby="tools-title">
@@ -1067,7 +1090,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide">
     <nav class="footer-tools" aria-label="다른 무료 도구">
       <span>다른 무료 도구:</span>
-      <a href="tax2027/">2027 연말정산 환급·카드 공제 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="aice-hub/">AICE Associate 25선 실전 합격 허브</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/quote/">부가세·견적서 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/bep/">손익분기점(BEP) 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/margin/">자영업 원가·배달 마진 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="en/bep/">BEP Calculator (EN)</a><span class="footer-sep" aria-hidden="true">·</span><a href="en/invoice/">Sales Tax &amp; Invoice (EN)</a><span class="footer-sep" aria-hidden="true">·</span><a href="salary2027/">2027 연봉 실수령액·퇴직금 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="games/gridpulse/">GridPulse 퍼즐 게임</a><span class="footer-sep" aria-hidden="true">·</span><a href="games/nexmerge/">NexMerge 퍼즐 게임</a>
+      <a href="compare/">비교·요약 허브 5편</a><span class="footer-sep" aria-hidden="true">·</span><a href="tax2027/">2027 연말정산 환급·카드 공제 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="aice-hub/">AICE Associate 25선 실전 합격 허브</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/quote/">부가세·견적서 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/bep/">손익분기점(BEP) 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/margin/">자영업 원가·배달 마진 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="en/bep/">BEP Calculator (EN)</a><span class="footer-sep" aria-hidden="true">·</span><a href="en/invoice/">Sales Tax &amp; Invoice (EN)</a><span class="footer-sep" aria-hidden="true">·</span><a href="salary2027/">2027 연봉 실수령액·퇴직금 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="games/gridpulse/">GridPulse 퍼즐 게임</a><span class="footer-sep" aria-hidden="true">·</span><a href="games/nexmerge/">NexMerge 퍼즐 게임</a>
     </nav>
     <p class="footer-tools"><span>유료 자료:</span> <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~)</a></p>
     <p>문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
