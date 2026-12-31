@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류 계산기 | 전기 실무 허브</title>
+<meta name="description" content="2027년 1회 전기기사 실기 대비 단답·공식 100선 실전 퀴즈(15문제 무료 체험)와 KEC 232.3.9 전압강하·허용전류·차단기 간이 계산기를 한 페이지에서. 외부 서버 없이 바로 열리는 정적 웹 앱.">
+<meta name="keywords" content="전기기사 실기, 전기기사 실기 퀴즈, 전기기사 단답, 전압강하 계산기, KEC, 한국전기설비규정, 허용전류, 차단기 용량, 232.3.9, 전기 실무 계산기">
+<meta name="author" content="전기 실무 허브">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F2EFE7" id="themeColorMeta">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전기 실무 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류 계산기">
+<meta property="og:description" content="실기 단답·공식 100선 실전 퀴즈 15문제 무료 체험 + KEC 232.3.9 전압강하·허용전류·차단기 간이 계산기. 한 페이지 정적 웹 앱.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전기기사 실기 100선 퀴즈와 KEC 전압강하·허용전류 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전기기사 실기 100선 퀴즈 + KEC 실무 계산기">
+<meta name="twitter:description" content="실기 단답·공식 100선 15문제 무료 체험 + KEC 전압강하·허용전류 계산기.">
+<meta name="twitter:image" content="og-image.png">
+<!-- 배포 시 실제 주소로 canonical·og:url 을 추가하세요 (README 8장 참고) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"전기기사 실기 100선 퀴즈 + KEC 전기 실무 계산기","applicationCategory":"EducationalApplication","operatingSystem":"All","inLanguage":"ko","browserRequirements":"HTML5, JavaScript","description":"전기기사 실기 단답·계산공식 100선 실전 퀴즈(15문제 무료 체험)와 KEC 232.3.9 전압강하·허용전류·차단기 간이 선정 계산기. 정적 HTML 한 파일로 동작.","offers":{"@type":"Offer","price":"2900","priceCurrency":"KRW","description":"PRO 잠금 해제 (런칭 특가) — 나머지 85문제·오답 집중 복습·모의고사 20문항·계산기 PDF 리포트"},"featureList":["전기기사 실기 100선 실전 퀴즈 (15문제 무료 체험)","오답 집중 복습(오답노트)","모의고사 20문항 랜덤","KEC 232.3.9 전압강하 계산기","허용전류·차단기 용량 간이 선정표","결과 인쇄·PDF 리포트 저장 (PRO)"]}
+</script>
+<script>
+(function () {
+  var t = null;
+  try { t = window.localStorage.getItem('elecHub.theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+/* ─────────────────────────────────────────────────────────────
+ * paid-elec-hub · app.css
+ * 전기기사 실기 100선 퀴즈 + KEC 전기 실무 계산기 (모바일 퍼스트 · 다크/라이트)
+ * ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
+  --bg: #F2EFE7;
+  --bg-glow: #FCF9F2;
+  --ink: #1C2230;
+  --ink-2: #3C465C;
+  --muted: #566078;
+  --line: #E3DED2;
+  --card: #FFFFFF;
+  --card-line: rgba(20, 33, 61, 0.10);
+  --shadow: 0 14px 34px rgba(20, 33, 61, 0.10), 0 2px 6px rgba(20, 33, 61, 0.05);
+  --surface: #F6F4EE;
+  --chip: #FFFFFF;
+  --chip-line: #DDD6C6;
+  --chip-ink: #3C465C;
+  --chip-on: #14213D;
+  --chip-on-ink: #FFFFFF;
+  --kw-bg: #F6F4EE;
+  --kw-line: #E7E2D6;
+  --kw-ink: #1C2230;
+  --tip-bg: #FFF6E5;
+  --tip-line: #F1D7A2;
+  --tip-ink: #5C3D05;
+  --tip-label: #A26A07;
+  --ok: #157349;
+  --ok-soft: #E2F3EA;
+  --ok-deep: #12613E;
+  --ok-line: #9BCFB4;
+  --bad: #A63A2A;
+  --bad-soft: #FBEAE6;
+  --bad-deep: #8B2E20;
+  --bad-line: #E3B5AB;
+  --warn-soft: #FDF0D8;
+  --warn-deep: #7A4E05;
+  --warn-line: #E7BC69;
+  --accent: #C9861E;
+  --accent-soft: #FBF0DB;
+  --accent-ink: #7A4A05;
+  --accent-line: #E7C98F;
+  --nav-bg: #FFFFFF;
+  --nav-line: #DDD6C6;
+  --nav-ink: #3C465C;
+  --toast-bg: #14213D;
+  --toast-ink: #FFFFFF;
+  --backdrop: rgba(10, 16, 30, 0.58);
+  --bar-bg: rgba(242, 239, 231, 0.94);
+  --blue: #2B5EA8;
+  --blue-soft: #E6EEFA;
+  --blue-line: #B9CEEA;
+  --input-bg: #FFFFFF;
+  --input-line: #CFC8B8;
+  --lock-bg: #14213D;
+  --lock-ink: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1220;
+  --bg-glow: #15213C;
+  --ink: #E9EEF8;
+  --ink-2: #C7D0E2;
+  --muted: #9AA6BD;
+  --line: #232D47;
+  --card: #151F36;
+  --card-line: rgba(255, 255, 255, 0.08);
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30);
+  --surface: #0F1729;
+  --chip: #131C31;
+  --chip-line: #2C3858;
+  --chip-ink: #C7D0E2;
+  --chip-on: #F2B450;
+  --chip-on-ink: #1B1402;
+  --kw-bg: #0F1729;
+  --kw-line: #243050;
+  --kw-ink: #E6ECFA;
+  --tip-bg: #2A2212;
+  --tip-line: #584823;
+  --tip-ink: #F4D795;
+  --tip-label: #F0BC5A;
+  --ok: #2FA36C;
+  --ok-soft: #12301F;
+  --ok-deep: #7FDDB0;
+  --ok-line: #2C5C45;
+  --bad: #E07A66;
+  --bad-soft: #3A1B16;
+  --bad-deep: #F8B3A3;
+  --bad-line: #6B342A;
+  --warn-soft: #33260D;
+  --warn-deep: #F6CE86;
+  --warn-line: #6A5222;
+  --accent: #F2B95C;
+  --accent-soft: #3A2D12;
+  --accent-ink: #F8D28A;
+  --accent-line: #6A5222;
+  --nav-bg: #131C31;
+  --nav-line: #2C3858;
+  --nav-ink: #C7D0E2;
+  --toast-bg: #EDF1FA;
+  --toast-ink: #101828;
+  --backdrop: rgba(0, 0, 0, 0.68);
+  --bar-bg: rgba(11, 18, 32, 0.94);
+  --blue: #8FB6F2;
+  --blue-soft: #15294A;
+  --blue-line: #2C4A78;
+  --input-bg: #0F1729;
+  --input-line: #33405F;
+  --lock-bg: #F2B450;
+  --lock-ink: #1B1402;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -180px, var(--bg-glow), transparent 70%), var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.5;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+body.modal-open { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+a { color: var(--blue); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 8px; top: 8px; z-index: 200; background: var(--card); padding: 8px 12px; border-radius: 10px; }
+
+.app {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── top bar ───────────────────────────── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 16px 4px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+.brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; letter-spacing: -0.015em; color: var(--ink); min-width: 0; }
+.brand .bolt { font-size: 19px; line-height: 1; }
+.brand .sub { color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pro-badge {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+  background: var(--accent); color: #1B1402; border-radius: 999px; padding: 3px 8px;
+}
+.top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; background: var(--card); border: 1px solid var(--line);
+}
+
+/* ── tabs ──────────────────────────────── */
+.tabs {
+  display: flex; gap: 8px; padding: 8px 16px 6px;
+  position: sticky; top: 0; z-index: 30;
+  background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  flex: 1 1 0; min-height: 46px; border-radius: 14px; padding: 0 8px;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+  color: var(--chip-ink); background: var(--chip); border: 1.5px solid var(--chip-line);
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+}
+.tab[aria-selected="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+
+main { flex: 1 1 auto; padding-bottom: 8px; }
+
+/* ── quiz progress ─────────────────────── */
+.progress-wrap { padding: 10px 16px 4px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 6px; }
+.progress-head .ptitle { min-width: 0; }
+.progress-head .pct { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 13.5px; flex: 0 0 auto; }
+.track { height: 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pmeta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+.pmeta .m-ok { color: var(--ok-deep); font-weight: 800; }
+.pmeta .m-no { color: var(--bad-deep); font-weight: 800; }
+
+/* ── mode chips ────────────────────────── */
+.mode-chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mode-chips::-webkit-scrollbar { display: none; }
+.chip {
+  position: relative;
+  flex: 0 0 auto; min-height: 44px; padding: 0 13px; border-radius: 999px;
+  border: 1.5px solid var(--chip-line); background: var(--chip); color: var(--chip-ink);
+  font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); border-color: var(--chip-on); }
+.chip .cnt { font-size: 11.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(127, 127, 127, 0.16); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, 0.24); }
+.chip .lk { font-size: 11px; }
+
+/* ── question card ─────────────────────── */
+.quiz-body { padding: 4px 16px 6px; }
+.qcard {
+  position: relative; background: var(--card); color: var(--ink);
+  border: 1px solid var(--card-line); border-top: 5px solid var(--accent);
+  border-radius: 22px; box-shadow: var(--shadow); padding: 15px 16px 16px;
+  overflow: hidden;
+}
+.qcard::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(340px 200px at 100% 0%, var(--accent-soft), transparent 72%);
+}
+.qcard > * { position: relative; z-index: 1; }
+.qtop { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+.badge {
+  flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800;
+  color: var(--accent-ink); background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; letter-spacing: -0.01em;
+}
+.qpart { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--muted); }
+.qid { margin-left: auto; font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; flex: 0 0 auto; }
+.pill { flex: 0 0 auto; display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; white-space: nowrap; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.pill.ok { background: var(--ok-soft); color: var(--ok-deep); border-color: var(--ok-line); }
+.pill.no { background: var(--bad-soft); color: var(--bad-deep); border-color: var(--bad-line); }
+
+.qmeta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.qmeta-row .pos { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.exam-timer { font-family: var(--mono); font-weight: 800; color: var(--bad-deep); background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+
+.qtitle { margin: 10px 0 0; font-size: clamp(20px, 5.6vw, 25px); line-height: 1.4; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+
+.ans-label { display: block; margin: 14px 0 5px; font-size: 12px; font-weight: 800; color: var(--muted); }
+.ans-input {
+  width: 100%; min-height: 54px; resize: vertical; border-radius: 14px; padding: 10px 12px;
+  border: 1.5px solid var(--input-line); background: var(--input-bg); color: var(--ink);
+  font: inherit; font-size: 14.5px; line-height: 1.5;
+}
+.ans-input::placeholder { color: var(--muted); opacity: 0.85; }
+.ans-input:disabled { opacity: 0.75; }
+
+.btn-primary {
+  min-height: 50px; border-radius: 16px; padding: 0 18px; background: var(--chip-on); color: var(--chip-on-ink);
+  font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.btn-primary:active { transform: scale(0.985); }
+.btn-primary.btn-block { width: 100%; margin-top: 12px; }
+.btn-ghost {
+  width: 100%; min-height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.hint-line { margin: 8px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+.answer-block { margin-top: 14px; display: flex; flex-direction: column; gap: 9px; }
+.answer-label { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-ink); }
+.answer-label::before { content: ""; width: 4px; height: 13px; border-radius: 2px; background: var(--accent); }
+.kw {
+  margin: 0; padding: 12px 13px; background: var(--kw-bg); border: 1px solid var(--kw-line); border-radius: 14px;
+  font-family: var(--mono); font-size: clamp(11.5px, 3.2vw, 13.5px); line-height: 1.7; color: var(--kw-ink);
+  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; letter-spacing: 0; font-variant-numeric: tabular-nums; max-width: 100%;
+}
+.kw-line { display: block; }
+.kw-bullet { padding-left: 1.2em; text-indent: -1.2em; }
+.kw-num { padding-left: 1.6em; text-indent: -1.6em; }
+.tip { display: flex; flex-direction: column; gap: 4px; padding: 10px 13px 11px; background: var(--tip-bg); border: 1px solid var(--tip-line); border-radius: 14px; }
+.tip-label { font-size: 11.5px; font-weight: 800; color: var(--tip-label); letter-spacing: 0.02em; }
+.tip-text { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--tip-ink); word-break: keep-all; overflow-wrap: anywhere; }
+
+.grade-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.grade-box p { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink-2); text-align: center; }
+.grade-row { display: flex; gap: 10px; }
+.grade { flex: 1 1 0; min-height: 54px; border-radius: 16px; font-size: 15.5px; font-weight: 800; border: 1.5px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.grade.ok { background: var(--ok-soft); color: var(--ok-deep); border-color: var(--ok-line); }
+.grade.no { background: var(--bad-soft); color: var(--bad-deep); border-color: var(--bad-line); }
+.grade:active { transform: scale(0.98); }
+
+.graded-banner { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.graded-banner.ok { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+.graded-banner.no { background: var(--bad-soft); color: var(--bad-deep); border: 1px solid var(--bad-line); }
+
+.qnav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.nav-btn { width: 56px; height: 46px; border-radius: 14px; border: 1px solid var(--nav-line); background: var(--nav-bg); color: var(--nav-ink); font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+.qnav .pos { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--muted); min-width: 92px; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* ── empty state / exam / conversion ───── */
+.panel-card {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 22px 18px 20px;
+}
+.panel-card h2 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.panel-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.panel-card .muted { color: var(--muted); }
+.empty { text-align: center; }
+.empty .emoji { font-size: 42px; line-height: 1; margin-bottom: 8px; }
+
+.conv-hero { text-align: center; margin-bottom: 14px; }
+.conv-hero .kicker { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--ok-deep); background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
+.conv-hero h2 { font-size: 24px; margin: 0 0 6px; }
+.conv-hero p { color: var(--muted); font-size: 13.5px; margin: 0; }
+.score-strip { display: flex; gap: 8px; margin: 12px 0 4px; }
+.score-box { flex: 1 1 0; border-radius: 16px; padding: 12px 8px; text-align: center; background: var(--surface); border: 1px solid var(--line); }
+.score-box b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--ink); }
+.score-box span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.score-box.ok b { color: var(--ok-deep); }
+.score-box.no b { color: var(--bad-deep); }
+
+.wrong-box { margin-top: 12px; padding: 12px 13px; border-radius: 14px; background: var(--bad-soft); border: 1px solid var(--bad-line); }
+.wrong-box h3 { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--bad-deep); }
+.wrong-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.wrong-box li { font-size: 12.5px; font-weight: 600; color: var(--bad-deep); line-height: 1.45; overflow-wrap: anywhere; }
+.wrong-box li b { font-family: var(--mono); font-weight: 800; margin-right: 4px; }
+.all-right { margin-top: 12px; padding: 12px 13px; border-radius: 14px; background: var(--ok-soft); border: 1px solid var(--ok-line); color: var(--ok-deep); font-size: 13px; font-weight: 800; text-align: center; }
+
+.offer { margin-top: 16px; border-radius: 20px; padding: 16px 15px 14px; background: linear-gradient(180deg, var(--accent-soft), var(--card) 70%); border: 1.5px solid var(--accent-line); }
+.offer .offer-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-ink); }
+.offer h3 { margin: 4px 0 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+.offer ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.offer li { font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; padding-left: 20px; position: relative; }
+.offer li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--ok-deep); font-weight: 800; }
+.price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.price-row .strike { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+.price-row .now { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.price-row .tag { font-size: 11px; font-weight: 800; background: var(--bad); color: #FFFFFF; border-radius: 999px; padding: 3px 8px; }
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px; border-radius: 16px;
+  background: var(--accent); color: #1B1402; font-size: 15.5px; font-weight: 800; text-decoration: none; letter-spacing: -0.01em;
+  box-shadow: 0 8px 20px rgba(201, 134, 30, 0.28);
+}
+.cta:active { transform: scale(0.985); }
+.offer .btn-ghost { margin-top: 8px; background: var(--card); }
+.offer .note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+.exam-intro .exam-rules { margin: 10px 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.exam-intro .exam-rules li { font-size: 13.5px; font-weight: 600; color: var(--ink-2); padding-left: 20px; position: relative; }
+.exam-intro .exam-rules li::before { content: "•"; position: absolute; left: 6px; color: var(--accent); font-weight: 800; }
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.result-grid .rg { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.result-grid .rg span { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.result-grid .rg b { font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.result-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+/* ── quiz footer: list / pdf / reset ───── */
+.quiz-footer { padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 8px; }
+.foot-btn {
+  width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; text-align: left;
+}
+.foot-btn .lock-tag { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; background: var(--lock-bg); color: var(--lock-ink); border-radius: 999px; padding: 3px 8px; letter-spacing: 0.04em; }
+.foot-btn .lock-tag.free { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+.qlist { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 12px 12px 10px; }
+.qlist-part { margin-bottom: 10px; }
+.qlist-part:last-child { margin-bottom: 0; }
+.qlist-part h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--muted); }
+.qlist-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.qnum {
+  min-height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-family: var(--mono); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums;
+}
+.qnum.ok { background: var(--ok-soft); color: var(--ok-deep); border-color: var(--ok-line); }
+.qnum.no { background: var(--bad-soft); color: var(--bad-deep); border-color: var(--bad-line); }
+.qnum.locked { background: var(--surface); color: var(--muted); border-style: dashed; }
+.qnum.current { box-shadow: 0 0 0 2px var(--accent); }
+.link-btn { align-self: center; min-height: 40px; padding: 0 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── calculator ────────────────────────── */
+.calc-head-wrap { padding: 14px 16px 4px; }
+.h1 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.lead { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+.disclaimer { margin: 0 0 4px; padding: 10px 12px; border-radius: 14px; background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-deep); font-size: 12px; font-weight: 600; line-height: 1.55; }
+.calc-card {
+  margin: 12px 16px 0; background: var(--card); border: 1px solid var(--card-line); border-top: 5px solid var(--accent);
+  border-radius: 22px; box-shadow: var(--shadow); padding: 15px 15px 14px;
+}
+.calc-card .calc-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.calc-card .num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+.calc-card h2 { margin: 0 0 2px; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+.calc-card .calc-head p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+.seg { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 10px; }
+.seg button { flex: 1 1 0; min-height: 42px; border-radius: 11px; font-size: 12.5px; font-weight: 800; color: var(--chip-ink); padding: 0 4px; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--chip-on); color: var(--chip-on-ink); }
+
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; margin-bottom: 10px; }
+.field-grid.single-mobile { grid-template-columns: 1fr; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; color: var(--ink-2); min-width: 0; }
+.field input, .field select {
+  width: 100%; min-height: 46px; border-radius: 12px; border: 1.5px solid var(--input-line); background: var(--input-bg); color: var(--ink);
+  padding: 0 11px; font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.field select { padding-right: 6px; font-size: 13.5px; text-overflow: ellipsis; }
+.field .unit-hint { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+.result { margin-top: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); padding: 12px 13px; }
+.result-empty { font-size: 13px; color: var(--muted); font-weight: 600; text-align: center; padding: 6px 0; }
+.res-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.res-value { display: inline-flex; align-items: baseline; gap: 4px; }
+.res-value .num { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.res-value .unit { font-size: 14px; font-weight: 800; color: var(--muted); }
+.res-pct { font-size: 15px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.verdict { margin-left: auto; display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+.verdict.pass { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+.verdict.fail { background: var(--bad-soft); color: var(--bad-deep); border: 1px solid var(--bad-line); }
+.res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 10px; }
+.res-grid > div { min-width: 0; }
+.res-grid span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.res-grid b { font-size: 12.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.res-note { margin: 9px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.55; }
+.res-note.alt-ok { color: var(--ok-deep); }
+.res-note strong { color: var(--ink-2); }
+
+.finder { padding: 11px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; }
+.finder .field { margin-bottom: 8px; }
+.finder-result { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.6; }
+.finder-result b { color: var(--ink); font-weight: 800; font-variant-numeric: tabular-nums; }
+.finder-result .big { font-size: 17px; font-weight: 800; color: var(--accent-ink); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+table.amp { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+table.amp caption { caption-side: top; text-align: left; padding: 8px 10px 6px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); line-height: 1.4; }
+table.amp th, table.amp td { padding: 6px 3px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.amp th:first-child, table.amp td:first-child { text-align: left; font-family: var(--mono); font-weight: 800; padding-left: 9px; }
+table.amp thead th { font-size: 10.5px; font-weight: 800; color: var(--muted); background: var(--surface); position: sticky; top: 0; white-space: normal; line-height: 1.25; vertical-align: bottom; }
+table.amp tbody tr:last-child td { border-bottom: 0; }
+table.amp tbody tr.sel { background: var(--accent-soft); }
+table.amp tbody tr.sel td { color: var(--accent-ink); font-weight: 800; }
+.fine { margin: 8px 2px 0; font-size: 11px; line-height: 1.55; color: var(--muted); }
+.calc-actions { margin-top: 12px; }
+.print-btn {
+  width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px dashed var(--accent-line); background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 10px;
+}
+.print-btn .lock-tag { font-size: 10.5px; font-weight: 800; background: var(--lock-bg); color: var(--lock-ink); border-radius: 999px; padding: 3px 8px; letter-spacing: 0.04em; }
+.print-btn .lock-tag.free { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+
+/* ── footer ────────────────────────────── */
+.footer { padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.footer p { margin: 0 0 2px; }
+.footer a { color: var(--muted); }
+
+/* ── toast ─────────────────────────────── */
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 10px);
+  background: var(--toast-bg); color: var(--toast-ink); font-size: 13px; font-weight: 700;
+  padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 120;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── modals ────────────────────────────── */
+.modal-backdrop { position: fixed; inset: 0; background: var(--backdrop); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; overflow-y: auto; }
+.modal {
+  position: relative; width: 100%; max-width: 380px; max-height: calc(100dvh - 32px); overflow-y: auto;
+  background: var(--card); color: var(--ink); border-radius: 22px; padding: 20px 18px 18px; border: 1px solid var(--card-line);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); animation: popIn 0.18s ease-out;
+}
+@keyframes popIn { from { opacity: 0; transform: scale(0.96) translateY(6px); } to { opacity: 1; transform: none; } }
+.modal h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; padding-right: 36px; }
+.modal p { margin: 0 0 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.modal-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+.pw-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
+.pw-reason { font-size: 13.5px !important; font-weight: 700; color: var(--ink-2) !important; }
+.pw-list { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.pw-list li { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; padding-left: 19px; position: relative; }
+.pw-list li::before { content: "✓"; position: absolute; left: 0; color: var(--ok-deep); font-weight: 800; }
+.pw-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pw-price .strike { font-size: 12.5px; color: var(--muted); text-decoration: line-through; }
+.pw-price .now { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pw-price .tag { font-size: 10.5px; font-weight: 800; background: var(--bad); color: #FFFFFF; border-radius: 999px; padding: 3px 8px; }
+.pw-note { font-size: 11.5px !important; color: var(--muted) !important; }
+.code-row { display: flex; gap: 8px; }
+.code-row input {
+  flex: 1 1 auto; min-width: 0; min-height: 48px; border-radius: 13px; border: 1.5px solid var(--input-line); background: var(--input-bg); color: var(--ink);
+  padding: 0 12px; font: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: 0.02em;
+}
+.code-row .btn-primary { flex: 0 0 auto; min-height: 48px; padding: 0 16px; font-size: 14.5px; }
+.err { margin: 8px 0 0 !important; font-size: 12.5px !important; font-weight: 800; color: var(--bad-deep) !important; }
+.modal.shake { animation: shake 0.32s ease; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.modal-actions button { flex: 1 1 0; min-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 800; }
+.btn-cancel { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); }
+.btn-danger { background: var(--bad); color: #FFFFFF; }
+.btn-dark { background: var(--chip-on); color: var(--chip-on-ink); }
+
+.pdf-toc { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.pdf-toc li { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+.pdf-toc li b { font-family: var(--mono); color: var(--muted); font-weight: 800; flex: 0 0 auto; }
+
+/* ── print report ──────────────────────── */
+#printReport { display: none; }
+
+/* ── tablet / desktop ──────────────────── */
+@media (min-width: 600px) {
+  .brand { font-size: 17px; }
+  .topbar, .progress-wrap, .mode-chips, .quiz-body, .quiz-footer, .calc-head-wrap { padding-left: 24px; padding-right: 24px; }
+  .tabs { padding-left: 24px; padding-right: 24px; }
+  .calc-card { margin-left: 24px; margin-right: 24px; padding: 18px 20px 16px; }
+  .qcard { padding: 18px 22px 20px; }
+  .qtitle { font-size: 27px; }
+  .qlist-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+  .qnum { min-height: 36px; }
+  .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field-grid.single-mobile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .app { max-width: 1080px; }
+  .progress-wrap, .mode-chips, .quiz-body, .quiz-footer { max-width: 760px; width: 100%; margin-left: auto; margin-right: auto; }
+  .calc-head-wrap { max-width: 1000px; margin: 0 auto; width: 100%; }
+  .calc-card { max-width: 1000px; margin-left: auto; margin-right: auto; }
+  .res-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-height: 660px) {
+  .qtitle { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ── print ─────────────────────────────── */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #FFFFFF !important; color: #111827 !important; }
+  body > *:not(#printReport) { display: none !important; }
+  #printReport { display: block !important; font-size: 11.5pt; line-height: 1.55; color: #111827; }
+  #printReport h1 { margin: 0 0 2px; font-size: 20pt; letter-spacing: -0.02em; }
+  #printReport .pr-sub { margin: 0 0 14px; font-size: 9.5pt; color: #4B5563; }
+  #printReport h2 { margin: 16px 0 6px; font-size: 13pt; border-bottom: 2px solid #111827; padding-bottom: 3px; }
+  #printReport table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  #printReport th, #printReport td { border: 1px solid #9CA3AF; padding: 6px 8px; text-align: left; vertical-align: top; }
+  #printReport th { background: #F3F4F6; width: 32%; font-weight: 700; }
+  #printReport .pr-big { font-size: 15pt; font-weight: 800; }
+  #printReport .pr-ok { color: #065F46; font-weight: 800; }
+  #printReport .pr-no { color: #991B1B; font-weight: 800; }
+  #printReport .pr-note { margin-top: 14px; font-size: 9pt; color: #4B5563; border-top: 1px solid #9CA3AF; padding-top: 8px; }
+  #printReport .pr-foot { margin-top: 18px; font-size: 8.5pt; color: #6B7280; text-align: right; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="bolt" aria-hidden="true">⚡</span>
+      <span>전기 실무 허브</span>
+      <span class="pro-badge" id="proBadge" hidden>PRO</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="다크 테마로 전환">🌙</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="tab" role="tab" id="tabQuiz" aria-selected="true" aria-controls="panelQuiz" data-tab="quiz">📝 실기 100선 퀴즈</button>
+    <button type="button" class="tab" role="tab" id="tabCalc" aria-selected="false" aria-controls="panelCalc" data-tab="calc" tabindex="-1">🧮 KEC 실무 계산기</button>
+  </nav>
+
+  <main id="main">
+    <!-- ══════════ TAB 1 · 전기기사 실기 100선 실전 퀴즈 ══════════ -->
+    <section id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz">
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span class="ptitle" id="pTitle">2027년 1회 전기기사 실기 대비 · 15문제 무료 체험 중</span>
+          <span class="pct" id="pPct">0%</span>
+        </div>
+        <div class="track" id="pTrack" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fill" id="pFill"></div>
+        </div>
+        <div class="pmeta" id="pMeta"></div>
+      </div>
+
+      <div class="mode-chips" id="modeChips" role="group" aria-label="학습 모드"></div>
+
+      <div class="quiz-body" id="quizBody"></div>
+
+      <div class="quiz-footer">
+        <button type="button" class="foot-btn" id="listToggle" aria-expanded="false" aria-controls="qlistWrap">
+          <span>📋 문제 목록 · E01–E100</span>
+          <span class="lock-tag" id="listLockTag">15문제 무료</span>
+        </button>
+        <div class="qlist" id="qlistWrap" hidden></div>
+
+        <button type="button" class="foot-btn" id="pdfTeaser">
+          <span>📄 43쪽 PDF 「전기기사 실기 단답·계산공식 100선」 구성 보기</span>
+          <span class="lock-tag" id="pdfLockTag">🔒 PRO</span>
+        </button>
+
+        <button type="button" class="link-btn" id="resetQuizBtn">학습 기록 초기화</button>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 2 · KEC 전기 실무 계산기 ══════════ -->
+    <section id="panelCalc" role="tabpanel" aria-labelledby="tabCalc" hidden>
+      <div class="calc-head-wrap">
+        <h1 class="h1">🧮 KEC 전기 실무 계산기</h1>
+        <p class="lead">전압강하·허용전류·차단기 용량을 공개 KEC 기준으로 바로 계산해요. <b>전기기사 수험생과 시공·점검 실무 공용</b> — 입력하면 결과가 즉시 나와요.</p>
+        <p class="disclaimer" role="note">⚠️ <b>참고용 간이 계산기</b> — 공개 한국전기설비규정(KEC 232.3.9 · 232.5)과 KS C IEC 60364-5-52 부속서 B 기본치를 쓴 값이에요. 실제 설계·시공은 최신 KEC 원문, 제조사 허용전류표, 현장 조건(공사방법·주위온도·회로 수)을 반드시 확인하세요.</p>
+      </div>
+
+      <!-- ① 전압강하 계산기 -->
+      <article class="calc-card" id="vdCard" aria-labelledby="vdTitle">
+        <div class="calc-head">
+          <span class="num" aria-hidden="true">①</span>
+          <div>
+            <h2 id="vdTitle">전압강하 계산기</h2>
+            <p>전선 굵기·거리·전류·역률로 전압강하[V]와 강하율[%]을 계산하고 KEC 232.3.9 허용치와 비교해요.</p>
+          </div>
+        </div>
+
+        <div class="seg" id="vdScheme" role="group" aria-label="배전 방식">
+          <button type="button" data-scheme="1p2w" aria-pressed="true">단상 2선식</button>
+          <button type="button" data-scheme="3p3w" aria-pressed="false">삼상 3선식</button>
+          <button type="button" data-scheme="3p4w" aria-pressed="false">삼상 4선식</button>
+        </div>
+
+        <div class="field-grid">
+          <label class="field" for="vdMaterial">전선 재질
+            <select id="vdMaterial">
+              <option value="cu">연동 (1/58)</option>
+              <option value="cuh">경동 (1/56 · 도전율 97%)</option>
+              <option value="al">알루미늄 (1/35)</option>
+            </select>
+          </label>
+          <label class="field" for="vdArea">전선 단면적 [mm²]
+            <input id="vdArea" type="number" inputmode="decimal" value="6" min="0.5" step="0.5" list="stdSizes" autocomplete="off">
+          </label>
+          <label class="field" for="vdLength">선로 길이 [m]
+            <input id="vdLength" type="number" inputmode="decimal" value="50" min="1" step="1" autocomplete="off">
+          </label>
+          <label class="field" for="vdCurrent">부하 전류 [A]
+            <input id="vdCurrent" type="number" inputmode="decimal" value="30" min="0.1" step="0.1" autocomplete="off">
+          </label>
+          <label class="field" for="vdPf">역률 [%]
+            <input id="vdPf" type="number" inputmode="decimal" value="100" min="1" max="100" step="1" autocomplete="off">
+          </label>
+          <label class="field" for="vdVoltage">기준 전압 [V]
+            <input id="vdVoltage" type="number" inputmode="decimal" value="220" min="1" step="1" autocomplete="off">
+          </label>
+        </div>
+        <datalist id="stdSizes">
+          <option value="1.5"></option><option value="2.5"></option><option value="4"></option><option value="6"></option>
+          <option value="10"></option><option value="16"></option><option value="25"></option><option value="35"></option>
+          <option value="50"></option><option value="70"></option><option value="95"></option><option value="120"></option>
+          <option value="150"></option><option value="185"></option><option value="240"></option><option value="300"></option>
+        </datalist>
+
+        <div class="field-grid single-mobile">
+          <label class="field" for="vdSupply">수전 방식 (KEC 232.3.9)
+            <select id="vdSupply">
+              <option value="low">저압 수전 (조명 3% · 기타 5%)</option>
+              <option value="high">고압 이상 수전 (조명 6% · 기타 8%)</option>
+            </select>
+          </label>
+          <label class="field" for="vdLoadType">부하 유형
+            <select id="vdLoadType">
+              <option value="light">조명</option>
+              <option value="other">기타 (동력·전열)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="result" id="vdResult" aria-live="polite"></div>
+
+        <div class="calc-actions">
+          <button type="button" class="print-btn" id="vdPrintBtn" data-print="vd">🖨️ 결과 인쇄 · PDF 리포트 저장 <span class="lock-tag" id="vdPrintLock">🔒 PRO</span></button>
+        </div>
+      </article>
+
+      <!-- ② 허용전류·차단기 용량 간이 선정표 -->
+      <article class="calc-card" id="ampCard" aria-labelledby="ampTitle">
+        <div class="calc-head">
+          <span class="num" aria-hidden="true">②</span>
+          <div>
+            <h2 id="ampTitle">허용전류·차단기 용량 간이 선정표</h2>
+            <p>부하 전류를 넣으면 최소 전선 굵기와 권장 차단기 정격을 찾아 주고, 구리 도체 허용전류표를 보여 줘요.</p>
+          </div>
+        </div>
+
+        <div class="finder">
+          <label class="field" for="afCurrent">부하 전류 I_B [A]
+            <input id="afCurrent" type="number" inputmode="decimal" value="30" min="0.1" step="0.1" autocomplete="off">
+          </label>
+          <div class="seg" id="afPhase" role="group" aria-label="상 구분">
+            <button type="button" data-phase="single" aria-pressed="true">단상 2선</button>
+            <button type="button" data-phase="three" aria-pressed="false">삼상 3선</button>
+          </div>
+          <div class="seg" id="afIns" role="group" aria-label="전선 종류">
+            <button type="button" data-ins="iv" aria-pressed="true">IV · PVC 70℃</button>
+            <button type="button" data-ins="xlpe" aria-pressed="false">HFIX·CV · XLPE 90℃</button>
+          </div>
+          <div class="finder-result" id="afResult" aria-live="polite"></div>
+        </div>
+
+        <div class="table-wrap" id="ampTableWrap"></div>
+        <p class="fine">조건: 구리 도체 · 공사방법 B1(전선관 노출·콘크리트 매입) · 주위 30℃ · 1회로 단독 기준. 주위온도·회로 수 보정계수는 반영하지 않았어요. 알루미늄 도체·다른 공사방법은 별도 표(KS C IEC 60364-5-52)를 확인하세요. 권장 차단기 = 허용전류 이하의 가장 큰 표준 정격(KEC 212.4 I_B ≤ I_n ≤ I_Z).</p>
+
+        <div class="calc-actions">
+          <button type="button" class="print-btn" id="ampPrintBtn" data-print="amp">🖨️ 결과 인쇄 · PDF 리포트 저장 <span class="lock-tag" id="ampPrintLock">🔒 PRO</span></button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>공개 국가기술자격 교과 지식 + 공개 한국전기설비규정(KEC) 기준 · 특정 회사·기관 내부 자료 없음</p>
+    <p>2026년 12월 초판 · <a href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">리틀리 상품 페이지</a></p>
+  </footer>
+</div>
+
+<!-- ══════════ 페이월 모달 ══════════ -->
+<div class="modal-backdrop" id="paywallModal" hidden>
+  <div class="modal paywall" id="pwDialog" role="dialog" aria-modal="true" aria-labelledby="pwTitle" aria-describedby="pwReason">
+    <button type="button" class="modal-x" id="pwClose" aria-label="닫기">✕</button>
+    <span class="pw-badge">🔒 PRO 전용</span>
+    <h2 id="pwTitle">이 기능은 PRO 전용이에요</h2>
+    <p class="pw-reason" id="pwReason">E16부터는 PRO에서 열려요.</p>
+    <ul class="pw-list">
+      <li>나머지 85문제(E16–E100) 실전 퀴즈 + 모범답안·해설</li>
+      <li>오답 집중 복습 — 틀린 문제만 모아 다시 풀기</li>
+      <li>모의고사 20문항 랜덤 (5개 파트 × 4문제 · 25분 타이머)</li>
+      <li>KEC 계산기 결과 인쇄 · PDF 리포트 저장</li>
+      <li>43쪽 PDF 「전기기사 실기 단답·계산공식 100선」 구성 안내</li>
+    </ul>
+    <div class="pw-price"><span class="strike">정가 9,900원</span><span class="now">2,900원</span><span class="tag">런칭 특가</span></div>
+    <a class="cta" id="pwCta" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">💳 리틀리에서 결제하고 코드 받기 →</a>
+    <p class="pw-note">결제 완료 후 리틀리 <b>자동 전달 메시지</b>로 잠금 해제 코드가 발송돼요. 코드를 아래에 넣으면 이 브라우저에서 바로 열려요.</p>
+    <form id="pwForm" novalidate>
+      <label class="field" for="pwCode">잠금 해제 코드</label>
+      <div class="code-row">
+        <input id="pwCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: ELEC100-PRO-XXXX">
+        <button type="submit" class="btn-primary" id="pwSubmit">열기</button>
+      </div>
+      <p class="err" id="pwError" role="alert" hidden>코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ 43쪽 PDF 안내 모달 ══════════ -->
+<div class="modal-backdrop" id="pdfModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+    <button type="button" class="modal-x" id="pdfClose" aria-label="닫기">✕</button>
+    <span class="pw-badge">📄 PRO 구매자 리소스</span>
+    <h2 id="pdfTitle">43쪽 PDF 구성 안내</h2>
+    <p>「전기기사 실기 단답·계산공식 100선」 A4 43쪽 PDF(약 1.39MB · 텍스트 복사 가능)가 리틀리 상품에 함께 들어 있어요. 결제 후 <a href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">litt.ly/dailykitlab/sale/llyQuii</a> 상품에서 내려받으세요.</p>
+    <ul class="pdf-toc">
+      <li><span>표지 + 안내·쓰는 법 + 기호·단위 약속 / KEC 조문 지도</span><b>p.01–04</b></li>
+      <li><span>목차 (E01–E100 · 유형별 빠른 찾기)</span><b>p.05–06</b></li>
+      <li><span>PART 1 수변전설비·보호계전기·차단기 (E01–E20)</span><b>p.07–13</b></li>
+      <li><span>PART 2 배전·선로·전압강하·전력손실 (E21–E40)</span><b>p.14–20</b></li>
+      <li><span>PART 3 변압기·동기/유도기·역률 개선 (E41–E60)</span><b>p.21–27</b></li>
+      <li><span>PART 4 조명·접지·피뢰·KEC 필수 수치 (E61–E80)</span><b>p.28–34</b></li>
+      <li><span>PART 5 시퀀스·PLC·논리회로 (E81–E100)</span><b>p.35–42</b></li>
+      <li><span>마치며 — 시험 전날 5분 점검 체크리스트</span><b>p.43</b></li>
+    </ul>
+    <p class="pw-note">이 앱의 100문제는 PDF 와 같은 E01–E100 카드로 만들어졌어요. 퀴즈로 풀고, PDF로 한 장씩 훑으면 돼요.</p>
+    <a class="cta" id="pdfCta" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener" style="margin-top:12px">리틀리 상품 페이지 열기 →</a>
+  </div>
+</div>
+
+<!-- ══════════ 확인 모달 (초기화 · 모의고사 종료) ══════════ -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfDesc">
+    <h2 id="cfTitle">확인</h2>
+    <p id="cfDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cfCancel">취소</button>
+      <button type="button" class="btn-danger" id="cfOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printReport" aria-hidden="true"></div>
+
+<noscript>
+  <p style="padding:16px;text-align:center">이 앱은 JavaScript 가 필요해요. 브라우저에서 JavaScript 를 켜고 다시 열어 주세요.</p>
+</noscript>
+
+<script>
+var CARDS = [{"id":"E01","part":1,"q":"차단기의 5가지 정격은 무엇인가","kw":"① 정격전압 [kV]    ② 정격전류 [A]    ③ 정격차단전류 [kA]\n④ 정격차단시간 [s]  ⑤ 정격투입전류 [kA] (정격개폐전류)\n· 정격차단전류: 정격전압·정격차단시간 내에 차단할 수 있는 대칭 단락전류 실효값\n· 정격차단용량 [MVA] = √3 × 정격전압 [kV] × 정격차단전류 [kA]\n· 정격단시간전류: 1~2초 견디는 전류 (단로기·모선 측 정격)","tip":"정격전압은 선간전압 기준 — kV·kA·MVA 단위를 서로 섞지 말 것."},{"id":"E02","part":1,"q":"정격차단전류와 정격차단용량의 관계식","kw":"정격차단용량 Ps [MVA] = √3 × Vn [kV] × Is [kA]\n정격차단전류 Is [kA]  = Ps / (√3 × Vn)\n· 3상 회로 기준 · Vn: 정격전압(선간), Is: 대칭 단락전류 실효값\n· 예) 22.9 kV · 250 MVA → Is = 250 / (1.732 × 22.9) ≈ 6.3 kA","tip":"√3을 빼먹거나 V[kV]·I[A] 단위를 섞으면 1,000배 어긋난다."},{"id":"E03","part":1,"q":"단락전류를 %Z로 구하는 식","kw":"Is = (100 / %Z) × In [A]\nIn = Pn [kVA] / (√3 × Vn [kV])   (3상 정격전류)\n· %Z: 전원(변압기)의 백분율 임피던스, In: 기준 용량의 정격전류\n· 단락전류는 임피던스에 반비례, 용량에 비례","tip":"%Z는 백분율 그대로 대입(5%면 5) — 소수 0.05로 넣지 않는다."},{"id":"E04","part":1,"q":"단락용량(차단용량)을 %Z로 구하는 식","kw":"Ps = (100 / %Z) × Pn [kVA]      (Pn: 기준 용량)\n· Ps [MVA] = √3 × Vn [kV] × Is [kA]\n· 예) 1000 kVA, %Z 5 % → Ps = 1000 × 100/5 = 20,000 kVA = 20 MVA","tip":"kVA로 나온 답을 MVA로 바꿀 때 ÷1000 — 단위 확인 후 차단기 용량 선정."},{"id":"E05","part":1,"q":"%임피던스의 정의와 환산식","kw":"%Z = (In × Z / Vn) × 100 [%]        (Vn·In: 상전압·상전류)\n3상: %Z = (Z × Pn) / (Vn²) × 100     (Vn: 선간전압, Z: 1상 임피던스)\nZ [Ω] = (%Z / 100) × (Vn² / Pn)\n· %Z = %R + j%X ,  %Z = √(%R² + %X²)","tip":"3상 공식의 Vn은 선간전압, Z는 1상 임피던스 — Y·Δ 환산을 먼저 맞춘다."},{"id":"E06","part":1,"q":"합성 %Z 계산 (직렬·병렬·용량 환산)","kw":"직렬: %Z = %Z1 + %Z2\n병렬: %Z = (%Z1 × %Z2) / (%Z1 + %Z2)   (같은 기준 용량일 때)\n기준 용량 환산: %Z_new = %Z_old × (P_new / P_old)\n→ 용량이 다르면 자기 용량 기준 %Z를 공통 기준 용량으로 바꾼 뒤 합성","tip":"용량이 다른 변압기의 병렬 %Z는 반드시 기준 용량을 통일한 뒤 계산."},{"id":"E07","part":1,"q":"차단기의 소호 방식 5종과 특징","kw":"유입(OCB): 절연유 소호 · 소호능력 양호, 대형·화재 위험\n공기(ABB): 압축공기 소호 · 고속 재폐로, 대용량\n가스(GCB): SF6 가스 · 절연·소호 우수, 소형·저소음\n진공(VCB): 진공 소호 · 소형·경량, 고빈도 개폐 (22.9 kV급 배전)\n자기(MBB): 영구자석 소호 · 저압·소전류용","tip":"약어를 물으면 \"SF6 = 가스차단기(GCB), 진공 = VCB\"로 바로 대응."},{"id":"E08","part":1,"q":"부하개폐기(LBS)와 전력퓨즈(PF)","kw":"LBS: 부하전류 개폐 가능 · 단락전류는 차단하지 못 함\nPF : 한류형 퓨즈 · 단락전류 차단, 부하전류 개폐는 못 함\n→ LBS + PF 조합으로 변압기 1차측 개폐·보호 (간이 수전설비)\n· PF 정격: 정격전류·정격차단용량·용단특성·최소용단전류\n· PF 1상 용단 시 결상 방지 → 결상계전기 또는 3상 일괄 개방","tip":"LBS에 단락 보호를 기대하지 말 것 — 단락은 PF(또는 차단기)가 맡는다."},{"id":"E09","part":1,"q":"단로기(DS)의 역할과 조작 순서","kw":"DS: 무부하에서 전로를 개폐 (정격전류 통전 가능, 부하·단락전류 개폐 불가)\n· 보수·점검 시 차단기와 조합해 전로를 눈으로 확인 가능하게 분리\n· 정격: 정격전압 · 정격전류 · 정격단시간전류\n조작 순서 — 투입: DS → 차단기 /  차단: 차단기 → DS","tip":"\"부하전류를 단로기로 끊는다\"는 보기는 항상 오답 — 차단기가 먼저."},{"id":"E10","part":1,"q":"계기용 변류기(CT)의 변류비와 주의사항","kw":"변류비 = 1차 전류 / 2차 전류 (예: 300/5 A) · 2차 정격 5 A\n· 전류계·과전류계전기(OCR)·전력계의 전류 코일에 연결\n· 정격부담 [VA] — 2차 부담이 크면 오차(비오차·위상차)가 커짐\n★ 2차를 개방하면 2차에 고전압 발생 → 단락(단락판) 후 작업","tip":"CT 2차는 \"개방 금지\", PT 2차는 \"단락 금지\" — 둘을 바꿔 외우기 쉽다."},{"id":"E11","part":1,"q":"계기용 변압기(PT)의 정격과 주의사항","kw":"2차 정격전압 110 V (선간) · 정격부담 [VA]\n· 전압계·전압계전기·역률계·전력계의 전압 코일에 연결\n★ 2차를 단락하면 대전류로 소손 → 2차측 퓨즈로 보호\n· 1·2차 극성이 맞아야 계전기·계기의 지시가 정상","tip":"PT는 \"전압을 낮춰 계측\", CT는 \"전류를 낮춰 계측\" — 2차 정격 110V·5A까지 세트로."},{"id":"E12","part":1,"q":"대칭좌표법 — 고장별 전류식","kw":"3상 단락: Is = E / Z1\n1선 지락: Ig = 3E / (Z0 + Z1 + Z2)\n2선 단락: Is2 = √3 E / (Z1 + Z2)\n· E: 상전압, Z0·Z1·Z2: 영상·정상·역상 임피던스\n· 1선 지락전류가 대지로 흐르는 전류 → 접지설계·지락보호의 기준","tip":"1선 지락은 분자에 3E, 분모는 Z0+Z1+Z2 — \"3배\"를 빼먹으면 1/3로 틀린다."},{"id":"E13","part":1,"q":"과전류계전기(OCR)의 정정 순서","kw":"① CT 변류비 결정 → ② 탭전류 정정 → ③ 레버(시간) 정정\n· 탭전류: 최대 부하전류보다 크고, 보호 대상(전선·설비) 허용전류 이하\n· 순시요소: 변압기 여자돌입·전동기 기동전류에 동작하지 않게 정정\n· 시간: 하류(부하측) 계전기와 보호협조 — 상위로 갈수록 길게","tip":"탭은 \"부하전류 \u003c 탭 \u003c 최소 단락전류\" 사이 — 이 부등호를 먼저 쓴다."},{"id":"E14","part":1,"q":"지락과전류계전기(OCGR)와 영상변류기(ZCT)","kw":"OCGR: 영상전류(3Io)를 검출해 지락 보호 · 약호 51G / 51N\nZCT : 3상 전선을 한 철심에 통과 — 영상전류만 검출\n· 정정: 지락전류 \u003e 정상 불평형 전류, ZCT가 CT 잔류회로보다 감도 양호\n· 3CT 잔류회로: 각 상 CT 2차를 합산해 영상전류를 뽑는 방식","tip":"정상 평형 부하에서는 영상전류가 0 — 지락 시에만 흐른다는 원리부터."},{"id":"E15","part":1,"q":"방향성 과전류계전기(DS)의 원리와 용도","kw":"DS (약호 67): 전압과 전류의 위상차로 사고 방향 판별\n· 전방 사고: 동작 / 후방 사고: 억제 (방향 요소)\n· 환상선로(루프)·병렬 회선·양단 전원 계통에서 선택성 확보\n· 전압이 정상 범위일 때만 방향 판정 가능 (전압 잠금)","tip":"67 = 방향성 과전류, 67N = 방향성 지락 — \"방향 = 위상차\"로 기억."},{"id":"E16","part":1,"q":"비율차동계전기(87)의 원리와 변압기 보호","kw":"비율차동: 양단 CT 2차 전류의 차(差)로 내부 고장 검출 · 약호 87\n· 정상·외부 고장: 양단 전류가 같아 차전류 ≈ 0 (억제코일로 오동작 방지)\n· 내부 고장: 차전류가 커져 동작\n· Δ-Y 변압기는 위상차 30° → CT 보조결선(Y-Δ 반대)으로 보정\n· 여자돌입전류 대책: 비율특성·고조파 억제(제2고조파)","tip":"\"억제(비율) 코일 + 동작 코일의 차\" — 두 코일의 역할을 구분해 서술."},{"id":"E17","part":1,"q":"보호계전기 약호와 역할","kw":"27 UVR  부족전압계전기  — 무전압 시 차단·모선 전환\n59 OVR  과전압계전기    — 이상 전압 시 경보·차단\n32 RPR  역전력계전기    — 전력 역송 시 발전기·전동기 보호\n81 FR   주파수계전기    — 주파수 저하 시 부하 차단\n64 GR   지락과전압계전기 — 비접지 계통 지락 시 영상전압 검출","tip":"27↓(부족)·59↑(과)·32↔(역전력) — 화살표로 숫자를 외우면 빠르다."},{"id":"E18","part":1,"q":"피뢰기의 구비 조건 5가지","kw":"① 속류 차단 능력이 있을 것\n② 방전개시전압이 적당할 것 (계통 정상전압보다 높게)\n③ 제한전압이 낮을 것 (피보호기기 절연내력보다 충분히 낮게)\n④ 방전내량이 클 것 (뇌서지 반복에 견딤)\n⑤ 절연·내구성이 좋고 보수가 쉬울 것\n· 종류: 갭식 · 밸브식(탄화규소) · 산화아연(ZnO) 피뢰기","tip":"\"제한전압은 낮게, 방전개시전압은 높게\" — 두 전압의 방향을 반대로 기억."},{"id":"E19","part":1,"q":"변압기 내부 고장 보호장치","kw":"부흐홀츠 계전기: 주탱크~보존탱크 사이 · 내부 고장 가스 검출\n  → 가스 동작: 경보 / 유류 동작(심한 고장): 트립\n방압안전장치(방압변): 내부 압력 급상승 시 기름·가스 방출\n온도계전기: 유온 감시(예: 95 ℃ 경보) · 권선온도 감시\n유면계: 보존탱크의 기름 높이 확인","tip":"부흐홀츠는 \"가스 = 경보, 유류 = 트립\" 두 단계 — 2차(유류)가 트립."},{"id":"E20","part":1,"q":"수용률·부등률·부하율과 변압기 용량","kw":"수용률 [%] = 최대수요전력 / 부하설비용량 × 100\n부등률     = 각 부하 최대수요의 합 / 합성 최대수요  (\u003e 1)\n부하율 [%] = 평균전력 / 최대수요전력 × 100\n변압기 용량 = (부하설비 합계 × 수용률) / (부등률 × 부하역률)","tip":"수용률·부하율은 1 이하, 부등률은 1 이상 — 분자·분모 위치를 헷갈리지 말 것."},{"id":"E21","part":2,"q":"전선의 저항과 고유저항","kw":"R = ρ × L / A [Ω]      (L: m, A: mm², ρ: Ω·mm²/m)\n· 연동: 1/58 ≈ 0.0172 · 경동(도전율 97 %): 1/58 × 100/97 ≈ 1/56\n· 알루미늄: 1/35\n· 온도 t에서 R_t = R_20 × {1 + α(t − 20)}","tip":"ρ는 재료마다 다름 — 문제의 \"연동·경동·알루미늄\"을 먼저 확인한다."},{"id":"E22","part":2,"q":"전압강하 기본식 (단상 2선 · 3상 3선)","kw":"단상 2선식: e = 2 I R = 2 ρ L I / A [V]\n3상 3선식: e = √3 I R = √3 ρ L I / A [V]\n· R: 1선의 저항, e: 선간 전압강하(송전단−수전단)\n· 3상의 e는 선간전압 기준 — 상전압 강하는 e / √3","tip":"\"2선식은 2배, 3상은 √3배\" — 전선 가닥 수만큼 곱한다는 감각으로."},{"id":"E23","part":2,"q":"전압강하 실용식과 전선 단면적 산출","kw":"e = 35.6 × L × I / A [V]   단상 2선식\ne = 30.8 × L × I / A       3상 3선식\ne = 17.8 × L × I / A       단상 3선식 · 3상 4선식\n   (L: km, I: A, A: mm² · 연동 1/58 · 도전율 97 % · 역률 1 기준)\n→ A [mm²] = 35.6 × L[km] × I / e   (단상 2선식)","tip":"L은 km 단위 — 문제에 m로 주어지면 반드시 1000으로 나눈다."},{"id":"E24","part":2,"q":"전선의 굵기를 결정하는 3요소","kw":"① 허용전류(전류 용량) — 가장 우선\n② 전압강하 — 말단 전압이 기준 이내\n③ 기계적 강도 — 단선·외력에 견딤\n→ 세 조건으로 각각 구한 굵기 중 \"가장 큰 값\"을 채택\n· 유도전동기 회로는 기동전류·기동 시 전압강하도 검토","tip":"3요소로 구한 것 중 최댓값을 채택 — \"가장 작은 값\" 선택은 함정."},{"id":"E25","part":2,"q":"3상 회로의 전력·전류·피상전력","kw":"P = √3 V I cosθ [W]    Q = √3 V I sinθ [var]\nS = √3 V I [VA]        역률 = P / S = cosθ\nI = P / (√3 V cosθ)    (V: 선간전압, I: 선전류)\n· 부하전류 ≤ 허용전류 → 차단기 정격전류 선정의 근거","tip":"P·Q·S 모두 선간전압·선전류로 √3 V I — Y·Δ 결선이어도 식은 같다."},{"id":"E26","part":2,"q":"선로의 전력손실 계산","kw":"1선당: P_loss = I² R [W]   (3상 3선식: 3 I² R)\n단상 2선식: P_L = 2 I² R = 2 ρ L P² / (A V² cos²θ)\n3상 3선식: P_L = 3 I² R = ρ L P² / (A V² cos²θ)\n손실률 [%] = P_L / P × 100","tip":"전력손실은 \"전류² × 전선 1가닥 저항\" — 3상은 3배, 단상 2선은 2배."},{"id":"E27","part":2,"q":"배전 방식별 전선 소요량 비교","kw":"(전압·전력·전력손실이 같을 때, 단상 2선식 = 100 %)\n단상 3선식 3/8 (37.5 %) · 3상 3선식 3/4 (75 %)\n3상 4선식 1/3 (33.3 %)\n· 전선량이 적을수록 전력손실도 작다 (전선량 비 = 손실 비)","tip":"3상 4선식이 가장 적다(1/3) — 3상 3선식(3/4)과 바꿔 외우지 말 것."},{"id":"E28","part":2,"q":"배전 방식 3종의 특징","kw":"방사상식: 전원 1개에서 부하로 뻗음 · 구조 간단·경제적, 정전 범위 큼\n환상식  : 루프로 연결 · 신뢰도 높음, 부하 분담·전압강하 균등, 보호협조 복잡\n네트워크식: 그물망 + 네트워크 변압기 · 신뢰도 최고, 비경제적·사고전류 큼\n· 저압 배전: 단상 2선식·단상 3선식·3상 4선식","tip":"신뢰도는 네트워크 \u003e 환상 \u003e 방사상, 경제성은 그 반대."},{"id":"E29","part":2,"q":"전선의 이도(D) 계산","kw":"D = W × S² / (8 × T) [m]\nW: 전선 1 m당 중량 [kg/m] · S: 경간 [m] · T: 장력 [kg]\n· 온도↑ → 전선 팽창 → 이도↑ / 장력↑ → 이도↓\n· 경간 S가 2배 → 이도는 4배 (S²)\n· 이도가 클수록 지지점에 걸리는 장력은 작아짐","tip":"S는 경간(지지점 사이 거리)이지 전선의 실제 길이가 아니다."},{"id":"E30","part":2,"q":"전선의 이도에 영향을 주는 요인","kw":"이도를 크게: 온도 상승 · 장력 감소 · 경간 증가 · 풍압·착빙(설빙) 하중\n이도를 작게: 장력 증가 · 경간 축소 · 저온\n· 이도 과대 → 전선 아래 물체와 이격 부족 (안전거리 위반)\n· 이도 과소 → 장력 과대 → 전선 단선·지지물 파손","tip":"\"여름철 이도 최대, 겨울철 장력 최대\" — 계절별 위험을 세트로."},{"id":"E31","part":2,"q":"코로나 현상의 발생 조건과 대책","kw":"발생: 전선 표면의 전위경도 \u003e 공기의 절연파괴 전위경도\n  (고전압 · 가는 전선 · 날씨 나쁠 때 · 해발 높을 때)\n영향: 전력손실 · 잡음 · 전파장해 · 오존 발생 · 전선 부식\n대책: 복도체·굵은 전선(등가 굵기↑) · 표면을 매끄럽게 · 선간거리 확대\n      · 케이블 사용","tip":"\"굵게·매끄럽게·멀리\" — 코로나 대책은 전위경도를 낮추는 방향."},{"id":"E32","part":2,"q":"케이블의 정전용량과 충전전류","kw":"C = 0.02413 × ε_s / log10(D / r) [μF/km]\nε_s: 비유전율 · D: 절연체 바깥지름 · r: 도체 반지름\n충전전류(1선당): I_c = ω C E = 2π f C E [A/km]   (E: 상전압)\n충전용량(3상) : Q_c = 3 ω C E² [var]\n· f↑ · C↑ · 전압↑ → 충전전류↑ (장거리 고전압 케이블에서 무시 불가)","tip":"E는 대지전압(상전압) — 선간전압 V는 V/√3으로 바꿔 넣는다."},{"id":"E33","part":2,"q":"페란티 현상","kw":"현상: 경부하·장거리·고전압 선로에서 수전단 전압 \u003e 송전단 전압\n원인: 선로 정전용량의 충전전류가 유도성 부하전류보다 커져 진상 무효전류 흐름\n대책: 분로리액터(병렬 리액터) 설치 · 송전단 전압 조정\n· 부하가 커지면 개선됨","tip":"\"수전단이 더 높다\"가 페란티 — 충전전류(진상)가 전압을 밀어 올린다."},{"id":"E34","part":2,"q":"중성점 접지 방식의 종류와 특징","kw":"비접지    : 지락전류 작음(3ωCE) · 통신유도 작음 · 이상전압 큼 → 케이블 계통\n직접접지  : 지락전류 큼 · 이상전압 작음 · 절연수준 낮음 → 초고압 계통\n소호리액터: L 조정으로 지락전류 상쇄(공진) → 지락전류 최소\n저항접지  : 지락전류 제한 · 선택 지락보호 가능\n· 그 밖에 리액턴스 접지","tip":"\"지락전류가 작으면 이상전압이 크다\" — 두 값의 반대 관계로 기억."},{"id":"E35","part":2,"q":"1선 지락전류와 소호리액터 인덕턴스","kw":"비접지 계통: I_g = 3 ω C E [A]   (E: 상전압, C: 1선 대지정전용량)\n소호리액터 완전공진: ωL = 1 / (3ωC)\n  → L = 1 / (3 ω² C) [H]\n· 소호리액터 정격전류 ≈ 지락전류","tip":"소호리액터는 \"지락전류를 0으로 만드는 공진 리액터\" — L은 분모의 3ω²C."},{"id":"E36","part":2,"q":"배전선로의 전압 조정 방법","kw":"· 부스터(직렬 승압기): 전압·위상 조정\n· 자동전압조정기(SVR): 부하 변동에 따라 자동으로 탭 전환\n· 병렬 콘덴서: 역률 개선 → 전압강하·손실 감소\n· 직렬 콘덴서: 선로 리액턴스 보상 (전압강하 감소)\n· 변압기 무부하 탭 전환 · 배전전압 승압","tip":"병렬 콘덴서는 \"무효전력 보상\", 직렬 콘덴서는 \"전압강하·리액턴스 보상\"."},{"id":"E37","part":2,"q":"배전선로의 전력손실 경감 대책","kw":"① 승압(배전전압 높임) — 손실 ∝ 1/V²\n② 역률 개선(콘덴서) — 전류 감소\n③ 부하의 균등 분산 (부하율 향상)\n④ 전선 굵기의 적정 선정\n⑤ 단상 3선식·3상 4선식 채용 (전선량·손실 감소)\n⑥ 경부하 시 변압기 대수 조정 (철손 감소)","tip":"손실은 전류²에 비례 — 전압↑·역률↑·굵게 = 전류를 줄이는 세 가지."},{"id":"E38","part":2,"q":"전선의 허용전류에 영향을 주는 조건","kw":"· 전선의 종류·재질(동·알루미늄), 굵기(단면적)\n· 부설 방법(노출·관내·지중·덕트)과 전선 수(밀집 시 감소)\n· 주위 온도 (높으면 허용전류 감소 → 보정계수를 곱함)\n· 절연물의 허용 온도 (내열성)\n· 부하의 성질(연속·간헐) — 전압강하·기계적 강도도 함께 검토","tip":"같은 굵기라도 관내·지중·주위온도에 따라 허용전류가 달라 보정계수로 보정."},{"id":"E39","part":2,"q":"KEC 수용가 설비의 허용 전압강하 (232.3.9)","kw":"저압 수전    : 조명 3 % 이하 · 기타(동력·전열) 5 % 이하\n고압 이상 수전: 조명 6 % 이하 · 기타 8 % 이하\n· 인입구부터 기기까지 간선 + 분기의 전압강하 합으로 판정\n· 100 m 초과 배선: m당 0.005 % 가산 (최대 0.5 %)\n· 기동 중 전동기·돌입전류가 큰 기기는 예외","tip":"\"간선 따로, 분기 따로\"가 아니라 합산 판정 — 분기 하나만 보고 끝내지 말 것."},{"id":"E40","part":2,"q":"역률을 고려한 전압강하 계산","kw":"단상 2선식: e = 2 I (R cosθ + X sinθ) [V]\n3상 3선식: e = √3 I (R cosθ + X sinθ) [V]\n· R: 1선 저항 [Ω], X: 1선 리액턴스 [Ω]\n· 전압강하 e = Vs − Vr (송전단−수전단, 근사식)\n· 역률이 나쁘면 sinθ 항(리액턴스)이 커져 전압강하 증가","tip":"e = 2IR·√3IR은 역률 1일 때 — cosθ·리액턴스가 있으면 이 식을 쓴다."},{"id":"E41","part":3,"q":"변압기의 권수비와 전압·전류 관계","kw":"권수비 a = N1 / N2 = V1 / V2 = I2 / I1\n· 전압은 권수비에 비례, 전류는 권수비에 반비례\n· 1차로 환산: Z1 = a² Z2 ,  V1 = a V2 ,  I1 = I2 / a\n· Y결선: V_선 = √3 V_상, I_선 = I_상\n· Δ결선: V_선 = V_상, I_선 = √3 I_상","tip":"권수비 a는 \"1차/2차\" — a \u003e 1이면 강압, 전류비는 반대(I2/I1)."},{"id":"E42","part":3,"q":"변압기의 손실 (철손과 동손)","kw":"철손(무부하손): 전압·주파수가 일정하면 부하와 무관\n  히스테리시스손 Ph ∝ f × Bm^1.6     와류손 Pe ∝ f² × Bm² × t²\n동손(부하손): I²R — 부하율의 제곱에 비례\n· 무부하손 = 철손, 부하손 = 동손 (+ 표유부하손)\n· 히스테리시스손↓: 규소강판(자속밀도 낮게) · 와류손↓: 얇은 규소강판 성층","tip":"철손은 전압으로 결정(부하 무관), 동손은 전류로 결정 — 시험법과 세트로."},{"id":"E43","part":3,"q":"변압기 최대 효율 조건","kw":"최대 효율: 철손 = 동손  (Pi = Pc × α²)\n부하율 α = √(Pi / Pc)\nη = 출력 / (출력 + 철손 + 동손) × 100 [%]\n· α \u003c 1이면(보통 0.5~0.7) 부분부하에서 최대 효율\n· 부하율 α = 부하 [kVA] / 정격 [kVA]","tip":"\"철손 = 동손일 때 최대 효율\", 부하율은 √(Pi/Pc) — √를 빼먹으면 함정."},{"id":"E44","part":3,"q":"변압기 효율과 전일효율","kw":"η = 출력 / (출력 + Pi + α² Pc) × 100 [%]\n전일효율 = 전일 출력전력량 [kWh] /\n          { 전일 출력전력량 + 24 × Pi + Σ(α² Pc × t) }\n· 하루 손실전력량이 최소일 때 최대\n· 전일효율 최대 조건: 24 × Pi = Σ(α_i² × Pc × t_i)","tip":"전일효율은 시간을 곱해 전력량(kWh)으로 — 24시간 철손은 24 × Pi."},{"id":"E45","part":3,"q":"변압기 병렬운전 조건과 순환전류","kw":"① 극성이 같을 것 (단자 표시 일치)\n② 권수비(변압비)가 같을 것 — 다르면 순환전류 발생\n③ %Z(임피던스)가 같을 것 — 다르면 부하 분담 불균형\n④ 임피던스의 위상각(저항/리액턴스 비)이 같을 것\n· 용량비는 1 : 2 이내 (부하 분담·순환전류 억제)\n· 순환전류 = (E1 − E2) / (Z1 + Z2)","tip":"조건은 \"극·권·%Z·위상\" — 용량비 1:2는 조건이 아닌 추가 권고."},{"id":"E46","part":3,"q":"3상 변압기 결선(Y·Δ)의 특징","kw":"Y결선: 중성점 접지 가능 · 상전압 = 선간전압/√3 · 제3고조파 억제 못 함\nΔ결선: 중성점 없음 · 제3고조파가 Δ 안에서 순환해 파형 개선\n      · 상전압 = 선간전압\nY-Δ : 1·2차 전압·전류 위상차 30° (차동계전기 CT 결선으로 보정)\nΔ-Y : 강압 배전용 — 2차 Y 중성점 접지로 단상·3상 겸용(3상 4선식)","tip":"\"Δ는 제3고조파 순환, Y는 중성점 접지\" — Y-Δ는 위상차 30°를 세트로."},{"id":"E47","part":3,"q":"V-V 결선의 이용률과 출력비","kw":"이용률 = (2대 출력) / (2대 설비용량) = √3 / 2 × 100 ≈ 86.6 %\n출력비 = V-V 출력 / Δ결선 출력 = 1 / √3 × 100 ≈ 57.7 %\n· 변압기 2대로 3상 전원 공급 — 증설·고장 대비에 사용\n· V-V 결선 출력 = √3 × (변압기 1대 용량) = Δ결선 3대 출력의 57.7 %","tip":"이용률 86.6 %(√3/2)·출력비 57.7 %(1/√3) — 두 값과 근호를 짝지어 외운다."},{"id":"E48","part":3,"q":"변압기의 냉각 방식","kw":"건식: 자랭식(자연대류) · 풍냉식(팬)\n유입식: 자냉식(OA) · 풍냉식(FA) · 수냉식 · 송유풍냉식(OFAF) · 송유수냉식\n· 절연유의 역할: 절연 · 냉각 · 소호\n· 유입식 부속: 보존탱크(콘서베이터) · 흡습제(실리카겔) · 부흐홀츠 · 방압변","tip":"\"송유\"는 펌프로 기름을 강제 순환, \"풍냉\"은 팬으로 공기 순환."},{"id":"E49","part":3,"q":"변압기의 주요 시험","kw":"무부하시험: 2차 개방 → 1차에 정격전압 · 철손·여자전류·권수비 측정\n단락시험  : 2차 단락 → 동손·%임피던스 측정\n충격전압시험: 뇌서지(충격파)에 대한 절연내력\n유도내력시험: 권선 양단에 유기되는 2배 전압으로 권선 간 절연 시험\n가압시험   : 상간·대지 간 절연 시험\n절연저항시험: 메거로 절연저항 측정","tip":"무부하 = 철손(전압계·전력계), 단락 = 동손·%Z — 시험 목적을 세트로."},{"id":"E50","part":3,"q":"변압기 유기기전력 (권수·주파수·자속)","kw":"E = 4.44 × f × N × Φm [V]\nE: 유기기전력 실효값 · f: 주파수 [Hz] · N: 권수\nΦm: 자속의 최댓값 [Wb] (철심 단면적 × 자속밀도)\n· 주파수·권수·자속에 비례 — 전압 일정 시 N·Φ ∝ 1/f","tip":"4.44 = 2π/√2 — 파형률과 실효값에서 나온 상수, 그대로 외운다."},{"id":"E51","part":3,"q":"동기속도와 극수·주파수","kw":"Ns = 120 × f / P [rpm]      (P: 극수, f: 주파수)\n· 예) 60 Hz · 4극 → Ns = 120 × 60 / 4 = 1,800 rpm\n· 극수↑ → 동기속도↓\n· 유도전동기는 동기속도보다 슬립만큼 느리게 회전","tip":"120 = 60 × 2 — 4극 60 Hz = 1800, 2극 = 3600으로 외우면 빠르다."},{"id":"E52","part":3,"q":"유도전동기의 슬립과 회전자 주파수","kw":"슬립 s = (Ns − N) / Ns\n회전자 주파수 f2 = s × f1\n회전자 유기기전력 E2 = s × E20   (정지 시 기전력 E20)\n· 기동 시(s = 1): f2 = f1, E2 = E20 → 기동전류 최대\n· 동기속도에서 s = 0 → 회전자 전류 0","tip":"슬립은 소수(0.03)로, %로 물으면 ×100 — 회전자 주파수는 s × 주파수."},{"id":"E53","part":3,"q":"유도전동기의 2차 동손과 기계 출력","kw":"공극전력(2차 입력) P2 = ω × T [W]    (ω = 2π Ns / 60)\n2차 동손 Pc2 = s × P2\n기계 출력 Pm = (1 − s) × P2\n효율 η = Pm / P1(입력) × 100 [%]\n· P2 : Pc2 : Pm = 1 : s : (1 − s)","tip":"\"2차 동손 = 슬립 × 공극전력\" — s가 곧 손실의 비율이라는 감각으로."},{"id":"E54","part":3,"q":"유도전동기 토크와 비례추이","kw":"토크 T = (60 / 2π) × (P / N) = 9.55 × P[W] / N[rpm] [N·m]\n2차 토크 T ∝ (s × E2² × R2) / { R2² + (s X2)² }\n· 비례추이: 2차 저항 R2를 더하면 기동토크 ↑(최대토크까지)·기동전류 ↓\n· 토크 ∝ V² — 전압이 낮으면 토크가 급감","tip":"권선형 유도전동기의 \"2차 저항으로 기동토크↑·기동전류↓\"가 비례추이."},{"id":"E55","part":3,"q":"유도전동기의 기동법","kw":"전전압 기동(직입): 가장 간단 · 기동전류 큼 (정격의 5~7배)\nY-Δ 기동 : 기동전류 1/3 · 기동토크 1/3\n리액터 기동: 탭 전압으로 낮춤 · 전류·토크 ∝ 탭²\n기동보상기법(오토트랜스): 전류·토크 1/3, 큰 용량에 적합\n2차 저항 기동(권선형): 기동전류↓·기동토크↑ (비례추이)\n소프트스타트·VVVF 인버터: 전압·주파수를 가변","tip":"Y-Δ는 \"전류 1/3, 토크 1/3\" — 1/√3이 아님을 주의."},{"id":"E56","part":3,"q":"유도전동기의 속도 제어 방법","kw":"① 극수 변환 (P 변경: 4극↔8극) — 단계적 속도 변경\n② 주파수 변환 (V/f 일정 제어, 인버터) — 연속·광범위\n③ 2차 저항 제어 (권선형) — 속도↓, 2차 저항 손실↑\n④ 1차 전압 제어 — 토크↓ (팬·펌프 부하)\n⑤ 종속 접속법 · 슬립 전력 회수법","tip":"최근 주류는 V/f 인버터 — \"주파수와 전압을 함께 바꿔 자속 유지\"."},{"id":"E57","part":3,"q":"직류기의 유기기전력","kw":"E = (p × Z × Φ × N) / (60 × a) [V]\np: 극수 · Z: 전기자 도체수 · Φ: 매극당 자속 [Wb]\nN: 회전속도 [rpm] · a: 병렬회로수 (중권 a = p, 파권 a = 2)\n· E ∝ Φ × N (자속·속도에 비례)","tip":"중권 a = p, 파권 a = 2 — 병렬회로수를 바꿔 넣으면 p배·2배로 틀린다."},{"id":"E58","part":3,"q":"직류 전동기의 종류와 특성·토크","kw":"직권: 토크 ∝ I², 기동토크 큼 · 무부하 시 위험(속도 폭주) → 견인용\n분권: 정속도 특성 · 토크 ∝ I → 정속 운전용\n타여자: 계자전류 조정으로 속도·토크를 넓게 제어\n토크 T [kg·m] = 975 × P [kW] / N [rpm]\n토크 T [N·m]  = 9,550 × P [kW] / N [rpm]","tip":"직권은 전차·크레인용, 무부하 금지 — 벨트가 끊기면 폭주한다."},{"id":"E59","part":3,"q":"동기전동기와 동기조상기","kw":"동기전동기: 회전속도 = 동기속도 (부하와 무관) · 역률 조정 가능\n계자전류 과여자 → 진상 역률 (무효전력 공급)\n계자전류 부족   → 지상 역률 (무효전력 흡수)\n동기조상기: 무부하 동기전동기의 계자 조정으로 역률 개선·전압 조정\n· 자기기동 불가 → VVVF 기동·유도전동기 기동 방식을 사용","tip":"\"과여자 = 진상\" — 콘덴서(진상)를 동기조상기로 대신한다고 기억."},{"id":"E60","part":3,"q":"역률 개선 콘덴서 용량 계산","kw":"Q_c = P × (tanθ1 − tanθ2) [kvar]\nP: 부하전력 [kW] · θ1: 개선 전 역률각 · θ2: 개선 후 역률각\n· cosθ1 = 0.6 → tanθ1 = 1.333 / cosθ2 = 0.9 → tanθ2 = 0.484\n· Δ결선 1상 용량 = Q_c / 3, Y결선의 상전압은 V / √3\n· 같은 정전용량이면 Δ결선 용량은 Y결선의 3배","tip":"cos를 그대로 대입하지 말고 tan(arccos)로 바꾼다 — √(1−cos²)/cos."},{"id":"E61","part":4,"q":"광속·광도·조도·휘도의 단위","kw":"광속 F [lm]  — 광원이 내는 빛의 총량\n광도 I [cd]  — 어떤 방향의 빛의 세기 (단위 입체각당 광속)\n조도 E [lx]  — 단위 면적에 닿는 광속 = lm / m²\n휘도 L [cd/m²] — 눈에 보이는 면의 밝기 (광원·반사면)\n· 1 lx = 1 lm/m² · 광속발산도 [lm/m²] = 광속 / 면적","tip":"조도는 \"면에 닿는 광속\", 휘도는 \"보이는 면의 밝기\" — 단위로 구분."},{"id":"E62","part":4,"q":"조명률법에 의한 조도와 등기구 수 계산","kw":"E [lx] = (F × N × U × M) / A\nF: 1등의 광속 [lm] · N: 등기구 수 · U: 조명률 · M: 보수율\nA: 방의 면적 [m²]\n→ 등기구 수 N = E × A / (F × U × M)\n· 조명률 U: 방의 형태·반사율에 따라 (보통 0.4~0.6)\n· 보수율 M: 오염·광속 저하 반영 (보통 0.6~0.8)","tip":"보수율(M)은 곱해서 \"여유\"를 주는 값 — 나누는 쪽으로 쓰지 않는다."},{"id":"E63","part":4,"q":"전광속과 광도, 입체각","kw":"구형 광원: 전광속 F = 4π I [lm]   (I: 평균구면광도 [cd])\n입체각 ω = 2π(1 − cosθ) [sr] · 광속 F = I × ω [lm]\n발광효율 [lm/W] = 광속 F / 소비전력 P\n· 발광효율이 클수록 적은 전력으로 같은 밝음을 얻는다","tip":"4π는 온 구(球)의 입체각 — 반구(2π)나 원뿔 ω와 바꿔 쓰지 말 것."},{"id":"E64","part":4,"q":"조명 방식 5종","kw":"직접조명  : 빛의 90~100 % 아래로 — 손실 적음, 작업면 조도 높음\n반직접조명: 60~90 % 아래로 — 천장이 약간 밝음\n전확산조명: 상·하 40~60 % — 사무실·교실에 적합\n반간접조명: 10~40 % 아래로 — 천장이 밝고 눈부심 적음\n간접조명  : 0~10 % 아래로 — 덮개로 상향 반사, 부드러운 조명","tip":"\"직접 → 간접\" 갈수록 작업면 조도↓·천장 밝기↑ — 퍼센트 대신 방향으로."},{"id":"E65","part":4,"q":"주요 광원의 특성과 발광효율","kw":"백열전등: 연색성 양호 · 발광효율 낮음(10~15 lm/W) · 수명 짧음 · 점등 즉시\n형광등  : 발광효율 높음(50~100 lm/W) · 수명 김 · 저온 시 약함\nLED     : 발광효율 가장 높음 · 수명 김 · 방열 필요 · 점등 즉시\nHID(메탈할레이드·나트륨): 고광속 · 실외 조명용","tip":"발광효율은 LED \u003e 형광등 \u003e 백열 — 백열의 강점은 연색성뿐."},{"id":"E66","part":4,"q":"KEC 전압의 구분","kw":"저압  : 교류 1 kV 이하 · 직류 1.5 kV 이하\n고압  : 저압을 초과하고 7 kV 이하\n특고압: 7 kV 초과\n· 2021년 KEC 시행: 저압 상한 600 V → 교류 1 kV, 750 V → 직류 1.5 kV\n· \"교류 1000 · 직류 1500 · 고압 7000\" 세 숫자로 기억","tip":"구 기준(AC 600 V·DC 750 V)을 현행으로 착각하는 보기가 단골 함정."},{"id":"E67","part":4,"q":"KEC 변압기 중성점 접지저항 (142.5)","kw":"일반: R = 150 / I_g [Ω]     (I_g: 고압·특고압측 1선 지락전류 [A])\n저압 대지전압 150 V 초과 시:\n  1초 초과 2초 이내 자동 차단 → 300 / I_g 이하\n  1초 이내 자동 차단          → 600 / I_g 이하\n· 지락전류 I_g는 실측값, 곤란하면 선로정수 계산값","tip":"150·300·600은 \"차단 시간이 짧을수록 분자가 큰\" 짝 — 시간과 세트로."},{"id":"E68","part":4,"q":"KEC 접지시스템의 구분과 종류","kw":"목적별    : 계통접지 · 보호접지 · 피뢰시스템 접지\n시설 종류 : 단독접지 · 공통접지 · 통합접지\n· 종별 접지(1·2·3·특3종)는 2021년 폐지 → 접지시스템으로 일원화\n· 통합접지: 전기·통신·피뢰 접지극을 하나로 (서지보호장치 SPD 설치)\n· 등전위본딩: 금속 외함·배관·구조체를 함께 묶어 전위차를 없앰","tip":"\"종별 접지\"라는 말이 나오면 옛 기준 — 현행은 계통·보호·피뢰시스템."},{"id":"E69","part":4,"q":"KEC 접지극의 매설 기준 (142.2)","kw":"· 매설 깊이: 지표면에서 0.75 m 이상 (동결심도 고려)\n· 금속체(철주 등)를 따라 시설 시: 금속체로부터 1 m 이상 이격\n  (철주 밑면에서 0.3 m 이상 깊이에 매설하면 예외)\n· 금속 수도관: 대지와의 전기저항 3 Ω 이하이면 접지극으로 사용 가능\n· 철골 등 금속제: 대지 전기저항 2 Ω 이하이면 접지극으로 사용 가능\n· 가연성 액체·가스 배관은 접지극으로 사용 불가","tip":"0.75 m(깊이)·1 m(이격)·3 Ω(수도관)·2 Ω(철골) — 숫자의 짝을 외운다."},{"id":"E70","part":4,"q":"KEC 보호도체(접지도체)의 최소 단면적 (142.3)","kw":"상도체 단면적 S [mm²] (같은 재질 기준)\n  S ≤ 16        → 보호도체 = S\n  16 \u003c S ≤ 35   → 16 mm²\n  S \u003e 35        → S / 2   (차단시간 5초 이하이면 √(I²t)/k)\n· 재질이 다르면 재질 보정계수(k1/k2)를 곱함\n· 저압 수용가 인입구의 추가 접지도체: 6 mm² 이상 연동선","tip":"\"16·35·절반\" — S가 35를 넘으면 상도체의 절반, 그 사이는 16으로 고정."},{"id":"E71","part":4,"q":"KEC 저압전로의 절연저항 기준 (132)","kw":"SELV·PELV 전로        : DC 250 V 시험 → 0.5 MΩ 이상\nFELV 및 500 V 이하 전로: DC 500 V 시험 → 1.0 MΩ 이상\n500 V 초과 전로       : DC 1000 V 시험 → 1.0 MΩ 이상\n· 옛 대지전압 구간표(0.1 / 0.2 / 0.4 MΩ)는 폐지\n· 측정 시 전자기기 분리, 어려우면 DC 250 V로 낮춰 측정","tip":"\"SELV·PELV는 0.5, 나머지 저압은 1.0\" — 두 숫자만 기억."},{"id":"E72","part":4,"q":"KEC 누전차단기의 정격감도전류와 동작시간","kw":"인체감전보호용: 정격감도전류 30 mA 이하 · 동작시간 0.03초 이하\n  (전류동작형)\n화재보호용(기기·배선 보호): 100~500 mA · 0.1~0.5초\n· 영상변류기(ZCT) 방식으로 누전·지락을 검출해 자동 차단\n· 설치: 분전반·이동식 기계기구·습기가 있는 장소 — 접지와 함께 사용","tip":"\"30 mA·0.03초\"는 인체 보호 최소값 — mA와 초를 바꿔 쓰지 말 것."},{"id":"E73","part":4,"q":"KEC 과전류 보호의 기본 조건 (212.4)","kw":"I_B ≤ I_n ≤ I_Z\nI_B: 설계전류 · I_n: 보호장치 정격전류 · I_Z: 전선 허용전류\n과부하 보호: I_2 ≤ 1.45 × I_Z   (I_2: 보호장치의 확실 동작전류)\n· 단락 보호: 보호장치의 차단용량 ≥ 설치점 예상 단락전류\n· 전동기 회로: 기동전류·과부하 보호를 별도로 검토","tip":"왼쪽부터 \"부하 → 차단기 → 전선\" 순서로 커진다 — 순서를 바꾸면 오답."},{"id":"E74","part":4,"q":"접지저항 측정법과 대지 고유저항","kw":"전압강하법(3전극법): 접지극 + 보조 전류·전압 전극 (2개)\n대지 고유저항(4전극법, 웨너): ρ = 2 π a R [Ω·m]\n  (a: 전극 간격 [m], R: 측정 저항 [Ω])\n코올라우시 브리지: 절연저항 등 고저항 측정\n· 접지저항 허용값은 수전 설비·계통에 따라 KEC·설계 기준 확인","tip":"\"3전극은 접지저항, 4전극은 대지 고유저항\" — 전극 수를 세트로 기억."},{"id":"E75","part":4,"q":"피뢰기의 정격전압 선정","kw":"정격전압 [kV] = α × β × Vm / √3\nα: 접지계수 · β: 여유도 · Vm: 계통 최고전압(선간)\n· 유효접지 계통: α ≈ 1.25~1.4 · β ≈ 1.1\n· 22.9 kV-Y 배전선로용: 18 kV급 · 154 kV 변전소용: 144 kV\n· 정격전압 = 속류를 차단할 수 있는 최고 상용주파 대지전압(실효값)","tip":"Vm은 선간전압 → √3으로 나눠 대지전압으로 만든 뒤 α·β를 곱한다."},{"id":"E76","part":4,"q":"피뢰기의 제한전압·공칭방전전류·종류","kw":"제한전압  : 방전전류가 흐를 때 단자에 남는 최대 전압 (파고값)\n공칭방전전류: 피뢰기 방전 능력의 기준 (예: 2.5 kA · 5 kA · 10 kA)\n종류      : 갭식 · 밸브식(탄화규소) · 산화아연(ZnO) 피뢰기\n· 제한전압이 낮을수록 보호 성능↑ → 피보호기기의 절연내력과 절연협조","tip":"정격전압(교류 실효값)과 제한전압(임펄스 파고값) — 개념과 단위 표기가 다르다."},{"id":"E77","part":4,"q":"피뢰시스템 수뢰부 배치법과 보호범위 (152.1)","kw":"배치법: 보호각법 · 회전구체법 · 그물망(메시)법\n회전구체 반경 r (보호레벨 Ⅰ~Ⅳ): 20 · 30 · 45 · 60 m\n메시 치수 (Ⅰ→Ⅳ)              : 5 · 10 · 15 · 20 m\n· 회전구체가 건물에 닿지 않는 부분이 보호 범위\n· 높이 60 m 초과 구조물: 상부 20 %에 측뢰 보호용 수뢰부 설치","tip":"레벨 Ⅰ이 가장 촘촘(반경 20 m) — 숫자가 작을수록 보호가 강화된다."},{"id":"E78","part":4,"q":"방폭 구조의 종류","kw":"내압방폭(d): 용기 안 폭발 시 압력·화염을 외부로 누출하지 못 함\n안전증방폭(e): 스파크·발열이 생기지 않도록 안전도를 높임\n압력방폭(p): 내부에 보호가스를 채워 폭발성 가스 침입 차단\n유입방폭(o): 기름 속에 넣어 점화 방지\n본질안전방폭(i): 회로 에너지를 점화원 이하로 제한 (계기·통신)\n비점화방폭(n): 정상 상태에서 점화원이 되는 아크가 없음","tip":"약어 d·e·p·o·i·n — \"내압·안전증·압력·유입·본질안전\"을 짝지어."},{"id":"E79","part":4,"q":"KEC 전선의 식별 색상 (121.2)","kw":"L1: 갈색   L2: 검정   L3: 회색\nN(중성선): 파랑     보호도체(PE): 녹색-노란색\n· 종단·연결점에서만 색 식별이 되는 경우 밴드·색 테이프로 표시\n· 녹황색은 보호도체 전용 — 다른 용도로 쓰지 않는다\n· 3상에서 분기한 단상회로: 분기 전 상의 색, 또는 갈·검·회 중 하나","tip":"\"갈·검·회·파·녹황\" — L1 → L2 → L3 순서까지 세트로 외운다."},{"id":"E80","part":4,"q":"TN·TT·IT 접지계통의 특징","kw":"TN: 전원 중성점 접지 + 기기 외함을 중성선(PE)에 연결\n    TN-S(PE·N 분리) · TN-C(PEN 겸용) · TN-C-S\nTT: 전원 중성점과 기기 외함을 각각 독립 접지\nIT: 전원 비접지(또는 고저항 접지), 기기 외함만 접지\n· IT: 1선 지락 시 전류가 작아 운전 계속 가능(경보) → 절연감시 필요","tip":"첫 글자 T=대지 직접접지, I=비접지 / 둘째 글자 N=중성선 경유, T=외함 독립."},{"id":"E81","part":5,"q":"기본 논리 게이트 5종의 논리식","kw":"AND  Y = A · B       (모두 1일 때 1)\nOR   Y = A + B       (하나라도 1이면 1)\nNOT  Y = A'          (반전)\nNAND Y = (A · B)'    (AND의 반전)\nNOR  Y = (A + B)'    (OR의 반전)\nXOR  Y = A ⊕ B      (서로 다르면 1) · XNOR = (A ⊕ B)'","tip":"A'의 프라임(')은 NOT, ⊕는 배타적 논리합 — 기호를 말로 바꿔 읽는다."},{"id":"E82","part":5,"q":"드모르간의 정리","kw":"(A + B)' = A' · B'      (OR의 부정 = 각 부정의 AND)\n(A · B)' = A' + B'      (AND의 부정 = 각 부정의 OR)\n· NAND = 입력을 반전한 OR · NOR = 입력을 반전한 AND\n· 부정 기호를 나눌 때 +와 · 를 서로 바꾼다","tip":"부호(+, ·)를 바꾸는 것을 잊으면 안 됨 — \"부정은 연산자도 뒤집는다\"."},{"id":"E83","part":5,"q":"불 대수의 기본 법칙","kw":"교환: A+B = B+A ,  A·B = B·A\n결합: (A+B)+C = A+(B+C) ,  (A·B)·C = A·(B·C)\n분배: A·(B+C) = A·B + A·C ,  A+(B·C) = (A+B)(A+C)\n멱등: A+A = A ,  A·A = A\n흡수: A + A·B = A ,  A + A'·B = A + B\n이중부정: (A')' = A  ·  A·A' = 0 ,  A+A' = 1","tip":"흡수법칙 A + A·B = A가 논리식 간소화의 주력 — 카르노맵과 함께."},{"id":"E84","part":5,"q":"카르노맵과 논리식 최소화","kw":"· 변수 3~4개를 2^n 칸 격자에 나열 (인접 칸은 1비트만 다름)\n· 1인 칸을 2^k개(1·2·4·8) 묶음 — 묶음은 크게, 겹쳐도 됨\n· 변하지 않는 변수만 남겨 최소 논리식 작성\n· 무관항(d)은 1로 이용해 묶음을 키울 수 있음\n· 목적: 게이트 수·입력 수 감소 → 비용·고장 감소","tip":"\"2의 제곱수로만 묶기 — 3개 묶음은 불가\"가 카르노맵의 첫 규칙."},{"id":"E85","part":5,"q":"반가산기와 전가산기","kw":"반가산기(HA): 입력 A, B → 합 S = A ⊕ B , 자리올림 C = A · B\n전가산기(FA): 입력 A, B, Ci →\n  S = A ⊕ B ⊕ Ci\n  Co = A·B + Ci·(A ⊕ B)\n· HA 2개 + OR 1개 = FA 1개\n· n비트 병렬 가산기 = FA n개","tip":"합(S)은 XOR, 올림(C)은 AND — 반가산기 두 식을 먼저 외운다."},{"id":"E86","part":5,"q":"플립플롭의 종류와 특징","kw":"RS: S=1, R=1은 금지(불확정) · 기억 기능\nJK: J=K=1 → 반전(T) · RS의 금지 상태 해소\nD : 입력 D를 클록에 맞춰 그대로 저장 (지연소자)\nT : T=1이면 클록마다 반전 (카운터·주파수 분주)\n· 클록(에지 트리거)에 맞춰 상태 갱신 · 1비트 기억","tip":"\"JK는 RS의 금지 해소\", \"D는 그대로, T는 반전\" — 한 줄씩 짝지어."},{"id":"E87","part":5,"q":"시퀀스 접점의 종류 (a·b·c 접점)","kw":"a접점 (NO, 메이크 접점): 조작하면 닫힌다 — \"작동하면 통전\"\nb접점 (NC, 브레이크 접점): 조작하면 열린다 — \"작동하면 차단\"\nc접점 (전환 접점): a + b 조합 — 조작에 따라 회로를 바꿔 연결\n· 무여자 상태에서 닫혀 있는 접점 = b접점\n· 정지·비상정지 회로는 b접점(안전 측)을 사용","tip":"\"a는 떨어져 있다가 닿으면 ON, b는 붙어 있다가 떨어지면 OFF\" — 작동 전 상태로 구분."},{"id":"E88","part":5,"q":"자기유지 회로 (OR 회로)","kw":"기동 PB(a접점) 누름 → 코일 R 여자 → 보조 a접점(R) 닫힘\n→ PB에서 손을 떼도 보조 접점으로 전류가 계속 흐름 (자기유지)\n정지 PB(b접점) 누르면 → 코일 R 소자 → 보조 접점 열림\n논리식: R = (PB_기동 + R) × PB_정지\n· 보조 a접점은 기동 PB와 병렬, 정지 b접점은 직렬","tip":"자기유지 접점은 \"기동 PB와 병렬\" — 직렬로 넣으면 유지가 안 된다."},{"id":"E89","part":5,"q":"인터록 회로 (상호 인터록)","kw":"정역 운전 등에서 두 코일(전진 F·후진 R)이 동시에 켜지지 못하게 함\n· 상대 코일의 보조 b접점을 자기 회로에 직렬로 넣는다\n  F 회로: PB_F(a) → PB_R(b) → R(b) → F 코일\n· 역방향 PB를 눌러도 상대 b접점이 열려 있어 동작 불가\n· 전동기 정역 운전: 전원 3상 중 2상을 바꿔 결선 (상 교체)","tip":"\"인터록 = 남의 b접점을 내 회로에 직렬로\" — 동시 투입을 막는 장치."},{"id":"E90","part":5,"q":"정지우선 회로와 기동우선 회로","kw":"정지우선: 정지 PB(b)를 기동 경로에 직렬로 — 동시에 누르면 정지\n  (안전·설비 보호, 일반 산업기계)\n기동우선: 기동 PB(a)를 정지 PB 경로에 병렬로 — 동시에 누르면 기동\n· 정지우선은 정지 신호가 우선 → 비상정지와 연결\n· 논리식(정지우선): R = (PB_기동 + R) × PB_정지","tip":"차이는 \"정지 PB의 위치\" — 직렬이면 정지우선, 기동과 병렬이면 기동우선."},{"id":"E91","part":5,"q":"비상정지 회로의 원리","kw":"비상정지 버튼: b접점(NC, 락형) 사용 — 누르면 회로가 열려 차단\n· 배선이 단선되어도 정지 상태가 유지됨 (안전 측 고장)\n· 전원 회로(주접촉기)를 직접 차단해 안전 확보\n· 복귀는 잠금 해제 후 별도의 조작으로만 가능","tip":"안전 회로는 항상 b접점(열리면 정지) — a접점으로 만들면 단선 시 위험."},{"id":"E92","part":5,"q":"한시 타이머 (TON·TOF)의 동작","kw":"TON(온지연): 입력 ON 후 설정시간 경과 → 접점 동작 (지연 후 ON)\nTOF(오프지연): 입력 OFF 후 설정시간 경과 → 접점 복귀 (지연 후 OFF)\n· a접점: 여자 후 지연 동작 / b접점: 반대로 동작\n· 용도: 전동기 Y-Δ 절체 지연, 순차 기동, 정지 후 지연 정지","tip":"\"온지연(TON)은 켜질 때, 오프지연(TOF)은 꺼질 때 기다린다\"."},{"id":"E93","part":5,"q":"전자접촉기(MC)·열동계전기(THR)","kw":"전자접촉기(MC): 전자석으로 주접점 개폐 — 전동기의 기동·정지\n  · 보조 접점(a·b)으로 자기유지·인터록·표시 회로 구성\n열동계전기(THR): 바이메탈의 굽힘으로 과부하 전류 검출 → b접점 열림\n  · 정정 전류: 전동기 정격전류에 맞춤 (과부하 보호)\n  · 단락 보호는 못 함 → 차단기·퓨즈와 조합","tip":"MC는 \"개폐\", THR은 \"과부하 보호\" — 단락 보호는 퓨즈·차단기 담당."},{"id":"E94","part":5,"q":"시퀀스 제어의 분류","kw":"시퀀스 제어(순차제어): 정해진 순서대로 동작 (타이머·캠·릴레이)\n조합논리제어: 현재 입력의 조합으로 출력 결정 (AND·OR)\n피드백 제어: 출력을 목표값과 비교해 보정 (자동제어)\n· 유접점(접점 제어) vs 무접점(반도체) 제어\n· PLC는 시퀀스 제어를 프로그램(래더)으로 구현","tip":"\"순서대로 = 시퀀스, 목표값과 비교 = 피드백\" — 단어 뜻 그대로."},{"id":"E95","part":5,"q":"PLC의 구성 요소","kw":"① 입력부: PB·리밋 스위치·근접센서·열동계전기 접점\n② 중앙처리장치(CPU): 연산·제어\n③ 출력부: 릴레이·솔레노이드 밸브·표시등\n④ 전원부: 내부 회로 전원\n⑤ 프로그래밍 장치: 래더도 작성·디버깅\n· 메모리: 사용자 프로그램·입출력 상태 데이터","tip":"입력은 \"사람·센서의 신호\", 출력은 \"동작 기기\" — 방향을 바꿔 쓰지 않는다."},{"id":"E96","part":5,"q":"PLC의 동작 방식 (스캔)","kw":"① 입력 샘플링: 입력 상태를 한꺼번에 메모리로 읽음\n② 프로그램 연산: 왼쪽→오른쪽, 위→아래 순서로 명령 실행\n③ 출력 갱신: 연산 결과를 출력부에 일괄 전송\n· 이 3단계가 1사이클(스캔 시간) — 보통 수 ms\n· 연산 중 입력이 바뀌어도 다음 스캔에서 반영","tip":"PLC는 \"한 번에 읽고 → 계산 → 한 번에 출력\" — 릴레이 회로와 동작 순서가 다르다."},{"id":"E97","part":5,"q":"PLC 출력부의 3가지 방식","kw":"릴레이 출력   : 교류·직류 모두 가능 · 접점 용량 큼 · 속도 느림\n트랜지스터 출력: 직류 전용 · 고속 · 소전류 (싱크형·소스형)\nSSR(무접점 릴레이): 교류 전용 · 고속 · 무접점 · 수명 김\n· 출력 부하: 램프·솔레노이드·전자접촉기 코일·모터 스타터","tip":"\"교류+직류 = 릴레이, 직류 고속 = 트랜지스터, 교류 고속 = SSR\"."},{"id":"E98","part":5,"q":"PLC 래더도의 기본 명령","kw":"LD  (Load): a접점으로 회로 시작   ·  LDN: b접점으로 시작\nAND / ANI  : 직렬 a접점 / 직렬 b접점\nOR  / ORI  : 병렬 a접점 / 병렬 b접점\nOUT        : 코일 출력 (여러 개 가능)\nSET / RST  : 자기유지 설정 / 해제 (래치)\nTMR / CNT  : 타이머 / 카운터\n· 직렬 = AND, 병렬 = OR (좌→우, 위→아래 순서)","tip":"\"직렬이면 AND, 병렬이면 OR\" — 회로도와 논리식을 바로 바꿔 읽는다."},{"id":"E99","part":5,"q":"PLC에서 자기유지(SET·RST)와 인터록","kw":"자기유지: LD X0(기동) → SET Y0 / LD X1(정지) → RST Y0\n인터록  : 상대 출력의 b접점(ANI Y1)을 자기 출력 회로에 직렬\n· 한 스캔에서 SET·RST가 겹치면 나중에 쓴 명령이 우선\n· 정지우선으로 만들려면 RST(정지)를 프로그램의 마지막에 둔다","tip":"스캔은 위→아래 — \"나중에 쓰인 명령이 이긴다\"를 기억."},{"id":"E100","part":5,"q":"진법 변환과 BCD·TTL/CMOS","kw":"2진수 1011 = 8+2+1 = 11(10진) = B(16진)\nBCD: 10진 한 자리를 4비트로 — 9 = 1001, 15 = 0001 0101\n· 4비트 = 16가지 · 2^8 = 256 · 2^10 = 1024\n· TTL: 전원 5 V · 고속 · 소비전력 큼\n· CMOS: 전원 범위 넓음 · 저전력 · 잡음 여유 큼","tip":"BCD는 \"4비트로 한 자리(0~9)\" — 1010~1111은 BCD에서 쓰지 않는다."}];
+var PARTS = [{"num":1,"title":"수변전설비·보호계전기·차단기 20선","short":"수변전·차단기","desc":"차단기 정격에서 출발해 %Z·단락전류 계산, 각종 계전기의 약호와 정정, 변압기 보호장치까지 — 실기 단답의 단골 20문항."},{"num":2,"title":"배전·선로·전압강하·전력손실 계산 20선","short":"배전·전압강하","desc":"전선 저항부터 전압강하 실용식, 전력손실, 이도, 코로나, 충전전류, 접지방식까지 — 숫자와 단위가 승부를 가르는 계산 20문항."},{"num":3,"title":"변압기·동기/유도기·역률 개선 20선","short":"변압기·전동기","desc":"권수비·손실·효율·병렬운전에서 동기속도, 슬립, 기동법, 직류기, 역률 개선 콘덴서까지 — 전기기기 계산의 뼈대 20문항."},{"num":4,"title":"조명·접지·피뢰·KEC 필수 수치 20선","short":"조명·접지·KEC","desc":"광속·조도 계산에서 KEC 조문 수치(전압 구분·접지·절연저항·전압강하), 피뢰기·피뢰시스템, 방폭·전선 색상까지 — 단답형에서 그대로 나오는 20문항."},{"num":5,"title":"시퀀스·PLC·논리회로 핵심 20선","short":"시퀀스·PLC","desc":"논리 게이트·불 대수·카르노맵·플립플롭에서 시퀀스 접점·자기유지·인터록, PLC 구성·스캔·래더 명령까지 — 제어 단답의 기본기 20문항."}];
+var META = {"version":"1.0","builtAt":"2026-12-31 09:28 KST","freeCount":15,"price":2900,"priceFull":9900,"payUrl":"https://litt.ly/dailykitlab/sale/llyQuii","codeHashes":["a729c1709c620a283650b1093fcf50fd3fe4579d7cd325302dbcfe985fa501ea"],"pdfPages":43,"pdfBytes":1462228};
+</script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+ * paid-elec-hub · calc.js
+ * 공개 KEC(한국전기설비규정 232.3.9 · 232.5 / KS C IEC 60364-5-52 부속서 B)
+ * 기본치 기반의 순수 계산 함수 모음. DOM 을 건드리지 않는다(단위 테스트용).
+ * ───────────────────────────────────────────────────────────── */
+(function (root) {
+  'use strict';
+
+  /* ── 재질별 고유저항 ρ [Ω·mm²/m] ── */
+  var MATERIALS = {
+    cu:  { key: 'cu',  name: '연동 (1/58)',              rho: 1 / 58 },
+    cuh: { key: 'cuh', name: '경동 (1/56 · 도전율 97%)', rho: 1 / 56 },
+    al:  { key: 'al',  name: '알루미늄 (1/35)',          rho: 1 / 35 }
+  };
+
+  /* ── 배전 방식 ──
+   * k: 전압강하 계수 (e = k · I · R · cosθ)
+   *   1p2w → 2 (왕복 2가닥) / 3p3w → √3 (선간) / 3p4w → 1 (상전압 기준, 선간은 √3·e)
+   */
+  var SCHEMES = {
+    '1p2w': { key: '1p2w', label: '단상 2선식', k: 2,             defaultVoltage: 220, factorText: 'e = 2 × I × R × cosθ' },
+    '3p3w': { key: '3p3w', label: '삼상 3선식', k: Math.sqrt(3), defaultVoltage: 380, factorText: 'e = √3 × I × R × cosθ' },
+    '3p4w': { key: '3p4w', label: '삼상 4선식', k: 1,             defaultVoltage: 220, factorText: 'e = I × R × cosθ (상전압 기준)' }
+  };
+
+  /* ── KEC 232.3.9 수용가설비의 허용 전압강하 [%] ── */
+  var KEC_VD = {
+    low:  { key: 'low',  name: '저압 수전',       light: 3, other: 5 },
+    high: { key: 'high', name: '고압 이상 수전',  light: 6, other: 8 }
+  };
+
+  /* 100 m 초과 배선: 넘는 1 m 마다 0.005 % 가산, 최대 0.5 % (KEC 232.3.9 표 232.3-1 주석) */
+  function kecVoltageDropLimit(supply, loadType, lengthM) {
+    var row = KEC_VD[supply] || KEC_VD.low;
+    var base = loadType === 'other' ? row.other : row.light;
+    var len = Number(lengthM);
+    var addOn = 0;
+    if (len > 100) addOn = Math.min(0.5, (len - 100) * 0.005);
+    return { base: base, addOn: addOn, limit: base + addOn, article: 'KEC 232.3.9' };
+  }
+
+  /* ── 전압강하 계산 ──
+   * o = { scheme, material, area(mm²), length(m), current(A),
+   *       powerFactor(0~1), voltage(V), supply('low'|'high'), loadType('light'|'other') }
+   * 반환: 계산 결과 객체, 입력이 잘못되면 null
+   */
+  function voltageDrop(o) {
+    o = o || {};
+    var scheme = SCHEMES[o.scheme] || SCHEMES['1p2w'];
+    var mat = MATERIALS[o.material] || MATERIALS.cu;
+    var area = Number(o.area);
+    var length = Number(o.length);
+    var current = Number(o.current);
+    var pf = Number(o.powerFactor);
+    var voltage = Number(o.voltage);
+    if (!(voltage > 0)) voltage = scheme.defaultVoltage;
+    if (!(area > 0) || !(length > 0) || !(current > 0) || !(pf > 0 && pf <= 1) || !(voltage > 0)) return null;
+
+    var rho = mat.rho;
+    var R = rho * length / area;              /* 1선 저항 [Ω] */
+    var k = scheme.k;
+    var e = k * current * R * pf;             /* 전압강하 [V] */
+    var pct = e / voltage * 100;              /* 강하율 [%] */
+
+    var supply = o.supply === 'high' ? 'high' : 'low';
+    var loadType = o.loadType === 'other' ? 'other' : 'light';
+    var lim = kecVoltageDropLimit(supply, loadType, length);
+    var limLight = kecVoltageDropLimit(supply, 'light', length);
+    var limOther = kecVoltageDropLimit(supply, 'other', length);
+    var pass = pct <= lim.limit + 1e-9;
+
+    var altLimit = loadType === 'light' ? limOther.limit : limLight.limit;
+    var altLoadType = loadType === 'light' ? 'other' : 'light';
+
+    /* 기준을 만족하는 최소 단면적(역산) → 표준 규격으로 올림 */
+    var eAllow = voltage * lim.limit / 100;
+    var aReq = k * current * rho * length * pf / eAllow;
+    var std = null;
+    for (var i = 0; i < STANDARD_SIZES.length; i++) {
+      if (STANDARD_SIZES[i] >= aReq - 1e-9) { std = STANDARD_SIZES[i]; break; }
+    }
+
+    var ePhase = null;
+    var eLine = null;
+    if (scheme.key === '3p3w') { ePhase = e / Math.sqrt(3); eLine = e; }
+    else if (scheme.key === '3p4w') { ePhase = e; eLine = e * Math.sqrt(3); }
+    else { eLine = e; }
+
+    return {
+      scheme: scheme.key, schemeLabel: scheme.label,
+      material: mat.key, materialLabel: mat.name, rho: rho,
+      area: area, length: length, current: current, powerFactor: pf, voltage: voltage,
+      R: R, k: k, e: e, pct: pct, ePhase: ePhase, eLine: eLine,
+      supply: supply, loadType: loadType,
+      limit: lim.limit, baseLimit: lim.base, addOn: lim.addOn,
+      pass: pass,
+      altLimit: altLimit, altLoadType: altLoadType, altPass: pct <= altLimit + 1e-9,
+      aReq: aReq, minStandardArea: std,
+      factorText: scheme.factorText
+    };
+  }
+
+  /* ── 표준 전선 단면적 [mm²] ── */
+  var STANDARD_SIZES = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300];
+
+  /* ── 허용전류 [A] (구리 · 공사방법 B1 · 주위 30 ℃ · 1회로) ──
+   * KEC 232.5 가 채택한 KS C IEC 60364-5-52 부속서 B
+   * (표 B.52.2 / B.52.4 PVC·표 B.52.3 / B.52.5 XLPE, 2개·3개 부하도체)
+   */
+  var AMPACITY = {
+    iv: {
+      key: 'iv', name: 'IV · PVC 70℃', short: 'IV (PVC 70℃)',
+      single: [17.5, 24, 32, 41, 57, 76, 101, 125, 151, 192, 232, 269, 300, 341, 400, 458],
+      three:  [15.5, 21, 28, 36, 50, 68, 89, 110, 134, 171, 207, 239, 262, 296, 346, 394]
+    },
+    xlpe: {
+      key: 'xlpe', name: 'HFIX·CV · XLPE 90℃', short: 'HFIX·CV (XLPE 90℃)',
+      single: [23, 31, 42, 54, 75, 100, 133, 164, 198, 253, 306, 354, 393, 449, 528, 603],
+      three:  [20, 28, 37, 48, 66, 88, 117, 144, 175, 222, 269, 312, 342, 384, 450, 514]
+    }
+  };
+
+  /* 배선용차단기(MCCB·MCB) 표준 정격전류 [A] */
+  var BREAKER_RATINGS = [15, 20, 30, 40, 50, 60, 75, 100, 125, 150, 175, 200, 225, 250, 300, 350, 400, 500, 600, 800, 1000];
+
+  /* 허용전류 이하의 가장 큰 표준 차단기 정격 (KEC 212.4 I_B ≤ I_n ≤ I_Z) */
+  function breakerFor(ampacity) {
+    var best = null;
+    var a = Number(ampacity);
+    if (!(a > 0)) return null;
+    for (var i = 0; i < BREAKER_RATINGS.length; i++) {
+      if (BREAKER_RATINGS[i] <= a + 1e-9) best = BREAKER_RATINGS[i];
+    }
+    return best;
+  }
+
+  /* 부하전류로 최소 전선 굵기·허용전류·권장 차단기 정격을 고른다.
+   * 조건: 허용전류 ≥ 부하전류 AND 부하전류 ≤ 차단기 정격 ≤ 허용전류
+   */
+  function selectWire(o) {
+    o = o || {};
+    var ins = AMPACITY[o.insulation] || AMPACITY.iv;
+    var three = o.phase === 'three';
+    var col = three ? ins.three : ins.single;
+    var current = Number(o.current);
+    if (!(current > 0)) return null;
+    for (var i = 0; i < STANDARD_SIZES.length; i++) {
+      var amp = col[i];
+      if (amp + 1e-9 < current) continue;
+      var br = breakerFor(amp);
+      if (br !== null && br + 1e-9 >= current) {
+        return {
+          insulation: ins.key, insulationName: ins.name,
+          phase: three ? 'three' : 'single', phaseLabel: three ? '삼상 3선' : '단상 2선',
+          current: current, area: STANDARD_SIZES[i], ampacity: amp, breaker: br,
+          reserve: amp - current, loadPct: Math.round(current / amp * 100), rowIndex: i
+        };
+      }
+    }
+    return null;
+  }
+
+  function ampacityTable(insulation) {
+    var ins = AMPACITY[insulation] || AMPACITY.iv;
+    var rows = [];
+    for (var i = 0; i < STANDARD_SIZES.length; i++) {
+      rows.push({
+        area: STANDARD_SIZES[i],
+        single: ins.single[i], three: ins.three[i],
+        breakerSingle: breakerFor(ins.single[i]), breakerThree: breakerFor(ins.three[i])
+      });
+    }
+    return rows;
+  }
+
+  /* ── 잠금 해제 코드 정규화: 영숫자만 남기고 대문자 ── */
+  function normCode(s) {
+    return String(s == null ? '' : s).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  }
+
+  /* ── SHA-256 (순수 JS · 외부 라이브러리 0) ── */
+  var SHA_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) {
+        bytes.push(c);
+      } else if (c < 0x800) {
+        bytes.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      } else {
+        bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      }
+    }
+    return bytes;
+  }
+
+  function sha256Hex(input) {
+    var str = String(input == null ? '' : input);
+    var bytes = utf8Bytes(str);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0,
+      (bitLen >>> 24) & 0xFF, (bitLen >>> 16) & 0xFF, (bitLen >>> 8) & 0xFF, bitLen & 0xFF);
+
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var t;
+      for (t = 0; t < 16; t++) {
+        w[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) | 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (var j = 0; j < 8; j++) {
+      out += ('00000000' + (H[j] >>> 0).toString(16)).slice(-8);
+    }
+    return out;
+  }
+
+  var api = {
+    MATERIALS: MATERIALS,
+    SCHEMES: SCHEMES,
+    KEC_VD: KEC_VD,
+    STANDARD_SIZES: STANDARD_SIZES,
+    AMPACITY: AMPACITY,
+    BREAKER_RATINGS: BREAKER_RATINGS,
+    kecVoltageDropLimit: kecVoltageDropLimit,
+    voltageDrop: voltageDrop,
+    breakerFor: breakerFor,
+    selectWire: selectWire,
+    ampacityTable: ampacityTable,
+    normCode: normCode,
+    sha256Hex: sha256Hex
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+  root.ElecCalc = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+ * paid-elec-hub · app.js
+ * 전기기사 실기 100선 실전 퀴즈(Freemium) + KEC 전기 실무 계산기
+ * 데이터: CARDS(E01–E100) · PARTS · META (build_app.py 가 주입)
+ * ───────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  var Cal = window.ElecCalc;
+  var FREE_COUNT = META.freeCount || 15;
+  var FREE_IDS = CARDS.slice(0, FREE_COUNT).map(function (c) { return c.id; });
+  var ALL_IDS = CARDS.map(function (c) { return c.id; });
+  var PAY_URL = META.payUrl || 'https://litt.ly/dailykitlab/sale/llyQuii';
+  var CODE_HASHES = META.codeHashes || [];
+  var KEY = {
+    theme: 'elecHub.theme',
+    pro: 'elecHub.pro',
+    quizPrefix: 'elecHub.quiz.',
+    examBest: 'elecHub.exam.best',
+    tab: 'elecHub.tab'
+  };
+
+  var byId = {};
+  CARDS.forEach(function (c) { byId[c.id] = c; });
+  var partByNum = {};
+  PARTS.forEach(function (p) { partByNum[p.num] = p; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return ESC_MAP[ch]; }); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+
+  /* ── 상태 ── */
+  var status = {};              /* id → 'ok' | 'no' */
+  CARDS.forEach(function (c) {
+    var v = lsGet(KEY.quizPrefix + c.id);
+    if (v === 'ok' || v === 'no') status[c.id] = v;
+  });
+  var state = {
+    tab: 'quiz',
+    pro: lsGet(KEY.pro) === '1',
+    mode: 'free',               /* free | all | review | exam */
+    idx: 0,
+    revealed: false,
+    graded: false,
+    currentGrade: null,
+    draft: '',
+    showConversion: false,
+    exam: null,                 /* { ids, results, startedAt, durationMs, ended, reason, endedAt } */
+    listOpen: false,
+    vdScheme: '1p2w',
+    afPhase: 'single',
+    afIns: 'iv',
+    lastVd: null,
+    lastAmp: null,
+    paywallReason: ''
+  };
+
+  /* ── DOM refs ── */
+  var appEl = $('app'), quizBody = $('quizBody'), modeChips = $('modeChips');
+  var pTitle = $('pTitle'), pPct = $('pPct'), pFill = $('pFill'), pTrack = $('pTrack'), pMeta = $('pMeta');
+  var proBadge = $('proBadge'), themeBtn = $('themeBtn'), themeColorMeta = $('themeColorMeta');
+  var tabQuiz = $('tabQuiz'), tabCalc = $('tabCalc'), panelQuiz = $('panelQuiz'), panelCalc = $('panelCalc');
+  var listToggle = $('listToggle'), qlistWrap = $('qlistWrap'), listLockTag = $('listLockTag');
+  var pdfTeaser = $('pdfTeaser'), pdfLockTag = $('pdfLockTag'), resetQuizBtn = $('resetQuizBtn');
+  var paywallModal = $('paywallModal'), pwDialog = $('pwDialog'), pwClose = $('pwClose'), pwReason = $('pwReason');
+  var pwForm = $('pwForm'), pwCode = $('pwCode'), pwError = $('pwError'), pwCta = $('pwCta');
+  var pdfModal = $('pdfModal'), pdfClose = $('pdfClose'), pdfCta = $('pdfCta');
+  var confirmModal = $('confirmModal'), cfTitle = $('cfTitle'), cfDesc = $('cfDesc'), cfOk = $('cfOk'), cfCancel = $('cfCancel');
+  var toastEl = $('toast'), printReport = $('printReport');
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 1800);
+  }
+
+  /* ── 키워드(모범답안) 렌더 ── */
+  function kwHtml(kw) {
+    var lines = String(kw).split('\n');
+    var out = '';
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      var cls = 'kw-line';
+      if (/^·\s/.test(ln)) cls += ' kw-bullet';
+      else if (/^[①-⑳]\s/.test(ln)) cls += ' kw-num';
+      var safe = ln.replace(/([①-⑳])\s/g, '$1\u00a0');
+      out += '<span class="' + cls + '">' + esc(safe) + (i < lines.length - 1 ? '\n' : '') + '</span>';
+    }
+    return out;
+  }
+
+  /* ════════════════════════════════════════
+   *  진행률 · 모드 칩 · 상단
+   * ════════════════════════════════════════ */
+  function progressInfo() {
+    var ids = state.pro ? ALL_IDS : FREE_IDS;
+    var total = ids.length, ok = 0, no = 0;
+    ids.forEach(function (id) {
+      if (status[id] === 'ok') ok++;
+      else if (status[id] === 'no') no++;
+    });
+    var done = ok + no;
+    return { total: total, done: done, ok: ok, no: no, left: total - done, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+
+  function renderTopbar() {
+    proBadge.hidden = !state.pro;
+    listLockTag.textContent = state.pro ? '전체 열림' : '15문제 무료';
+    listLockTag.className = 'lock-tag' + (state.pro ? ' free' : '');
+    pdfLockTag.textContent = state.pro ? '보기' : '🔒 PRO';
+    pdfLockTag.className = 'lock-tag' + (state.pro ? ' free' : '');
+    var locks = document.querySelectorAll('.print-btn .lock-tag');
+    for (var i = 0; i < locks.length; i++) {
+      locks[i].textContent = state.pro ? '열림' : '🔒 PRO';
+      locks[i].className = 'lock-tag' + (state.pro ? ' free' : '');
+    }
+  }
+
+  function renderProgress() {
+    var p = progressInfo();
+    pTitle.textContent = state.pro
+      ? '2027년 1회 전기기사 실기 대비 · PRO 전체 100문제 이용 중'
+      : '2027년 1회 전기기사 실기 대비 · 15문제 무료 체험 중';
+    pPct.textContent = p.pct + '%';
+    pFill.style.width = p.pct + '%';
+    pTrack.setAttribute('aria-valuenow', String(p.pct));
+    pTrack.setAttribute('aria-valuetext', (state.pro ? '전체 100문제' : '무료 체험 15문제') + ' 중 ' + p.done + '문제 완료, ' + p.pct + '%');
+    pMeta.innerHTML =
+      '<span class="m-ok">⭕ 맞음 ' + p.ok + '</span>' +
+      '<span class="m-no">❌ 틀림 ' + p.no + '</span>' +
+      '<span>남음 ' + p.left + ' / ' + p.total + '</span>' +
+      (state.pro ? '' : '<span>🔒 PRO 85문제</span>');
+  }
+
+  function reviewCount() {
+    var n = 0;
+    ALL_IDS.forEach(function (id) { if (status[id] === 'no') n++; });
+    return n;
+  }
+
+  function renderModeChips() {
+    var chips = [
+      { key: 'free', label: '🎯 무료 체험 E01–E15', locked: false },
+      { key: 'all', label: '📚 전체 100문제', locked: !state.pro },
+      { key: 'review', label: '🔁 오답 집중 복습', locked: !state.pro, count: reviewCount() },
+      { key: 'exam', label: '⏱️ 모의고사 20문항', locked: !state.pro }
+    ];
+    var h = '';
+    chips.forEach(function (c) {
+      var pressed = state.mode === c.key;
+      h += '<button type="button" class="chip" data-mode="' + c.key + '" aria-pressed="' + pressed + '">' +
+        c.label +
+        (c.count !== undefined && c.count !== null ? ' <span class="cnt">' + c.count + '</span>' : '') +
+        (c.locked ? ' <span class="lk" aria-hidden="true">🔒</span><span class="sr-only">잠금 — PRO 전용</span>' : '') +
+        '</button>';
+    });
+    modeChips.innerHTML = h;
+  }
+
+  function currentList() {
+    if (state.mode === 'free') return FREE_IDS.slice();
+    if (state.mode === 'all') return ALL_IDS.slice();
+    if (state.mode === 'review') return ALL_IDS.filter(function (id) { return status[id] === 'no'; });
+    if (state.mode === 'exam' && state.exam) return state.exam.ids.slice();
+    return [];
+  }
+
+  /* ════════════════════════════════════════
+   *  모드 전환
+   * ════════════════════════════════════════ */
+  function resetCardView() {
+    state.revealed = false;
+    state.graded = false;
+    state.currentGrade = null;
+    state.draft = '';
+  }
+
+  function setMode(mode, opts) {
+    opts = opts || {};
+    if (mode === 'all' && !state.pro) { openPaywall('E16부터 100번까지 나머지 85문제는 PRO 전용이에요.'); return; }
+    if (mode === 'review' && !state.pro) { openPaywall('오답 집중 복습은 PRO 전용이에요 — 틀린 문제만 모아 다시 풀 수 있어요.'); return; }
+    if (mode === 'exam' && !state.pro) { openPaywall('모의고사 20문항 랜덤은 PRO 전용이에요 — 5개 파트 × 4문제, 25분 타이머로 실전 점검!'); return; }
+    stopExamTimer();
+    state.mode = mode;
+    state.showConversion = false;
+    state.revealed = false;
+    state.graded = false;
+    state.currentGrade = null;
+    state.draft = '';
+    if (mode === 'exam') {
+      if (state.exam && !state.exam.ended) {
+        state.idx = opts.idx || 0;
+        startExamTimer();
+      } else {
+        state.exam = null;
+        state.idx = 0;
+      }
+    } else {
+      if (mode === 'review') {
+        var rl = currentList();
+        state.idx = 0;
+        if (!rl.length) state.idx = 0;
+      } else {
+        state.idx = 0;
+      }
+    }
+    render();
+  }
+
+  /* ════════════════════════════════════════
+   *  퀴즈 렌더
+   * ════════════════════════════════════════ */
+  function pillHtml(id) {
+    var st = status[id];
+    if (st === 'ok') return '<span class="pill ok">⭕ 맞음</span>';
+    if (st === 'no') return '<span class="pill no">❌ 오답</span>';
+    return '<span class="pill">미풀이</span>';
+  }
+
+  function renderQuizBody() {
+    if (state.mode === 'free' && state.showConversion) { renderConversion(); return; }
+    if (state.mode === 'exam') {
+      if (!state.exam) { renderExamIntro(); return; }
+      if (state.exam.ended) { renderExamResult(); return; }
+    }
+    var list = currentList();
+    if (!list.length) { renderEmpty(); return; }
+    if (state.idx < 0) state.idx = 0;
+    if (state.idx >= list.length) state.idx = list.length - 1;
+    renderQuestionCard(list);
+  }
+
+  function renderQuestionCard(list) {
+    var id = list[state.idx];
+    var c = byId[id];
+    var part = partByNum[c.part];
+    var isExam = state.mode === 'exam';
+    var pos = state.idx + 1;
+    var total = list.length;
+    var st = status[id];
+
+    var top = '<div class="qtop">' +
+      '<span class="badge">PART ' + c.part + '</span>' +
+      '<span class="qpart">' + esc(part.short) + '</span>' +
+      '<span class="qid">' + esc(c.id) + '</span>' + pillHtml(id) +
+      '</div>';
+
+    var metaRow = '<div class="qmeta-row">' +
+      '<span>' + (isExam ? '모의고사' : state.mode === 'review' ? '오답 집중 복습' : state.mode === 'all' ? '전체 100문제' : '무료 체험') +
+      ' · <span class="pos">' + pos + ' / ' + total + '</span></span>' +
+      (isExam ? '<span class="exam-timer" id="examTimer" aria-label="남은 시간">⏱ 25:00</span>' : '') +
+      '</div>';
+
+    var body = '';
+    if (!state.revealed) {
+      body = '<label class="ans-label" for="ansInput">내 답 적어 보기 <span style="font-weight:600">(선택 — 기억나는 키워드만 적어도 돼요)</span></label>' +
+        '<textarea id="ansInput" class="ans-input" rows="2" maxlength="300" placeholder="예) 정격전압·정격전류·정격차단전류…" autocomplete="off"></textarea>' +
+        '<button type="button" class="btn-primary btn-block" id="revealBtn" data-act="reveal">정답 보기</button>' +
+        '<p class="hint-line">서술형 실기라 정답을 본 뒤 내 답과 대조해 ⭕/❌로 직접 채점해요.</p>';
+    } else {
+      body = '<div class="answer-block">' +
+          '<div class="answer-label">모범 답안 · 공식</div>' +
+          '<pre class="kw" id="kwText">' + kwHtml(c.kw) + '</pre>' +
+          '<div class="tip"><span class="tip-label">⚠️ 해설 — 실수 방지 포인트</span><p class="tip-text" id="tipText">' + esc(c.tip) + '</p></div>' +
+        '</div>';
+      if (!state.graded) {
+        body += '<div class="grade-box"><p>내 답과 비교해서 채점해 주세요</p>' +
+          '<div class="grade-row">' +
+          '<button type="button" class="grade ok" id="gradeOk" data-act="grade-ok">⭕ 맞았어요</button>' +
+          '<button type="button" class="grade no" id="gradeNo" data-act="grade-no">❌ 틀렸어요</button>' +
+          '</div></div>';
+      } else {
+        body += '<div class="graded-banner ' + state.currentGrade + '" id="gradedBanner">' +
+          (state.currentGrade === 'ok' ? '⭕ 맞았어요 — 저장했어요' : '❌ 틀렸어요 — 오답노트에 저장했어요') + '</div>';
+        var nextLabel = isExam ? (pos === total ? '모의고사 결과 보기 →' : '다음 문제 →')
+          : state.mode === 'review' ? (pos === total ? '오답노트 마치기 →' : '다음 오답 →')
+          : (state.mode === 'free' && pos === total ? '나머지 85문제 열기 →' : '다음 문제 →');
+        body += '<button type="button" class="btn-primary btn-block" id="nextBtn" data-act="next">' + nextLabel + '</button>';
+      }
+    }
+
+    var nav = '<div class="qnav">' +
+      '<button type="button" class="nav-btn" id="prevBtn" data-act="prev" aria-label="이전 문제"' + (state.idx === 0 || isExam ? ' disabled' : '') + '>◀</button>' +
+      '<span class="pos">' + esc(c.id) + ' · ' + pos + ' / ' + total + '</span>' +
+      '<button type="button" class="nav-btn" id="nextNavBtn" data-act="next" aria-label="다음 문제"' + (isExam && !state.graded ? ' disabled' : '') + '>▶</button>' +
+      '</div>';
+
+    var examBar = isExam
+      ? '<div class="calc-actions" style="margin-top:10px"><button type="button" class="btn-ghost" id="examEndBtn" data-act="exam-end">모의고사 종료</button></div>'
+      : '';
+
+    quizBody.innerHTML = '<article class="qcard" id="qcard" data-part="' + c.part + '">' +
+        top + metaRow +
+        '<h2 class="qtitle" id="qTitle">' + esc(c.q) + '</h2>' +
+        body + nav + examBar +
+      '</article>';
+
+    var ta = $('ansInput');
+    if (ta) ta.value = state.draft;
+    if (isExam) updateExamTimer();
+    appEl.setAttribute('data-part', String(c.part));
+    void st;
+  }
+
+  function renderEmpty() {
+    if (state.mode === 'review') {
+      quizBody.innerHTML = '<div class="panel-card empty" id="emptyCard">' +
+        '<div class="emoji" aria-hidden="true">🎉</div>' +
+        '<h2>다시 볼 문제가 없어요</h2>' +
+        '<p>틀린 문제는 여기에 자동으로 모여요. 전체 문제를 풀다 틀리면 오답노트에 쌓여요.</p>' +
+        '<button type="button" class="btn-primary btn-block" data-act="go-all">전체 문제 풀기 →</button>' +
+        '</div>';
+      return;
+    }
+    quizBody.innerHTML = '<div class="panel-card empty" id="emptyCard">' +
+      '<div class="emoji" aria-hidden="true">📭</div>' +
+      '<h2>문제가 없어요</h2>' +
+      '<p>다른 모드를 선택해 보세요.</p>' +
+      '<button type="button" class="btn-primary btn-block" data-act="go-free">무료 체험으로 가기 →</button>' +
+      '</div>';
+  }
+
+  /* ── 15문제 완료 전환 화면 ── */
+  function renderConversion() {
+    var ok = 0, no = 0, wrong = [];
+    FREE_IDS.forEach(function (id) {
+      if (status[id] === 'ok') ok++;
+      else if (status[id] === 'no') { no++; wrong.push(byId[id]); }
+    });
+    var wrongHtml = wrong.length
+      ? '<div class="wrong-box" id="convWrong"><h3>❌ 틀린 문제 ' + no + '개 — 오답노트에 자동 저장됐어요</h3><ul>' +
+          wrong.slice(0, 6).map(function (c) { return '<li><b>' + esc(c.id) + '</b>' + esc(c.q) + '</li>'; }).join('') +
+          (wrong.length > 6 ? '<li>… 외 ' + (wrong.length - 6) + '문제</li>' : '') +
+        '</ul></div>'
+      : '<div class="all-right" id="convAllRight">🎉 15문제 모두 맞혔어요! 그래도 나머지 85문제와 모의고사 20문항으로 최종 점검해 보세요.</div>';
+
+    quizBody.innerHTML = '<div class="panel-card" id="conversionCard">' +
+      '<div class="conv-hero">' +
+        '<span class="kicker">무료 체험 15문제 완료</span>' +
+        '<h2>방금 푼 15문제, 어땠어요?</h2>' +
+        '<p>2027년 1회 전기기사 실기 대비 · Part 1 수변전·보호계전기·차단기</p>' +
+      '</div>' +
+      '<div class="score-strip">' +
+        '<div class="score-box ok"><b>' + ok + '</b><span>맞음</span></div>' +
+        '<div class="score-box no"><b>' + no + '</b><span>틀림</span></div>' +
+        '<div class="score-box"><b>' + Math.round(ok / FREE_IDS.length * 100) + '%</b><span>정답률</span></div>' +
+      '</div>' +
+      wrongHtml +
+      '<p class="hint-line" style="text-align:left;margin-top:10px">' +
+        (no > 0
+          ? '틀린 패턴: <b>Part 1 · ' + esc(partByNum[1].short) + '</b>에서 ' + no + '개. 같은 함정(단위·공식·KEC 수치)이 <b>나머지 85문제(Part 2~5)</b>에도 그대로 반복돼요.'
+          : 'Part 1을 모두 맞혔어요. <b>나머지 85문제(Part 2~5)</b>에서 전압강하·변압기·KEC 수치·시퀀스까지 마무리해 보세요.') +
+      '</p>' +
+      '<div class="offer" id="convOffer">' +
+        '<div class="offer-kicker">🔓 PRO 잠금 해제 · 나머지 85문제</div>' +
+        '<h3>방금 푼 15문제 중 틀린 패턴과 나머지 85문제·오답노트·모의고사를 열까요?</h3>' +
+        '<ul>' +
+          '<li>나머지 85문제(E16–E100) 실전 퀴즈 + 모범답안·해설</li>' +
+          '<li>오답 집중 복습 — 틀린 문제만 모아 다시 풀기</li>' +
+          '<li>모의고사 20문항 랜덤 (5개 파트 × 4문제 · 25분 타이머)</li>' +
+          '<li>KEC 계산기 결과 인쇄 · PDF 리포트 저장</li>' +
+          '<li>43쪽 PDF 「전기기사 실기 단답·계산공식 100선」 구성 안내</li>' +
+        '</ul>' +
+        '<div class="price-row"><span class="strike">정가 9,900원</span><span class="now">2,900원</span><span class="tag">런칭 특가</span></div>' +
+        '<a class="cta" id="convCta" href="' + esc(PAY_URL) + '" target="_blank" rel="noopener">2,900원에 전체 열기 →</a>' +
+        '<button type="button" class="btn-ghost" id="convCodeBtn" data-act="conv-code">이미 결제했어요 — 코드 입력</button>' +
+        '<p class="note">리틀리에서 결제하면 <b>자동 전달 메시지</b>로 잠금 해제 코드가 와요. 코드를 넣으면 이 브라우저에서 바로 열려요.</p>' +
+      '</div>' +
+      '<div class="result-actions"><button type="button" class="btn-ghost" id="convRetryBtn" data-act="conv-retry">무료 15문제 다시 풀기</button></div>' +
+      '</div>';
+  }
+
+  /* ════════════════════════════════════════
+   *  채점 · 이동
+   * ════════════════════════════════════════ */
+  function revealAnswer() {
+    if (state.revealed) return;
+    var ta = $('ansInput');
+    if (ta) state.draft = ta.value;
+    state.revealed = true;
+    renderQuizBody();
+  }
+
+  function grade(kind) {
+    if (!state.revealed || state.graded) return;
+    var list = currentList();
+    if (!list.length) return;
+    var id = list[state.idx];
+    var isExam = state.mode === 'exam' && state.exam;
+    if (isExam) {
+      state.exam.results[id] = kind;
+      if (kind === 'no') { status[id] = 'no'; lsSet(KEY.quizPrefix + id, 'no'); }
+      else if (!status[id]) { status[id] = 'ok'; lsSet(KEY.quizPrefix + id, 'ok'); }
+    } else {
+      status[id] = kind;
+      lsSet(KEY.quizPrefix + id, kind);
+    }
+    state.graded = true;
+    state.currentGrade = kind;
+
+    /* 오답 집중 복습: 맞히면 오답노트에서 빼고 다음 오답으로 */
+    if (!isExam && state.mode === 'review' && kind === 'ok') {
+      var nl = currentList();
+      if (state.idx >= nl.length) state.idx = Math.max(0, nl.length - 1);
+      resetCardView();
+      showToast('✅ 오답노트에서 뺐어요 · 남은 오답 ' + nl.length + '개', 1800);
+      render();
+      return;
+    }
+
+    /* 무료 15문제 완료 → 전환 화면 */
+    if (!isExam && !state.pro && state.mode === 'free') {
+      var allDone = FREE_IDS.every(function (x) { return !!status[x]; });
+      if (allDone) {
+        state.showConversion = true;
+        render();
+        return;
+      }
+    }
+    render();
+  }
+
+  function nextQuestion(fromNav) {
+    var list = currentList();
+    if (!list.length) return;
+    var isExam = state.mode === 'exam' && state.exam;
+    if (isExam) {
+      if (!state.graded && !fromNav) return;
+      if (state.idx >= list.length - 1) { endExam('done'); return; }
+      state.idx++;
+      resetCardView();
+      render();
+      scrollQuizTop();
+      return;
+    }
+    if (state.mode === 'free' && state.idx >= list.length - 1) {
+      openPaywall('E16부터는 PRO 전용이에요 — 나머지 85문제·오답노트·모의고사 20문항이 열려요.');
+      return;
+    }
+    if (state.idx >= list.length - 1) {
+      if (state.mode === 'review') { setMode('all'); return; }
+      return;
+    }
+    state.idx++;
+    resetCardView();
+    render();
+    scrollQuizTop();
+  }
+
+  function prevQuestion() {
+    if (state.mode === 'exam') return;
+    if (state.idx <= 0) return;
+    state.idx--;
+    resetCardView();
+    render();
+    scrollQuizTop();
+  }
+
+  function scrollQuizTop() {
+    try {
+      var top = quizBody.getBoundingClientRect().top + (window.pageYOffset || 0) - 116;
+      if (top > 0 && (window.pageYOffset || 0) > top) window.scrollTo(0, top);
+    } catch (e) {}
+  }
+
+  /* ════════════════════════════════════════
+   *  모의고사 20문항
+   * ════════════════════════════════════════ */
+  var examTimerId = null;
+  function stopExamTimer() { if (examTimerId) { clearInterval(examTimerId); examTimerId = null; } }
+  function examRemainingMs() {
+    if (!state.exam) return 0;
+    return Math.max(0, state.exam.startedAt + state.exam.durationMs - Date.now());
+  }
+  function fmtClock(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function updateExamTimer() {
+    var el = $('examTimer');
+    if (el) el.textContent = '⏱ ' + fmtClock(examRemainingMs());
+  }
+  function startExamTimer() {
+    stopExamTimer();
+    updateExamTimer();
+    examTimerId = setInterval(function () {
+      if (!state.exam || state.exam.ended) { stopExamTimer(); return; }
+      if (examRemainingMs() <= 0) { endExam('timeout'); return; }
+      updateExamTimer();
+    }, 1000);
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function startExam() {
+    var ids = [];
+    PARTS.forEach(function (p) {
+      var partIds = CARDS.filter(function (c) { return c.part === p.num; }).map(function (c) { return c.id; });
+      shuffle(partIds);
+      ids = ids.concat(partIds.slice(0, 4));
+    });
+    shuffle(ids);
+    state.exam = { ids: ids, results: {}, startedAt: Date.now(), durationMs: 25 * 60 * 1000, ended: false, reason: null, endedAt: null };
+    state.idx = 0;
+    resetCardView();
+    render();
+    startExamTimer();
+  }
+  function askEndExam() {
+    openConfirm({
+      title: '모의고사를 종료할까요?',
+      desc: '지금까지 푼 문제로 채점하고 결과 화면으로 넘어가요. 풀지 않은 문제는 오답 처리돼요.',
+      okText: '종료하고 채점',
+      okClass: 'btn-danger',
+      onOk: function () { endExam('manual'); }
+    });
+  }
+  function endExam(reason) {
+    if (!state.exam || state.exam.ended) return;
+    stopExamTimer();
+    var ex = state.exam;
+    ex.ids.forEach(function (id) {
+      if (!ex.results[id]) {
+        ex.results[id] = 'no';
+        status[id] = 'no';
+        lsSet(KEY.quizPrefix + id, 'no');
+      }
+    });
+    ex.ended = true;
+    ex.reason = reason;
+    ex.endedAt = Date.now();
+    ex.score = ex.ids.filter(function (id) { return ex.results[id] === 'ok'; }).length;
+    ex.elapsedMs = Math.min(ex.durationMs, ex.endedAt - ex.startedAt);
+    var best = parseInt(lsGet(KEY.examBest) || '0', 10) || 0;
+    if (ex.score > best) { lsSet(KEY.examBest, String(ex.score)); ex.best = true; } else { ex.best = false; }
+    render();
+  }
+  function renderExamIntro() {
+    var best = parseInt(lsGet(KEY.examBest) || '0', 10) || 0;
+    quizBody.innerHTML = '<div class="panel-card exam-intro" id="examIntro">' +
+      '<div class="conv-hero" style="text-align:left">' +
+        '<span class="kicker">PRO · 실전 점검</span>' +
+        '<h2>⏱️ 모의고사 · 20문항 랜덤</h2>' +
+        '<p>5개 파트에서 4문제씩 뽑아 무작위 순서로 출제해요. 실전처럼 시간을 재고 풀어 보세요.</p>' +
+      '</div>' +
+      '<ul class="exam-rules">' +
+        '<li>총 20문항 · 제한시간 <b>25분</b> (시간이 다 되면 자동 종료)</li>' +
+        '<li>답을 적고 <b>정답 보기</b> → <b>⭕ 맞았어요 / ❌ 틀렸어요</b>로 채점</li>' +
+        '<li>틀린 문제는 오답노트에 자동 저장돼요</li>' +
+        '<li>최고 점수: <b>' + (best ? best + ' / 20' : '아직 기록 없음') + '</b></li>' +
+      '</ul>' +
+      '<button type="button" class="btn-primary btn-block" id="examStartBtn" data-act="exam-start">모의고사 시작하기</button>' +
+      '<button type="button" class="btn-ghost" id="examBackBtn" data-act="exam-all" style="margin-top:8px">전체 문제로 돌아가기</button>' +
+      '</div>';
+  }
+  function renderExamResult() {
+    var ex = state.exam;
+    var score = ex.score || 0;
+    var total = ex.ids.length;
+    var pts = total ? Math.round(score / total * 100) : 0;
+    var wrong = ex.ids.filter(function (id) { return ex.results[id] !== 'ok'; });
+    var partRows = PARTS.map(function (p) {
+      var ids = ex.ids.filter(function (id) { return byId[id].part === p.num; });
+      var ok = ids.filter(function (id) { return ex.results[id] === 'ok'; }).length;
+      return '<div class="rg"><span>PART ' + p.num + ' · ' + esc(p.short) + '</span><b>' + ok + ' / ' + ids.length + '</b></div>';
+    }).join('');
+
+    var wrongHtml = wrong.length
+      ? '<div class="wrong-box" id="examWrong"><h3>❌ 오답 ' + wrong.length + '개 — 오답노트에 저장됐어요</h3><ul>' +
+          wrong.map(function (id) { return '<li><b>' + esc(id) + '</b>' + esc(byId[id].q) + '</li>'; }).join('') +
+        '</ul></div>'
+      : '<div class="all-right" id="examAllRight">🎉 20문제 만점! 실전 감각 최고예요.</div>';
+
+    quizBody.innerHTML = '<div class="panel-card exam-result" id="examResult">' +
+      '<div class="conv-hero">' +
+        '<span class="kicker">' + (ex.reason === 'timeout' ? '⏰ 시간 종료' : '모의고사 결과') + '</span>' +
+        '<h2 id="examScoreTitle">' + score + ' / ' + total + ' · ' + pts + '점</h2>' +
+        '<p>소요 시간 ' + fmtClock(ex.elapsedMs) + (ex.best ? ' · 🏆 최고 점수 갱신!' : (lsGet(KEY.examBest) ? ' · 최고 ' + lsGet(KEY.examBest) + ' / 20' : '')) + '</p>' +
+      '</div>' +
+      '<div class="result-grid">' + partRows + '</div>' +
+      wrongHtml +
+      '<div class="result-actions">' +
+        (wrong.length ? '<button type="button" class="btn-primary" id="examReviewBtn" data-act="exam-review">틀린 문제 다시 보기 →</button>' : '') +
+        '<button type="button" class="btn-ghost" id="examNewBtn" data-act="exam-new">새 모의고사 시작</button>' +
+        '<button type="button" class="btn-ghost" id="examAllBtn" data-act="exam-all">전체 문제로 돌아가기</button>' +
+      '</div>' +
+      '</div>';
+  }
+
+  /* ════════════════════════════════════════
+   *  문제 목록
+   * ════════════════════════════════════════ */
+  function renderQuestionList() {
+    var curId = null;
+    if (state.mode === 'free' || state.mode === 'all' || state.mode === 'review') {
+      var l = currentList();
+      if (l.length) curId = l[state.idx];
+    }
+    var h = '';
+    PARTS.forEach(function (p) {
+      var ids = CARDS.filter(function (c) { return c.part === p.num; }).map(function (c) { return c.id; });
+      h += '<div class="qlist-part"><h4>PART ' + p.num + ' · ' + esc(p.title) + '</h4><div class="qlist-grid">';
+      ids.forEach(function (id) {
+        var idxAll = ALL_IDS.indexOf(id);
+        var locked = !state.pro && idxAll >= FREE_COUNT;
+        var cls = 'qnum';
+        if (locked) cls += ' locked';
+        else if (status[id] === 'ok') cls += ' ok';
+        else if (status[id] === 'no') cls += ' no';
+        if (id === curId) cls += ' current';
+        var num = id.replace('E', '');
+        h += '<button type="button" class="' + cls + '" data-qid="' + id + '" aria-label="' + id + ' ' + esc(byId[id].q) + (locked ? ' — PRO 잠금' : '') + '">' + num + '</button>';
+      });
+      h += '</div></div>';
+    });
+    qlistWrap.innerHTML = h;
+  }
+
+  /* ════════════════════════════════════════
+   *  모달 · 페이월
+   * ════════════════════════════════════════ */
+  var lastFocusBeforeModal = null;
+  function openModals() {
+    return [paywallModal, pdfModal, confirmModal].filter(function (m) { return !m.hidden; });
+  }
+  function openModal(el, focusSel) {
+    if (!openModals().length) lastFocusBeforeModal = document.activeElement;
+    el.hidden = false;
+    document.body.classList.add('modal-open');
+    var f = null;
+    if (focusSel) f = el.querySelector(focusSel);
+    if (!f) f = el.querySelector('[data-autofocus]');
+    if (!f) f = el.querySelector('button, a[href], input');
+    if (f) { try { f.focus(); } catch (e) {} }
+  }
+  function closeModal(el) {
+    el.hidden = true;
+    if (!openModals().length) {
+      document.body.classList.remove('modal-open');
+      if (lastFocusBeforeModal && lastFocusBeforeModal.focus) { try { lastFocusBeforeModal.focus(); } catch (e) {} }
+      lastFocusBeforeModal = null;
+    }
+  }
+
+  function openPaywall(reason, focusCode) {
+    state.paywallReason = reason || '이 기능은 PRO 전용이에요.';
+    pwReason.textContent = state.paywallReason;
+    pwError.hidden = true;
+    pwError.textContent = '코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.';
+    pwDialog.classList.remove('shake');
+    openModal(paywallModal, focusCode ? '#pwCode' : '#pwCta');
+  }
+
+  function handleSubmitCode(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var raw = pwCode.value || '';
+    var norm = Cal.normCode(raw);
+    if (!norm) {
+      pwError.textContent = '잠금 해제 코드를 입력해 주세요.';
+      pwError.hidden = false;
+      try { pwCode.focus(); } catch (err) {}
+      return;
+    }
+    var hash = Cal.sha256Hex(norm);
+    var ok = CODE_HASHES.indexOf(hash) !== -1;
+    if (!ok) {
+      pwError.textContent = '코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.';
+      pwError.hidden = false;
+      pwDialog.classList.remove('shake');
+      void pwDialog.offsetWidth;
+      pwDialog.classList.add('shake');
+      try { pwCode.focus(); pwCode.select(); } catch (err2) {}
+      return;
+    }
+    unlockPro();
+  }
+
+  function unlockPro() {
+    state.pro = true;
+    lsSet(KEY.pro, '1');
+    closeModal(paywallModal);
+    pwCode.value = '';
+    pwError.hidden = true;
+    state.mode = 'all';
+    state.idx = 0;
+    state.showConversion = false;
+    resetCardView();
+    render();
+    showToast('🔓 PRO 잠금 해제 완료 — 전체 100문제가 열렸어요!', 2600);
+  }
+
+  /* 확인 모달 */
+  var confirmCb = null;
+  function openConfirm(opts) {
+    cfTitle.textContent = opts.title || '확인';
+    cfDesc.textContent = opts.desc || '';
+    cfOk.textContent = opts.okText || '확인';
+    cfOk.className = opts.okClass || 'btn-danger';
+    confirmCb = opts.onOk || null;
+    openModal(confirmModal, '#cfCancel');
+  }
+  function closeConfirm(run) {
+    var cb = confirmCb;
+    confirmCb = null;
+    closeModal(confirmModal);
+    if (run && cb) cb();
+  }
+
+  /* ════════════════════════════════════════
+   *  기록 초기화
+   * ════════════════════════════════════════ */
+  function askResetQuiz() {
+    openConfirm({
+      title: '학습 기록을 초기화할까요?',
+      desc: '100문제의 맞음·오답 표시가 모두 지워져요. PRO 잠금 해제와 테마는 그대로 남아요.',
+      okText: '초기화',
+      okClass: 'btn-danger',
+      onOk: doResetQuiz
+    });
+  }
+  function doResetQuiz() {
+    ALL_IDS.forEach(function (id) { lsDel(KEY.quizPrefix + id); });
+    status = {};
+    stopExamTimer();
+    state.exam = null;
+    state.showConversion = false;
+    state.idx = 0;
+    resetCardView();
+    if (state.mode === 'review' || state.mode === 'exam') state.mode = state.pro ? 'all' : 'free';
+    render();
+    showToast('학습 기록을 초기화했어요', 1800);
+  }
+
+  /* ════════════════════════════════════════
+   *  테마
+   * ════════════════════════════════════════ */
+  var currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  function applyTheme(t, persist) {
+    document.documentElement.setAttribute('data-theme', t);
+    currentTheme = t;
+    if (persist) lsSet(KEY.theme, t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', t === 'dark' ? '#0B1220' : '#F2EFE7');
+  }
+
+  /* ════════════════════════════════════════
+   *  계산기 ① 전압강하
+   * ════════════════════════════════════════ */
+  function numVal(id) {
+    var el = $(id);
+    if (!el) return NaN;
+    var s = String(el.value).trim();
+    if (s === '') return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function fmt(x, d) {
+    if (typeof x !== 'number' || !isFinite(x)) return '—';
+    return x.toFixed(d);
+  }
+  function readVdInputs() {
+    return {
+      scheme: state.vdScheme,
+      material: $('vdMaterial').value,
+      area: numVal('vdArea'),
+      length: numVal('vdLength'),
+      current: numVal('vdCurrent'),
+      powerFactor: numVal('vdPf') / 100,
+      voltage: numVal('vdVoltage'),
+      supply: $('vdSupply').value,
+      loadType: $('vdLoadType').value
+    };
+  }
+  function supplyLabel(k) { return k === 'high' ? '고압 이상 수전' : '저압 수전'; }
+  function loadLabel(k) { return k === 'light' ? '조명' : '기타(동력·전열)'; }
+
+  function renderVd() {
+    var box = $('vdResult');
+    if (!box) return;
+    var o = readVdInputs();
+    var r = Cal.voltageDrop(o);
+    if (!r) {
+      state.lastVd = null;
+      box.innerHTML = '<div class="result-empty" id="vdEmpty">값을 올바르게 입력하면(단면적·길이·전류 &gt; 0, 역률 1~100%) 바로 계산돼요.</div>';
+      return;
+    }
+    state.lastVd = r;
+    var margin = r.pass ? (r.limit - r.pct) : (r.pct - r.limit);
+    var extra = '';
+    if (r.scheme === '3p3w') extra = '<div><span>상전압 강하 (e ÷ √3)</span><b>' + fmt(r.ePhase, 2) + ' V</b></div>';
+    else if (r.scheme === '3p4w') extra = '<div><span>선간 환산 (√3 × e)</span><b>' + fmt(r.eLine, 2) + ' V</b></div>';
+    else extra = '<div><span>전선 가닥</span><b>2가닥 (왕복)</b></div>';
+
+    var note = '';
+    if (r.pass) {
+      note = '<p class="res-note">KEC 232.3.9 ' + supplyLabel(r.supply) + ' — 조명 3% · 기타 5% (고압 이상 6% · 8%) 기준을 <strong>충족</strong>해요. 인입구부터 기기까지 간선+분기 합으로 판정하고, 리액턴스(X)는 무시한 실용식이에요.</p>';
+    } else if (r.altPass) {
+      note = '<p class="res-note alt-ok">💡 ' + loadLabel(r.altLoadType) + ' 기준(' + fmt(r.altLimit, 2) + '%)은 충족해요 — 부하 유형을 확인해 보세요.</p>';
+    } else {
+      note = '<p class="res-note">💡 전선 굵기를 <strong>' + (r.minStandardArea ? r.minStandardArea + ' mm² 이상' : '더 큰 규격(표준 300 mm² 초과)') + '</strong>으로 올리거나, 거리·부하 전류를 줄이는 방법을 검토하세요. (리액턴스 무시 실용식)</p>';
+    }
+
+    box.innerHTML =
+      '<div class="res-main">' +
+        '<div class="res-value"><span class="num" id="vdDropVal">' + fmt(r.e, 2) + '</span><span class="unit">V</span></div>' +
+        '<div class="res-pct" id="vdDropPct">' + fmt(r.pct, 2) + ' %</div>' +
+        '<span class="verdict ' + (r.pass ? 'pass' : 'fail') + '" id="vdVerdict">' + (r.pass ? '✅ 기준 충족' : '⚠️ 기준 초과') + '</span>' +
+      '</div>' +
+      '<div class="res-grid">' +
+        '<div><span>1선 저항 R = ρL/A</span><b>' + fmt(r.R, 4) + ' Ω</b></div>' +
+        '<div><span>계산식</span><b>' + esc(r.factorText) + '</b></div>' +
+        '<div><span>적용 허용치 (' + loadLabel(r.loadType) + ')</span><b>' + fmt(r.limit, 2) + ' %</b></div>' +
+        '<div><span>' + (r.pass ? '여유' : '초과') + '</span><b>' + fmt(margin, 2) + ' %p</b></div>' +
+        '<div><span>100 m 초과 가산</span><b>' + (r.addOn > 0 ? '+' + fmt(r.addOn, 3) + ' %p' : '없음') + '</b></div>' +
+        '<div><span>기준 충족 최소 단면적(참고)</span><b>' + (r.minStandardArea ? r.minStandardArea + ' mm²' : '300 mm² 초과') + ' (' + fmt(r.aReq, 2) + ' mm²)</b></div>' +
+        extra +
+        '<div><span>적용 기준</span><b>KEC 232.3.9 · ' + supplyLabel(r.supply) + '</b></div>' +
+      '</div>' + note;
+
+    var tr = $('ampTableWrap');
+    void tr;
+  }
+
+  /* ════════════════════════════════════════
+   *  ② 허용전류·차단기 선정표
+   * ════════════════════════════════════════ */
+  function renderAmpTable(selRow) {
+    var ins = Cal.AMPACITY[state.afIns];
+    var rows = Cal.ampacityTable(state.afIns);
+    var h = '<table class="amp" id="ampTable"><caption>' + esc(ins.name) + ' · 구리 · B1(전선관 노출·매입) · 30℃ · 1회로 — KS C IEC 60364-5-52 부속서 B</caption>' +
+      '<thead><tr><th scope="col">단면적<br>mm²</th><th scope="col">단상 허용<br>[A]</th><th scope="col">단상 차단기<br>[A]</th><th scope="col">삼상 허용<br>[A]</th><th scope="col">삼상 차단기<br>[A]</th></tr></thead><tbody>';
+    rows.forEach(function (r, i) {
+      h += '<tr' + (selRow === i ? ' class="sel"' : '') + ' data-area="' + r.area + '">' +
+        '<td>' + r.area + '</td><td>' + r.single + '</td><td>' + r.breakerSingle + '</td><td>' + r.three + '</td><td>' + r.breakerThree + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    $('ampTableWrap').innerHTML = h;
+  }
+
+  function renderAmp() {
+    var out = $('afResult');
+    if (!out) return;
+    var cur = numVal('afCurrent');
+    var sel = Cal.selectWire({ insulation: state.afIns, phase: state.afPhase, current: cur });
+    var ins = Cal.AMPACITY[state.afIns];
+    if (!(cur > 0)) {
+      state.lastAmp = null;
+      out.innerHTML = '<span class="result-empty">부하 전류를 1 A 이상 입력하면 최소 전선 굵기와 권장 차단기 정격을 찾아 드려요.</span>';
+      renderAmpTable(-1);
+      return;
+    }
+    if (!sel) {
+      state.lastAmp = null;
+      out.innerHTML = '표 범위(≤300 mm²)에서 조건을 만족하는 조합이 없어요 — 전류를 나누거나 병렬 도체를 검토하세요.';
+      renderAmpTable(-1);
+      return;
+    }
+    state.lastAmp = sel;
+    out.innerHTML =
+      '<div class="big">' + sel.area + ' mm² · 권장 차단기 ' + sel.breaker + ' A</div>' +
+      '<div>허용전류 <b>' + sel.ampacity + ' A</b> (' + esc(ins.short) + ' · ' + sel.phaseLabel + ' · B1) · 여유 <b>' + fmt(sel.reserve, 1) + ' A</b> (부하율 ' + sel.loadPct + '%)</div>' +
+      '<div>KEC 212.4: ' + fmt(cur, 1) + ' A ≤ 차단기 ' + sel.breaker + ' A ≤ 허용전류 ' + sel.ampacity + ' A ✓</div>';
+    renderAmpTable(sel.rowIndex);
+  }
+
+  /* ════════════════════════════════════════
+   *  인쇄 리포트 (PRO)
+   * ════════════════════════════════════════ */
+  function nowStamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function buildVdReport(r) {
+    var verdict = r.pass ? '<span class="pr-ok">기준 충족</span>' : '<span class="pr-no">기준 초과</span>';
+    var margin = r.pass ? '여유 ' + fmt(r.limit - r.pct, 2) + ' %p' : '초과 ' + fmt(r.pct - r.limit, 2) + ' %p';
+    return '<h1>⚡ 전기기사·KEC 실무 계산 리포트</h1>' +
+      '<p class="pr-sub">① 전압강하 계산 · ' + nowStamp() + ' · 전기 실무 허브 (paid-elec-hub)</p>' +
+      '<h2>결과</h2>' +
+      '<p class="pr-big">전압강하 ' + fmt(r.e, 2) + ' V (' + fmt(r.pct, 2) + ' %) — ' + verdict + '</p>' +
+      '<table>' +
+        '<tr><th>배전 방식</th><td>' + esc(r.schemeLabel) + ' (' + esc(r.factorText) + ')</td></tr>' +
+        '<tr><th>전선</th><td>' + esc(r.materialLabel) + ' · ' + r.area + ' mm² · ρ = ' + fmt(r.rho, 5) + ' Ω·mm²/m</td></tr>' +
+        '<tr><th>선로 길이 / 부하 전류 / 역률</th><td>' + r.length + ' m / ' + r.current + ' A / ' + Math.round(r.powerFactor * 100) + ' %</td></tr>' +
+        '<tr><th>기준 전압</th><td>' + r.voltage + ' V</td></tr>' +
+        '<tr><th>1선 저항 R = ρL/A</th><td>' + fmt(r.R, 4) + ' Ω</td></tr>' +
+        '<tr><th>계산 결과</th><td>' + fmt(r.e, 2) + ' V · ' + fmt(r.pct, 2) + ' %' + (r.scheme === '3p3w' ? ' (상전압 강하 ' + fmt(r.ePhase, 2) + ' V)' : r.scheme === '3p4w' ? ' (선간 환산 ' + fmt(r.eLine, 2) + ' V)' : '') + '</td></tr>' +
+        '<tr><th>KEC 232.3.9 허용 전압강하</th><td>' + supplyLabel(r.supply) + ' · ' + loadLabel(r.loadType) + ' → ' + fmt(r.baseLimit, 0) + ' %' + (r.addOn > 0 ? ' + 100 m 초과 가산 ' + fmt(r.addOn, 3) + ' %p = ' + fmt(r.limit, 2) + ' %' : '') + '</td></tr>' +
+        '<tr><th>판정</th><td>' + verdict + ' (' + margin + ')</td></tr>' +
+        '<tr><th>기준 충족 최소 단면적(참고)</th><td>' + (r.minStandardArea ? r.minStandardArea + ' mm²' : '표준 300 mm² 초과') + ' — 계산값 ' + fmt(r.aReq, 2) + ' mm²</td></tr>' +
+      '</table>' +
+      '<p class="pr-note">※ 공개 한국전기설비규정(KEC 232.3.9) 기준의 참고용 계산이에요. 리액턴스(X)는 무시한 실용식이며, 실제 설계·시공은 최신 KEC 원문과 현장 조건(공사방법·온도·회로 수), 담당 전기안전관리자의 확인이 필요합니다.</p>' +
+      '<p class="pr-foot">전기 실무 허브 · paid-elec-hub</p>';
+  }
+  function buildAmpReport(sel) {
+    var ins = Cal.AMPACITY[sel.insulation];
+    return '<h1>⚡ 전기기사·KEC 실무 계산 리포트</h1>' +
+      '<p class="pr-sub">② 허용전류·차단기 용량 간이 선정 · ' + nowStamp() + ' · 전기 실무 허브 (paid-elec-hub)</p>' +
+      '<h2>결과</h2>' +
+      '<p class="pr-big">' + sel.area + ' mm² · 허용전류 ' + sel.ampacity + ' A · 권장 차단기 ' + sel.breaker + ' A</p>' +
+      '<table>' +
+        '<tr><th>부하 전류 I_B</th><td>' + fmt(sel.current, 1) + ' A</td></tr>' +
+        '<tr><th>상 / 전선 종류</th><td>' + sel.phaseLabel + ' / ' + esc(ins.name) + '</td></tr>' +
+        '<tr><th>선정 결과</th><td>' + sel.area + ' mm² · 허용전류 ' + sel.ampacity + ' A · 권장 차단기 ' + sel.breaker + ' A</td></tr>' +
+        '<tr><th>여유 / 부하율</th><td>' + fmt(sel.reserve, 1) + ' A / ' + sel.loadPct + ' %</td></tr>' +
+        '<tr><th>적용 조건</th><td>구리 도체 · 공사방법 B1(전선관 노출·콘크리트 매입) · 주위 30℃ · 1회로 단독 (KS C IEC 60364-5-52 부속서 B)</td></tr>' +
+        '<tr><th>판정</th><td><span class="pr-ok">KEC 212.4 충족</span> — I_B ≤ I_n ≤ I_Z (' + fmt(sel.current, 1) + ' ≤ ' + sel.breaker + ' ≤ ' + sel.ampacity + ')</td></tr>' +
+      '</table>' +
+      '<p class="pr-note">※ 공개 KEC 232.5 · KS C IEC 60364-5-52 부속서 B 기본치 기반 참고용 선정이에요. 주위온도·회로 수 보정계수, 차단기 차단용량(kA), 전동기 기동전류, 누전차단기·접지선은 별도로 검토하세요.</p>' +
+      '<p class="pr-foot">전기 실무 허브 · paid-elec-hub</p>';
+  }
+
+  function doPrint(type) {
+    if (!state.pro) {
+      openPaywall('결과 인쇄·PDF 리포트 저장은 PRO 전용이에요. 계산 결과는 무료로 계속 볼 수 있어요.');
+      return;
+    }
+    if (type === 'vd') {
+      if (!state.lastVd) { showToast('값을 입력해 계산 결과가 나오면 인쇄할 수 있어요', 2000); return; }
+      printReport.innerHTML = buildVdReport(state.lastVd);
+    } else {
+      if (!state.lastAmp) { showToast('부하 전류를 입력해 선정 결과가 나오면 인쇄할 수 있어요', 2000); return; }
+      printReport.innerHTML = buildAmpReport(state.lastAmp);
+    }
+    try { window.print(); } catch (e) {}
+  }
+
+  /* ════════════════════════════════════════
+   *  탭 · 렌더
+   * ════════════════════════════════════════ */
+  function setTab(tab) {
+    state.tab = tab;
+    var quiz = tab !== 'calc';
+    panelQuiz.hidden = !quiz;
+    panelCalc.hidden = quiz;
+    tabQuiz.setAttribute('aria-selected', String(quiz));
+    tabCalc.setAttribute('aria-selected', String(!quiz));
+    tabQuiz.tabIndex = quiz ? 0 : -1;
+    tabCalc.tabIndex = quiz ? -1 : 0;
+    lsSet(KEY.tab, tab);
+    if (!quiz) { renderVd(); renderAmp(); }
+  }
+
+  function render() {
+    renderTopbar();
+    renderProgress();
+    renderModeChips();
+    renderQuizBody();
+    if (state.listOpen) renderQuestionList();
+    else qlistWrap.hidden = true;
+  }
+
+  /* ════════════════════════════════════════
+   *  이벤트
+   * ════════════════════════════════════════ */
+  modeChips.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('[data-mode]') : null;
+    if (!chip) return;
+    var mode = chip.getAttribute('data-mode');
+    if (mode === 'free') { setMode('free'); return; }
+    setMode(mode);
+  });
+
+  quizBody.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'reveal') revealAnswer();
+    else if (act === 'grade-ok') grade('ok');
+    else if (act === 'grade-no') grade('no');
+    else if (act === 'next') nextQuestion(false);
+    else if (act === 'prev') prevQuestion();
+    else if (act === 'exam-start') startExam();
+    else if (act === 'exam-end') askEndExam();
+    else if (act === 'exam-review') setMode('review');
+    else if (act === 'exam-new') startExam();
+    else if (act === 'exam-all') setMode('all');
+    else if (act === 'conv-code') openPaywall('이미 결제하셨다면 자동 전달 메시지의 잠금 해제 코드를 넣어 주세요.', true);
+    else if (act === 'conv-retry') {
+      state.showConversion = false;
+      state.idx = 0;
+      resetCardView();
+      render();
+      scrollQuizTop();
+    } else if (act === 'go-all') setMode('all');
+    else if (act === 'go-free') setMode('free');
+  });
+
+  quizBody.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'ansInput') state.draft = e.target.value;
+  });
+
+  listToggle.addEventListener('click', function () {
+    state.listOpen = !state.listOpen;
+    qlistWrap.hidden = !state.listOpen;
+    listToggle.setAttribute('aria-expanded', String(state.listOpen));
+    if (state.listOpen) renderQuestionList();
+  });
+
+  qlistWrap.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-qid]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-qid');
+    var idxAll = ALL_IDS.indexOf(id);
+    if (!state.pro && idxAll >= FREE_COUNT) {
+      openPaywall(id + ' · ' + byId[id].q + ' — E16부터는 PRO 전용이에요.');
+      return;
+    }
+    if (!state.pro) {
+      state.mode = 'free';
+      state.showConversion = false;
+      state.idx = FREE_IDS.indexOf(id);
+    } else {
+      state.mode = 'all';
+      state.idx = idxAll;
+    }
+    resetCardView();
+    state.listOpen = false;
+    qlistWrap.hidden = true;
+    listToggle.setAttribute('aria-expanded', 'false');
+    render();
+    scrollQuizTop();
+  });
+
+  pdfTeaser.addEventListener('click', function () {
+    if (!state.pro) { openPaywall('43쪽 PDF 「전기기사 실기 단답·계산공식 100선」 구성 안내는 PRO 구매자용이에요.'); return; }
+    openModal(pdfModal, '#pdfClose');
+  });
+
+  resetQuizBtn.addEventListener('click', askResetQuiz);
+
+  /* 탭 */
+  [tabQuiz, tabCalc].forEach(function (t) {
+    t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var other = t === tabQuiz ? tabCalc : tabQuiz;
+        setTab(other.getAttribute('data-tab'));
+        other.focus();
+      }
+    });
+  });
+
+  /* 테마 */
+  themeBtn.addEventListener('click', function () {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    showToast(currentTheme === 'dark' ? '🌙 다크 테마' : '☀️ 라이트 테마', 1100);
+  });
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) {
+      mq.addEventListener('change', function (ev) {
+        if (!lsGet(KEY.theme)) applyTheme(ev.matches ? 'dark' : 'light', false);
+      });
+    }
+  } catch (err) {}
+
+  /* 페이월 모달 */
+  pwClose.addEventListener('click', function () { closeModal(paywallModal); });
+  paywallModal.addEventListener('click', function (e) { if (e.target === paywallModal) closeModal(paywallModal); });
+  pwForm.addEventListener('submit', handleSubmitCode);
+  pdfClose.addEventListener('click', function () { closeModal(pdfModal); });
+  pdfModal.addEventListener('click', function (e) { if (e.target === pdfModal) closeModal(pdfModal); });
+  cfCancel.addEventListener('click', function () { closeConfirm(false); });
+  cfOk.addEventListener('click', function () { closeConfirm(true); });
+  confirmModal.addEventListener('click', function (e) { if (e.target === confirmModal) closeConfirm(false); });
+
+  document.addEventListener('keydown', function (e) {
+    var open = openModals();
+    if (open.length) {
+      var m = open[open.length - 1];
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(m); return; }
+      if (e.key === 'Tab') {
+        var f = m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+        var arr = Array.prototype.filter.call(f, function (el) { return el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement; });
+        if (!arr.length) return;
+        var first = arr[0], last = arr[arr.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !m.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+  });
+
+  /* 계산기 이벤트 */
+  var vdIds = ['vdArea', 'vdLength', 'vdCurrent', 'vdPf', 'vdVoltage'];
+  vdIds.forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', renderVd);
+  });
+  $('vdMaterial').addEventListener('change', renderVd);
+  $('vdSupply').addEventListener('change', renderVd);
+  $('vdLoadType').addEventListener('change', renderVd);
+  $('vdScheme').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-scheme]') : null;
+    if (!b) return;
+    state.vdScheme = b.getAttribute('data-scheme');
+    var all = $('vdScheme').querySelectorAll('button');
+    for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', String(all[i] === b));
+    var v = $('vdVoltage');
+    if (v) v.value = state.vdScheme === '3p3w' ? '380' : '220';
+    renderVd();
+  });
+
+  $('afCurrent').addEventListener('input', renderAmp);
+  $('afPhase').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-phase]') : null;
+    if (!b) return;
+    state.afPhase = b.getAttribute('data-phase');
+    var all = $('afPhase').querySelectorAll('button');
+    for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', String(all[i] === b));
+    renderAmp();
+  });
+  $('afIns').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ins]') : null;
+    if (!b) return;
+    state.afIns = b.getAttribute('data-ins');
+    var all = $('afIns').querySelectorAll('button');
+    for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', String(all[i] === b));
+    renderAmp();
+  });
+  $('vdPrintBtn').addEventListener('click', function () { doPrint('vd'); });
+  $('ampPrintBtn').addEventListener('click', function () { doPrint('amp'); });
+
+  /* ════════════════════════════════════════
+   *  초기화
+   * ════════════════════════════════════════ */
+  function initView() {
+    if (state.pro) {
+      state.mode = 'all';
+      state.idx = 0;
+    } else {
+      state.mode = 'free';
+      var firstUngraded = -1;
+      for (var i = 0; i < FREE_IDS.length; i++) {
+        if (!status[FREE_IDS[i]]) { firstUngraded = i; break; }
+      }
+      if (firstUngraded === -1) { state.showConversion = true; state.idx = 0; }
+      else { state.showConversion = false; state.idx = firstUngraded; }
+    }
+  }
+
+  applyTheme(currentTheme, false);
+  initView();
+  render();
+  renderVd();
+  renderAmp();
+
+  /* 테스트·디버그용 읽기 전용 스냅샷 */
+  window.__ELEC_HUB__ = {
+    snapshot: function () {
+      return {
+        pro: state.pro, mode: state.mode, idx: state.idx, revealed: state.revealed, graded: state.graded,
+        showConversion: state.showConversion, listOpen: state.listOpen,
+        status: JSON.parse(JSON.stringify(status)),
+        examIds: state.exam ? state.exam.ids.slice() : null,
+        examResults: state.exam ? JSON.parse(JSON.stringify(state.exam.results)) : null,
+        examEnded: state.exam ? !!state.exam.ended : null,
+        examScore: state.exam && state.exam.ended ? state.exam.score : null,
+        totalCards: CARDS.length, freeCount: FREE_COUNT, codeHashes: CODE_HASHES.slice()
+      };
+    }
+  };
+})();
+
+</script>
+</body>
+</html>

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>무료 도구 &amp; 크롬 확장 허브 | Free Tools Hub</title>
-<meta name="description" content="직접 만든 무료 웹 도구(슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice)을 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
+<meta name="description" content="직접 만든 무료 웹 도구(전기기사 실기 100선+KEC 계산기, 슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice), 생활 도구함 스토어(900원~)를 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
 <meta name="author" content="tjdgml1000">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무료 도구 &amp; 크롬 확장 허브">
 <meta property="og:title" content="무료 도구 &amp; 크롬 확장 허브">
-<meta property="og:description" content="무료 웹 도구 2종(슬립타임·트립스플릿)과 크롬 확장 3종(ChatPack·YT Note·UnitPrice)을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
+<meta property="og:description" content="전기기사 실기 100선+KEC 계산기·슬립타임·트립스플릿 무료 웹 도구와 크롬 확장 3종, 생활 도구함 스토어(900원~)를 한곳에. 광고·트래커 0개.">
 <meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -67,12 +67,14 @@
 .t-chatpack  { --accent: #6d28d9; --accent-soft: #f0eafc; --on-accent: #ffffff; }
 .t-ytnote    { --accent: #c81e3a; --accent-soft: #fdecef; --on-accent: #ffffff; }
 .t-unitprice { --accent: #047857; --accent-soft: #e6f6ef; --on-accent: #ffffff; }
+.t-elec      { --accent: #b45309; --accent-soft: #fff1de; --on-accent: #ffffff; }
 @media (prefers-color-scheme: dark) {
   .t-sleeptime { --accent: #a5b4fc; --accent-soft: #22264a; --on-accent: #141736; }
   .t-tripsplit { --accent: #5eead4; --accent-soft: #103a35; --on-accent: #04231f; }
   .t-chatpack  { --accent: #c4b0ff; --accent-soft: #2a2145; --on-accent: #1b1236; }
   .t-ytnote    { --accent: #ff93a6; --accent-soft: #3d1a22; --on-accent: #3a0d16; }
   .t-unitprice { --accent: #5fe0a8; --accent-soft: #103125; --on-accent: #04231a; }
+  .t-elec      { --accent: #fbbf24; --accent-soft: #3a2c10; --on-accent: #1a1200; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -202,6 +204,41 @@ main { padding-top: 28px; padding-bottom: 44px; }
 }
 .hero-stats strong { color: var(--text); font-size: .95rem; }
 
+/* ---------- Store band ---------- */
+.store-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.store-copy { flex: 1 1 320px; min-width: 0; }
+.store-band .eyebrow { margin: 0 0 2px; }
+.store-band h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.1rem, 2.4vw, 1.32rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.store-band p:not(.eyebrow) {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.btn-store {
+  flex: none;
+  padding: 12px 22px;
+  font-size: .95rem;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .22);
+}
+
 /* ---------- Sections ---------- */
 .section { margin-top: 38px; }
 .section-head {
@@ -239,6 +276,19 @@ main { padding-top: 28px; padding-bottom: 44px; }
 }
 .tool-card--web { grid-column: span 3; }
 .tool-card--ext { grid-column: span 2; }
+.tool-card--feature { grid-column: 1 / -1; flex-direction: row; border-color: var(--accent); }
+.tool-card--feature .thumb {
+  flex: 0 0 44%;
+  display: flex;
+  align-items: center;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+  background: #0d1628;
+}
+.tool-card--feature .thumb img { width: 100%; height: auto; object-fit: contain; }
+.tool-card--feature .card-body { padding: 22px 24px; }
+.tool-card--feature .desc { max-width: 62ch; }
+.tool-card--feature .btn { padding: 11px 20px; font-size: .94rem; }
 .tool-card:hover {
   box-shadow: var(--shadow-hover);
   border-color: var(--accent);
@@ -459,7 +509,13 @@ main { padding-top: 28px; padding-bottom: 44px; }
 @media (max-width: 940px) {
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tool-card--web, .tool-card--ext { grid-column: span 1; }
+  .tool-card--feature { grid-column: 1 / -1; }
   .privacy-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .tool-card--feature { flex-direction: column; }
+  .tool-card--feature .thumb { flex: none; border-right: 0; border-bottom: 1px solid var(--border); }
+  .tool-card--feature .card-body { padding: 18px 18px 20px; }
 }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
@@ -486,7 +542,8 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide header-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">T</span>무료 도구 &amp; 크롬 확장 허브</a>
     <nav class="header-nav" aria-label="페이지 바로가기">
-      <a href="#tools">도구 5종</a>
+      <a href="#tools">도구 6종</a>
+      <a href="#store">스토어</a>
       <a href="#privacy">개인정보처리방침</a>
     </nav>
   </div>
@@ -496,21 +553,56 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <section class="hero" aria-labelledby="hub-title">
     <p class="eyebrow">Free Tools · Chrome Extensions</p>
     <h1 id="hub-title">직접 만든 무료 도구와 크롬 확장을 한곳에</h1>
-    <p class="hero-lead">수면 계산기, 여행 경비 정산, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 모두 무료이고 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
+    <p class="hero-lead">전기기사 실기 100선 퀴즈·KEC 계산기, 수면 계산기, 여행 경비 정산, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 무료 도구는 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
     <ul class="hero-stats">
-      <li><strong>2</strong> 웹 도구 <span class="badge badge--live">라이브</span></li>
+      <li><strong>3</strong> 웹 도구·앱 <span class="badge badge--live">라이브</span></li>
       <li><strong>3</strong> 크롬 확장 <span class="badge badge--soon">스토어 출시 준비중</span></li>
+      <li><strong>900원~</strong> 생활 도구함 스토어</li>
       <li><strong>0</strong> 광고·트래커</li>
     </ul>
   </section>
 
+  <section class="store-band" id="store" aria-labelledby="store-title">
+    <div class="store-copy">
+      <p class="eyebrow">생활 도구함 스토어</p>
+      <h2 id="store-title">실무 PDF·템플릿·아이콘은 900원부터</h2>
+      <p>전기기사 실기 100선 PDF·퀴즈 앱(2,900원), AI 실무 프롬프트 50선, AICE Associate 25선, 2027 가계부 엑셀, 미니멀 UI 아이콘 120종. 결제 즉시 리틀리에서 바로 내려받아요.</p>
+    </div>
+    <a class="btn btn-store" href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~) →</a>
+  </section>
+
   <section class="section" id="tools" aria-labelledby="tools-title">
     <div class="section-head">
-      <h2 id="tools-title">만든 도구 5종</h2>
+      <h2 id="tools-title">만든 도구 6종</h2>
       <p>웹 도구는 바로 사용, 크롬 확장은 스토어 출시 준비중입니다.</p>
     </div>
 
     <div class="tool-grid">
+      <!-- 전기기사 실기 100선 + KEC 계산기 (웹 앱 · 무료 15문항 체험 + PRO 2,900원) -->
+      <article class="tool-card tool-card--feature t-elec" id="elec-hub">
+        <a class="thumb" href="elec-hub/" tabindex="-1" aria-hidden="true">
+          <img src="hub/thumb-elec-hub.webp" width="600" height="315" alt="" decoding="async">
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--live">라이브</span>
+            <span class="kind">웹 앱 · 무료 15문항 체험 + PRO 2,900원</span>
+          </div>
+          <h3>전기기사 실기 100선 + KEC 계산기</h3>
+          <p class="sub">Elec Hub — 실기 단답·계산공식 100선 퀴즈 &amp; 전압강하·허용전류 계산기</p>
+          <p class="desc">2027년 1회 전기기사 실기 대비 단답·공식 100선을 실전 퀴즈로 풀고, KEC 232.3.9 전압강하와 허용전류·차단기 용량을 바로 계산합니다. 앞 15문제는 무료 체험, 나머지 85문제·오답 집중 복습·모의고사 20문항은 PRO(2,900원).</p>
+          <ul class="tags">
+            <li>무료 15문항 체험</li>
+            <li>KEC 전압강하·허용전류</li>
+            <li>모의고사 20문항</li>
+            <li>PRO 2,900원</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="elec-hub/">무료 15문항 체험하기 →</a>
+            <a class="link-sub" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 결제하고 바로 열기 (2,900원) →</a>
+          </div>
+        </div>
+      </article>
       <!-- 슬립타임 (웹 도구 · 라이브) -->
       <article class="tool-card tool-card--web t-sleeptime">
         <a class="thumb" href="https://tjdgml1000.github.io/sleeptime/" tabindex="-1" aria-hidden="true">
@@ -665,8 +757,9 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide">
     <nav class="footer-tools" aria-label="다른 무료 도구">
       <span>다른 무료 도구:</span>
-      <a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a>
+      <a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a>
     </nav>
+    <p class="footer-tools"><span>유료 자료:</span> <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~)</a></p>
     <p>문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
     <p><a href="./">무료 도구 &amp; 크롬 확장 허브</a> · <a href="chatpack.html">ChatPack 방침</a> · <a href="yt-note.html">YT Note 방침</a> · <a href="unitprice.html">UnitPrice 방침</a> · <span class="nowrap">시행일 2026-12-30</span> · <span class="nowrap">v1.0.0</span></p>
   </div>
