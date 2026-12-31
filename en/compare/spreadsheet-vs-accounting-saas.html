@@ -60,6 +60,7 @@ a:hover{color:var(--accent-ink)}
 .top-nav::-webkit-scrollbar{display:none}
 .top-nav a{color:var(--ink-2);text-decoration:none;font-size:.8rem;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
 .top-nav a:hover,.top-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+.nav-short{display:none}
 main{padding:18px 0 10px}
 .crumb{font-size:.82rem;color:var(--muted);margin:2px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .crumb a{color:var(--muted)}
@@ -74,7 +75,7 @@ main{padding:18px 0 10px}
 .ans h2{font-size:.95rem;margin:0 0 6px;color:var(--accent-ink);letter-spacing:.01em}
 .ans ul,.ans ol{margin:0;padding-left:1.15em;display:grid;gap:5px;font-size:.94rem}
 .ans li::marker{color:var(--accent)}
-.sec{margin:30px 0 0;scroll-margin-top:70px}
+.sec{margin:30px 0 0}
 .sec>h2{font-size:1.25rem;line-height:1.35;letter-spacing:-.015em;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent-line);display:flex;gap:8px;align-items:baseline}
 .sec>h2 .hnum{font-family:var(--mono);font-size:.82rem;color:var(--accent-ink);font-weight:800;white-space:nowrap}
 .sec h3{font-size:1.04rem;margin:18px 0 6px}
@@ -158,6 +159,12 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--surface);bo
   .hero h1{letter-spacing:-.02em}
   .sec>h2{font-size:1.12rem}
   .formula .fmain{font-size:.8rem}
+  html{scroll-padding-top:82px}
+  .site-head .row{gap:2px 8px;padding:6px 0 7px}
+  .top-nav{flex-wrap:nowrap;overflow:visible;gap:4px}
+  .top-nav a{font-size:.78rem;padding:5px 9px}
+  .nav-full{display:none}
+  .nav-short{display:inline}
 }
 @media print{.site-head,.site-foot,.toc{display:none}body{background:#fff}}
 </style>
@@ -167,7 +174,7 @@ code.inline{font-family:var(--mono);font-size:.88em;background:var(--surface);bo
 <header class="site-head">
   <div class="wrap row">
     <a class="brand" href="../../"><span class="mark" aria-hidden="true">&#128202;</span>DailyKitLab · Free Business Tools</a>
-    <nav class="top-nav" aria-label="English B2B comparison hub pages"><a href="index.html">Hub</a><a href="bep-formula-benchmarks.html">BEP &amp; margins</a><a href="invoice-vs-quote-vs-receipt.html">Invoice vs quote</a><a href="spreadsheet-vs-accounting-saas.html" aria-current="page">Spreadsheet vs SaaS</a></nav>
+    <nav class="top-nav" aria-label="English B2B comparison hub pages"><a href="index.html"><span class="nav-full">Hub</span><span class="nav-short">Hub</span></a><a href="bep-formula-benchmarks.html"><span class="nav-full">BEP &amp; margins</span><span class="nav-short">BEP</span></a><a href="invoice-vs-quote-vs-receipt.html"><span class="nav-full">Invoice vs quote</span><span class="nav-short">Invoices</span></a><a href="spreadsheet-vs-accounting-saas.html" aria-current="page"><span class="nav-full">Spreadsheet vs SaaS</span><span class="nav-short">SaaS cost</span></a></nav>
   </div>
 </header>
 <main id="main" class="wrap">
