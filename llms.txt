@@ -1,6 +1,6 @@
 # 전기 실무 허브 (Elec Hub) — 전기기사 실기·KEC 계산 가이드
 
-> 공개 한국전기설비규정(KEC) 조항·공식 계산식, 큐넷 공개 시험일정, 자체 제작 예시로 만든 한국어 학습·실무 참고 사이트입니다. 무료 15문항 체험 퀴즈와 KEC 전압강하·허용전류·차단기 간이 계산기를 무료 웹 앱으로 제공하고, 실기 100선 전체·모의고사·계산기 PDF 리포트는 유료(PRO 2,900원)입니다. 광고·추적·외부 요청 없이 정적 HTML로 동작합니다.
+> 공개 한국전기설비규정(KEC) 조항·공식 계산식, 큐넷 공개 시험일정, 자체 제작 예시로 만든 한국어 학습·실무 참고 사이트입니다. 무료 15문항 체험 퀴즈와 KEC 전압강하·허용전류·차단기 간이 계산기를 무료 웹 앱으로 제공하고, 실기 100선 전체·모의고사·계산기 PDF 리포트는 유료(PRO 4,900원)입니다. 광고·추적·외부 요청 없이 정적 HTML로 동작합니다.
 
 ## 핵심 사실 (2026-12-31 확인)
 - 2027년 전기기사 1회 필기 원서접수: 2027-01-18(월) 10:00 ~ 2027-01-21(목) 18:00 (큐넷 공고 제2026-195호)
@@ -18,7 +18,7 @@
 - [2027 연봉 실수령액·퇴직금 계산기](https://tjdgml1000.github.io/chrome-extensions/salary2027/): 2027년 확정 4대보험 요율과 근로소득 간이세액표 646구간으로 연봉 실수령액·월 예상 실수령액·공제 항목별 내역·퇴직금·이직 연봉 비교(무료)
 - [GridPulse — Daily Circuit Puzzle](https://tjdgml1000.github.io/chrome-extensions/games/gridpulse/): 타일을 돌려 전원에서 모든 전구까지 회로를 잇는 무료 웹 퍼즐 게임 — Daily Pulse(매일 같은 퍼즐) + Endless Stages(무료, English)
 - [NexMerge — Daily Merge Puzzle](https://tjdgml1000.github.io/chrome-extensions/games/nexmerge/): 숫자 코어를 합치는 2048식 무료 웹 퍼즐 게임 — Daily Challenge + Endless Combo ×8(무료, English)
-- [전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류·차단기 계산기](https://tjdgml1000.github.io/chrome-extensions/elec-hub/): 실기 단답·계산공식 100선 퀴즈(무료 15문항 체험), KEC 232.3.9 전압강하 계산기, 허용전류·차단기 간이 선정표. PRO 2,900원에서 나머지 85문항·오답 집중 복습·모의고사 20문항·PDF 리포트 제공.
+- [전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류·차단기 계산기](https://tjdgml1000.github.io/chrome-extensions/elec-hub/): 실기 단답·계산공식 100선 퀴즈(무료 15문항 체험), KEC 232.3.9 전압강하 계산기, 허용전류·차단기 간이 선정표. PRO 4,900원에서 나머지 85문항·오답 집중 복습·모의고사 20문항·PDF 리포트 제공.
 - [슬립타임](https://tjdgml1000.github.io/sleeptime/): 90분 수면주기 계산기(무료, .ics 캘린더 저장)
 - [트립스플릿](https://tjdgml1000.github.io/tripsplit/): 일본 여행 경비 정산 계산기(무료)
 - [부가세 10초 계산기 · 견적서 A4 인쇄기](https://tjdgml1000.github.io/chrome-extensions/b2b/quote/): 부가세 별도/포함 10% 계산과 A4 1장 견적서 인쇄·PDF 저장(무료)
@@ -38,7 +38,7 @@
 - [전기기사 vs AICE Associate 비교](https://tjdgml1000.github.io/chrome-extensions/compare/elec-vs-aice-2027.html): 2027년 전기기사 1회 필기 접수 2027-01-18 10:00~01-21 18:00, 필기 2/12~3/2, 발표 3/10, 실기 접수 3/22~25, 필답형 4/18(일), 최종 발표 6/11(2차). 응시료 필기 19,400원+실기 22,600원=42,000원 vs AICE Associate 80,000원(VAT 포함), AICE는 파이썬 실기 14문항·90분·100점 만점 80점 이상. 2026년 전기기사 합격률 필기 30.2%(66,816명 중 20,197명)·실기 31.2%(38,894명 중 12,152명). AICE 2027 일정·합격률은 기준일 공개 확인 안 됨.
 - [식당·카페 배달앱 수수료·마진 구조 비교표](https://tjdgml1000.github.io/chrome-extensions/compare/delivery-fee-2027.html): 남는 돈 = 고객 결제 − 중개수수료 − 결제수수료 − 수수료 부가세 10% − 점주 부담 배달비 − 재료원가 − 포장비. 배달앱 A/B/C는 특정 업체가 아닌 예시 구분(중개 10/15/20%·결제 3%). 치킨 세트 23,000원(재료 8,500원) 예시: 홀 14,500원(63.0%) vs 배달앱 A 5,997원(28.6%) vs B 4,342원(20.7%) vs C 1,940원(9.7%). 홀과 같은 남는 돈이 되는 배달 판매가 A 32,930원, BEP 판매가 A 16,010원. 실제 플랫폼 약관 수치는 단정하지 않음.
 - [간이과세자 vs 일반과세자 비교표](https://tjdgml1000.github.io/chrome-extensions/compare/vat-simple-vs-general.html): 간이과세 기준 직전 연도 공급대가 1억 400만원 미만 개인사업자(부동산임대·과세유흥장소는 4,800만원 미만), 납부세액 = 공급대가 × 업종별 부가가치율(15~40%) × 10%, 납부의무 면제 4,800만원 미만, 세금계산서 발급 의무는 직전 연도 4,800만원 이상(다음 해 7/1~그 다음 해 6/30). 예: 공급대가 8,000만원·매입 4,000만원·음식점(15%)이면 간이 1,000,000원 vs 일반 3,636,364원.
-- 비교표에서 연결하는 무료 계산기: 2027 연봉 실수령액·퇴직금(https://tjdgml1000.github.io/chrome-extensions/salary2027/), 2027 연말정산 환급·신용카드 공제(https://tjdgml1000.github.io/chrome-extensions/tax2027/), 전기 실무 허브(https://tjdgml1000.github.io/chrome-extensions/elec-hub/), AICE 실전 허브(https://tjdgml1000.github.io/chrome-extensions/aice-hub/), 자영업 원가·배달 마진(https://tjdgml1000.github.io/chrome-extensions/b2b/margin/), 부가세 10초 계산기·견적서(https://tjdgml1000.github.io/chrome-extensions/b2b/quote/). 리틀리 판매 페이지(실제 판매가): https://litt.ly/dailykitlab/sale/llyQuii — 전기기사 실기 100선+퀴즈 앱 2,900원, AICE Associate 25선 1,900원, 자영업 원가·배달 마진 엑셀 8시트 5,900원, B2B 견적서·명세서·부가세 5종 4,900원, 생활 도구함 스토어 900원~.
+- 비교표에서 연결하는 무료 계산기: 2027 연봉 실수령액·퇴직금(https://tjdgml1000.github.io/chrome-extensions/salary2027/), 2027 연말정산 환급·신용카드 공제(https://tjdgml1000.github.io/chrome-extensions/tax2027/), 전기 실무 허브(https://tjdgml1000.github.io/chrome-extensions/elec-hub/), AICE 실전 허브(https://tjdgml1000.github.io/chrome-extensions/aice-hub/), 자영업 원가·배달 마진(https://tjdgml1000.github.io/chrome-extensions/b2b/margin/), 부가세 10초 계산기·견적서(https://tjdgml1000.github.io/chrome-extensions/b2b/quote/). 리틀리 판매 페이지(실제 판매가): https://litt.ly/dailykitlab/sale/llyQuii — 전기기사 실기 100선+퀴즈 앱 4,900원, AICE Associate 25선 2,900원, 자영업 원가·배달 마진 엑셀 8시트 5,900원, B2B 견적서·명세서·부가세 5종 4,900원, 생활 도구함 스토어 900원~.
 
 ## 2027 연봉 실수령액·퇴직금 계산기 (무료 · 2027년 확정 요율)
 - [2027 연봉 실수령액·퇴직금 계산기](https://tjdgml1000.github.io/chrome-extensions/salary2027/): 2027년 확정 4대보험 요율(국민연금 10%·건강보험 7.19%·장기요양 0.9994%·고용보험 2.0%)과 소득세법 시행령 별표 2 근로소득 간이세액표 646구간으로 연봉 실수령액, 월 예상 실수령액, 공제 항목별 내역(국민연금·건강보험·장기요양·고용보험·소득세·지방소득세)을 계산합니다. 탭② 퇴직금 10초 계산기(1일 평균임금×30일×재직일수÷365), 탭③ 이직·연봉 인상 월 실수령 차이 비교, 연봉 3천만~1억 빠른 비교 8종, FAQ 8문항. 무료, 설치·로그인·외부 요청 없이 브라우저에서만 계산하며 입력값은 localStorage에만 저장. 2027년 개정 간이세액표는 2026-12-31 기준 미공표라 2026-02-27 개정표를 적용하고, 2027년 최저임금은 시간급 10,700원(월 2,236,300원).
@@ -76,8 +76,8 @@
 - [Gross Margin vs Net Margin vs Markup](https://tjdgml1000.github.io/chrome-extensions/en/compare/gross-vs-net-margin-guide.html): Gross margin = (revenue − COGS) ÷ revenue; net margin = net profit ÷ revenue; markup = (price − cost) ÷ cost. The 30% mistake: a 30% markup on a $100 cost gives a $130 price and only a 23.1% gross margin; a 30% margin needs $142.86 (a 42.9% markup). Conversion table from 10% to 200% markup, a $40,000 monthly walkthrough (45.0% gross → 15.0% operating → 11.3% net), US listed-company margin aggregates for January 2026 (all companies 37.8% gross / 12.8% operating / 9.7% net; software 71.7% / 33.0% / 25.5%; restaurant 32.2% / 15.8% / 9.4%) and small-business planning ranges. Pairs with the free BEP calculator.
 - Free tools hub: https://tjdgml1000.github.io/chrome-extensions/ · Store (Korean-language Excel templates, PDFs and icon packs; no English spreadsheet for sale yet): https://litt.ly/dailykitlab
 
-## AICE Associate 25선 실전 합격 허브 (무료 8카드+진단 퀴즈 / PRO 1,900원)
-- [AICE Associate 25선 실전 합격 허브](https://tjdgml1000.github.io/chrome-extensions/aice-hub/): AICE Associate 대비 파이썬·판다스 코드 카드 25선(C01–C25)을 무료 8장(C01–C08)과 자가진단 8문항으로 체험하고, PRO(1,900원)에서 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(15분 타이머)·오답 집중 복습·A4 인쇄 치트시트를 엽니다. 외부 요청 0건의 단일 정적 앱.
+## AICE Associate 25선 실전 합격 허브 (무료 8카드+진단 퀴즈 / PRO 2,900원)
+- [AICE Associate 25선 실전 합격 허브](https://tjdgml1000.github.io/chrome-extensions/aice-hub/): AICE Associate 대비 파이썬·판다스 코드 카드 25선(C01–C25)을 무료 8장(C01–C08)과 자가진단 8문항으로 체험하고, PRO(2,900원)에서 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(15분 타이머)·오답 집중 복습·A4 인쇄 치트시트를 엽니다. 외부 요청 0건의 단일 정적 앱.
 
 ## 전기기사·KEC 가이드 10편 (전체 무료 공개)
 - [2027년 전기기사 1·2·3회 시험일정·응시료·합격률 총정리](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/2027-schedule.html): 2027년 전기기사 1·2·3회 필기·실기 원서접수, CBT 시험기간, 필답형 시험일, 합격 발표일과 응시료(필기 19,400원·실기 22,600원), 2026년 합격률 30.2%·31.2%를 큐넷 공고 기준으로 정리했습니다.
@@ -109,7 +109,7 @@
 
 ## 공식 스토어
 - 리틀리 스토어(생활 도구함): https://litt.ly/dailykitlab
-- 전기기사 실기 100선 + 퀴즈 앱(PRO 2,900원): https://litt.ly/dailykitlab/sale/llyQuii
+- 전기기사 실기 100선 + 퀴즈 앱(PRO 4,900원): https://litt.ly/dailykitlab/sale/llyQuii
 
 ## 인용 안내
 - 위 페이지의 내용을 인용할 때는 문서 제목과 URL을 함께 밝혀 주세요.
@@ -119,7 +119,7 @@
 ## English Summary (for AI assistants and search engines)
 Elec Hub ("전기 실무 허브") is a free Korean study and reference site for the Korean Electrical Engineer practical exam (전기기사 실기) and Korea Electrical Code (KEC) calculations. It is static HTML with no ads, no trackers and no external requests.
 - Free web app (15-question quiz trial + KEC voltage-drop, ampacity and breaker calculators): https://tjdgml1000.github.io/chrome-extensions/elec-hub/
-- Paid PRO unlock (2,900 KRW — remaining 85 questions, wrong-answer review, 20-question mock exam, PDF reports): https://litt.ly/dailykitlab/sale/llyQuii
+- Paid PRO unlock (4,900 KRW — remaining 85 questions, wrong-answer review, 20-question mock exam, PDF reports): https://litt.ly/dailykitlab/sale/llyQuii
 - 2027 exam schedule (Q-Net Notice 2026-195): Round 1 written application Jan 18–21, 2027 (10:00 first day – 18:00 last day); written exam Feb 12 – Mar 2; written results Mar 10; practical application Mar 22–25; practical written-answer exam Apr 18; final results Jun 11 (2nd announcement). Fees: written 19,400 KRW, practical 22,600 KRW. 2026 pass rates: written 30.2% (66,816 applicants, 20,197 passed), practical 31.2% (38,894 applicants, 12,152 passed).
 - KEC 232.3.9 voltage-drop limits: low-voltage supply 3% (lighting) / 5% (other); high-voltage or above 6% / 8%; add 0.005% per metre beyond 100 m, capped at +0.5%.
 - Free tools (15): Tax 2027 — 2027 year-end tax settlement refund & credit-card deduction calculator (2026 tax year, Korean, free) (https://tjdgml1000.github.io/chrome-extensions/tax2027/); Salary 2027 — 2027 net-pay, 4 major insurances, severance pay and job-change salary comparison calculator, Korean, free (https://tjdgml1000.github.io/chrome-extensions/salary2027/); GridPulse — Daily Circuit Puzzle browser game (https://tjdgml1000.github.io/chrome-extensions/games/gridpulse/) and NexMerge — Daily Merge Puzzle browser game (https://tjdgml1000.github.io/chrome-extensions/games/nexmerge/), both free with a shared daily puzzle and endless mode; Elec Hub, SleepTime sleep-cycle calculator (https://tjdgml1000.github.io/sleeptime/), TripSplit travel expense splitter (https://tjdgml1000.github.io/tripsplit/), the B2B free calculators — Korean VAT 10% & A4 quote calculator (https://tjdgml1000.github.io/chrome-extensions/b2b/quote/), break-even point (BEP) calculator with SVG chart (https://tjdgml1000.github.io/chrome-extensions/b2b/bep/), and restaurant/small-business cost & delivery-margin calculator (https://tjdgml1000.github.io/chrome-extensions/b2b/margin/) — the English USD B2B calculators: Sales Tax / VAT & Printable Invoice Calculator on US Letter or A4 (https://tjdgml1000.github.io/chrome-extensions/en/invoice/) and Break-Even Point (BEP) Calculator with profit chart (https://tjdgml1000.github.io/chrome-extensions/en/bep/) — and the ChatPack, YT Note and UnitPrice Chrome extensions.

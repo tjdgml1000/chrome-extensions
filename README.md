@@ -5,7 +5,7 @@
 ## 무료 도구 허브 (GitHub Pages)
 
 - 허브: https://tjdgml1000.github.io/chrome-extensions/
-- 전기기사 실기 100선 + KEC 계산기 (무료 15문항 체험 · PRO 2,900원): https://tjdgml1000.github.io/chrome-extensions/elec-hub/
+- 전기기사 실기 100선 + KEC 계산기 (무료 15문항 체험 · PRO 4,900원): https://tjdgml1000.github.io/chrome-extensions/elec-hub/
 - 전기기사 실기·KEC 가이드 10편 (2027 시험일정·전압강하·접지·차단기·변압기·역률·%Z·조명·허용전류·감점 TOP 10): https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/
 - sitemap.xml · robots.txt · llms.txt (AI 검색 인용용 색인): https://tjdgml1000.github.io/chrome-extensions/llms.txt
 - 슬립타임 (수면주기 계산기): https://tjdgml1000.github.io/sleeptime/
