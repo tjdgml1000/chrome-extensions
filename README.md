@@ -5,8 +5,10 @@
 ## 무료 도구 허브 (GitHub Pages)
 
 - 허브: https://tjdgml1000.github.io/chrome-extensions/
+- 전기기사 실기 100선 + KEC 계산기 (무료 15문항 체험 · PRO 2,900원): https://tjdgml1000.github.io/chrome-extensions/elec-hub/
 - 슬립타임 (수면주기 계산기): https://tjdgml1000.github.io/sleeptime/
 - 트립스플릿 v1.1 (일본 여행 환전 정산): https://tjdgml1000.github.io/tripsplit/
+- 생활 도구함 스토어 (실무 PDF·템플릿 900원~): https://litt.ly/dailykitlab
 - **YT Note** — https://tjdgml1000.github.io/chrome-extensions/yt-note.html
 - **ChatPack** — https://tjdgml1000.github.io/chrome-extensions/chatpack.html
 - **UnitPrice** — https://tjdgml1000.github.io/chrome-extensions/unitprice.html
@@ -28,7 +30,8 @@
 ```text
 .
 ├── index.html                # 무료 도구 & 크롬 확장 허브 (단일 HTML + 인라인 CSS, 외부 요청 0)
-├── hub/                      # 허브 카드용 스크린샷 썸네일 5종 (WebP, 저장소 내 원본에서 축소)
+├── elec-hub/                 # 전기기사 실기 100선 + KEC 계산기 (단일 정적 HTML · favicon.svg · og-image.png)
+├── hub/                      # 허브 카드용 스크린샷 썸네일 6종 (WebP, 저장소 내 원본에서 축소)
 ├── chatpack.html · yt-note.html · unitprice.html   # 개인정보처리방침 정적 페이지 (GitHub Pages 루트)
 ├── 01-yt-transcript-note/    # YT Note 확장 소스 · README · PRIVACY.md · store/
 ├── 02-ai-chat-exporter/      # ChatPack 확장 소스 · README · PRIVACY.md · store/
