@@ -13,14 +13,21 @@
 - KEC 232.3.9 허용 전압강하: 저압 수전 조명 3%·기타 5%, 고압 이상 수전 조명 6%·기타 8% (100m 초과 1m당 0.005% 가산, 최대 +0.5%)
 - KEC 142.5 변압기 중성점 접지저항: 일반 150/Ig, 저압 대지전압 150V 초과 시 1~2초 차단 300/Ig, 1초 이내 차단 600/Ig
 
-## 무료 웹 도구 6종
+## 무료 웹 도구 8종
 - [전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류·차단기 계산기](https://tjdgml1000.github.io/chrome-extensions/elec-hub/): 실기 단답·계산공식 100선 퀴즈(무료 15문항 체험), KEC 232.3.9 전압강하 계산기, 허용전류·차단기 간이 선정표. PRO 2,900원에서 나머지 85문항·오답 집중 복습·모의고사 20문항·PDF 리포트 제공.
 - [슬립타임](https://tjdgml1000.github.io/sleeptime/): 90분 수면주기 계산기(무료, .ics 캘린더 저장)
 - [트립스플릿](https://tjdgml1000.github.io/tripsplit/): 일본 여행 경비 정산 계산기(무료)
+- [부가세 10초 계산기 · 견적서 A4 인쇄기](https://tjdgml1000.github.io/chrome-extensions/b2b/quote/): 부가세 별도/포함 10% 계산과 A4 1장 견적서 인쇄·PDF 저장(무료)
+- [손익분기점(BEP) 계산기](https://tjdgml1000.github.io/chrome-extensions/b2b/bep/): 월 BEP 매출·판매량·회수 기간·SVG 손익 그래프(무료)
 - [ChatPack](https://tjdgml1000.github.io/chrome-extensions/chatpack.html): AI 대화를 Markdown·PDF로 내보내는 크롬 확장
 - [YT Note](https://tjdgml1000.github.io/chrome-extensions/yt-note.html): 유튜브 자막을 타임스탬프 노트로 정리하는 크롬 확장
 - [UnitPrice](https://tjdgml1000.github.io/chrome-extensions/unitprice.html): 쇼핑몰 단위당 가격 배지 크롬 확장
 - 무료 도구 허브: https://tjdgml1000.github.io/chrome-extensions/
+
+## B2B·창업자 무료 계산기 2종 (견적·부가세 10초 계산기 / 손익분기점 BEP 계산기)
+- [부가세 10초 계산기 · 견적서 A4 인쇄기](https://tjdgml1000.github.io/chrome-extensions/b2b/quote/): 금액을 넣으면 공급가액·부가세 10%·합계금액과 한글 금액(금…원정)을 10초 만에 계산하고(부가세 별도/포함), 상호·대표자·품목·유효기간을 넣어 A4 1장 견적서로 인쇄하거나 PDF로 저장합니다. 설치·로그인·외부 서버 없이 브라우저에서만 계산. 유료(4,900원): 견적서·거래명세서·발주서·매출/지출 부가세 장부·거래처 DB 엑셀 5종 세트.
+- [손익분기점(BEP) 계산기](https://tjdgml1000.github.io/chrome-extensions/b2b/bep/): 객단가·1건당 변동비·월 고정비로 월 BEP 매출·월 BEP 판매량·하루 BEP·공헌이익률·현재 판매량의 적자/흑자·안전여유율·초기투자금 회수 개월 수를 계산하고, 매출선과 총비용선이 만나는 손익분기점을 SVG 그래프로 보여줍니다. 무료, 브라우저에서만 계산. 유료(7,900원): 12개월 사업계획·BEP 자동 엑셀(12개월 손익계산서·현금흐름표·시나리오 3종·민감도 매트릭스).
+- 두 계산기의 유료 엑셀 세트 전환 링크(리틀리 생활 도구함): https://litt.ly/dailykitlab/sale/llyQuii
 
 ## AICE Associate 25선 실전 합격 허브 (무료 8카드+진단 퀴즈 / PRO 1,900원)
 - [AICE Associate 25선 실전 합격 허브](https://tjdgml1000.github.io/chrome-extensions/aice-hub/): AICE Associate 대비 파이썬·판다스 코드 카드 25선(C01–C25)을 무료 8장(C01–C08)과 자가진단 8문항으로 체험하고, PRO(1,900원)에서 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(15분 타이머)·오답 집중 복습·A4 인쇄 치트시트를 엽니다. 외부 요청 0건의 단일 정적 앱.
@@ -68,7 +75,7 @@ Elec Hub ("전기 실무 허브") is a free Korean study and reference site for 
 - Paid PRO unlock (2,900 KRW — remaining 85 questions, wrong-answer review, 20-question mock exam, PDF reports): https://litt.ly/dailykitlab/sale/llyQuii
 - 2027 exam schedule (Q-Net Notice 2026-195): Round 1 written application Jan 18–21, 2027 (10:00 first day – 18:00 last day); written exam Feb 12 – Mar 2; written results Mar 10; practical application Mar 22–25; practical written-answer exam Apr 18; final results Jun 11 (2nd announcement). Fees: written 19,400 KRW, practical 22,600 KRW. 2026 pass rates: written 30.2% (66,816 applicants, 20,197 passed), practical 31.2% (38,894 applicants, 12,152 passed).
 - KEC 232.3.9 voltage-drop limits: low-voltage supply 3% (lighting) / 5% (other); high-voltage or above 6% / 8%; add 0.005% per metre beyond 100 m, capped at +0.5%.
-- Free tools (6): Elec Hub, SleepTime sleep-cycle calculator (https://tjdgml1000.github.io/sleeptime/), TripSplit travel expense splitter (https://tjdgml1000.github.io/tripsplit/), and the ChatPack, YT Note and UnitPrice Chrome extensions.
+- Free tools (8): Elec Hub, SleepTime sleep-cycle calculator (https://tjdgml1000.github.io/sleeptime/), TripSplit travel expense splitter (https://tjdgml1000.github.io/tripsplit/), the B2B free calculators — Korean VAT 10% & A4 quote calculator (https://tjdgml1000.github.io/chrome-extensions/b2b/quote/) and break-even point (BEP) calculator with SVG chart (https://tjdgml1000.github.io/chrome-extensions/b2b/bep/), and the ChatPack, YT Note and UnitPrice Chrome extensions.
 - Guide index (10 free guides, in Korean): https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/
 - Interactive calculators (5 free, in Korean): https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/ — KEC 232.3.9 voltage drop (voltage-drop.html), %Z short-circuit current (short-circuit.html), power-factor capacitor sizing Qc and Δ/Y capacitance (capacitor-pf.html), transformer sizing and rated currents (transformer-size.html), lumen-method lighting fixture count (lighting-lumen.html).
 - Written-exam hub (5 subjects, 60 formulas + 15 instantly-graded mini-quiz questions, free, Korean, for the 2027 Round 1 written exam): https://tjdgml1000.github.io/chrome-extensions/elec-hub/written/ — Electromagnetics (01-electromagnetics.html), Power Engineering (02-power-engineering.html), Electrical Machinery (03-electrical-machinery.html), Circuit Theory & Control (04-circuit-control.html), KEC Regulations (05-kec-regulations.html).

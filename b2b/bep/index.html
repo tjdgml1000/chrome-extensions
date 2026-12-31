@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>손익분기점(BEP) 계산기 — 10초 만에 월 BEP 매출·판매량 계산 | dailykitlab</title>
+<meta name="description" content="객단가·1건당 변동비·월 고정비만 넣으면 월 손익분기점(BEP) 매출과 판매량, 하루 BEP, 지금 판매량의 적자·흑자, 초기투자 회수 개월 수를 10초 만에 계산합니다. 회원가입 없이 무료, 입력값은 브라우저에서만 계산됩니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="손익분기점(BEP) 계산기 — 10초면 내 사업의 본전 매출이 보입니다">
+<meta property="og:description" content="객단가·변동비·고정비만 넣으면 월 BEP 매출·판매량·회수 기간이 바로. 무료 웹 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dailykitlab · 생활 도구함">
+<link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/b2b/bep/">
+<meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/b2b/bep/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F6E5A'/%3E%3Cpath d='M10 46 L26 30 L38 38 L54 18' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='18' r='6' fill='%23F0A35E'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"손익분기점(BEP) 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"객단가·1건당 변동비·월 고정비로 월 손익분기점(BEP) 매출과 판매량을 계산하는 무료 웹 계산기.","inLanguage":"ko"}
+</script>
+<style>
+:root{
+  --bg:#F6F4EF; --bg-2:#EFEAE0; --card:#FFFFFF; --card-2:#FAF8F3; --ink:#16233A; --muted:#5D6573;
+  --line:#E4DED1; --accent:#1F6E5A; --accent-2:#2E8C73; --accent-soft:#E4F1EC;
+  --orange:#C55A11; --orange-2:#E07B39; --orange-soft:#FBEEE4;
+  --red:#C0392B; --red-soft:#FCE9E6; --green:#1E6B34; --green-soft:#E4F3E7;
+  --input-bg:#FFFDF8; --input-border:#D8CDAE; --shadow:0 8px 24px rgba(22,35,58,.07);
+  --chart-grid:#E7E1D5; --chart-axis:#B9B2A3; --chart-text:#6A7280; --pill:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12110F; --bg-2:#1A1916; --card:#1D1C19; --card-2:#23211D; --ink:#F3EFE6; --muted:#A8A296;
+    --line:#33302A; --accent:#5CC9A7; --accent-2:#7AD8BA; --accent-soft:#1C332C;
+    --orange:#F0A35E; --orange-2:#F6BC84; --orange-soft:#38281A;
+    --red:#F08A7A; --red-soft:#3A211E; --green:#7AD08E; --green-soft:#1D3226;
+    --input-bg:#171613; --input-border:#4C4539; --shadow:none;
+    --chart-grid:#2C2924; --chart-axis:#5A5346; --chart-text:#A8A296; --pill:#1D1C19;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12110F; --bg-2:#1A1916; --card:#1D1C19; --card-2:#23211D; --ink:#F3EFE6; --muted:#A8A296;
+  --line:#33302A; --accent:#5CC9A7; --accent-2:#7AD8BA; --accent-soft:#1C332C;
+  --orange:#F0A35E; --orange-2:#F6BC84; --orange-soft:#38281A;
+  --red:#F08A7A; --red-soft:#3A211E; --green:#7AD08E; --green-soft:#1D3226;
+  --input-bg:#171613; --input-border:#4C4539; --shadow:none;
+  --chart-grid:#2C2924; --chart-axis:#5A5346; --chart-text:#A8A296; --pill:#1D1C19;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;font-size:16px;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px}
+.theme-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;line-height:1}
+.theme-btn:focus-visible,.cta-btn:focus-visible,input:focus-visible,.link-btn:focus-visible,.cta-link:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.hero{padding:10px 2px 2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 11px}
+h1{font-size:30px;line-height:1.18;letter-spacing:-.03em;margin:12px 0 8px;font-weight:900}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.lead strong{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;margin-top:14px;box-shadow:var(--shadow)}
+.card h2{font-size:13px;letter-spacing:.02em;margin:0 0 12px;color:var(--muted);font-weight:800;text-transform:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.link-btn{border:0;background:transparent;color:var(--accent);font-size:12.5px;font-weight:800;padding:6px 8px;border-radius:8px;text-decoration:underline;text-underline-offset:2px}
+.field{margin-bottom:12px}
+.field:last-of-type{margin-bottom:0}
+.field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:5px}
+.field label small{font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45}
+.inbox{position:relative;display:flex;align-items:center}
+.inbox input{width:100%;border:1.5px solid var(--input-border);background:var(--input-bg);border-radius:13px;padding:12px 42px 12px 14px;
+  font-size:19px;font-weight:800;text-align:right;color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.inbox .unit{position:absolute;right:14px;color:var(--muted);font-size:13px;font-weight:700;pointer-events:none}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-grid .field{margin-bottom:0}
+.opt-grid .inbox input{padding:11px 34px 11px 10px;font-size:16px}
+.opt-grid .inbox .unit{right:10px;font-size:12px}
+.sep{display:flex;align-items:center;gap:8px;margin:14px 0 12px;color:var(--muted);font-size:12px;font-weight:700}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.form-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+/* results */
+.results{padding-bottom:16px}
+.hero-num{background:var(--accent-soft);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.hero-num .lbl{font-size:12.5px;font-weight:800;color:var(--accent)}
+.hero-num strong{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:900;font-variant-numeric:tabular-nums}
+.hero-num .sub{font-size:12.5px;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.stat span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:1px}
+.callout{margin-top:10px;border-radius:14px;padding:12px 13px;font-size:13.5px;line-height:1.55;border:1px solid var(--line);background:var(--card-2)}
+.callout .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.callout .ttl{font-size:12px;font-weight:800;color:var(--muted)}
+.callout p{margin:2px 0 0}
+.callout.is-loss{background:var(--red-soft);border-color:transparent}
+.callout.is-profit{background:var(--green-soft);border-color:transparent}
+.pill{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px}
+.pill.loss{background:var(--red);color:#fff}
+.pill.profit{background:var(--green);color:#fff}
+.pill.even{background:var(--muted);color:#fff}
+.callout b{font-variant-numeric:tabular-nums}
+.callout .big{font-size:17px;font-weight:900}
+.callout .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.chart-box{margin-top:12px;background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:8px 6px 4px}
+.chart-box svg{display:block;width:100%;height:auto}
+.chart-cap{font-size:11.5px;color:var(--muted);text-align:center;padding:2px 6px 6px}
+.error{margin:10px 0 0;background:var(--red-soft);color:var(--red);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.5}
+/* svg classes (theme-aware) */
+.dz-grid{stroke:var(--chart-grid);stroke-width:1}
+.dz-axis{stroke:var(--chart-axis);stroke-width:1.2}
+.dz-tick{fill:var(--chart-text);font-size:10px;font-weight:600}
+.dz-title{fill:var(--chart-text);font-size:9.5px;font-weight:700}
+.dz-line-rev{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round}
+.dz-line-cost{stroke:var(--orange);stroke-width:2.6;fill:none;stroke-linecap:round}
+.dz-z-loss{fill:var(--red);fill-opacity:.16}
+.dz-z-profit{fill:var(--green);fill-opacity:.16}
+.dz-dot-bep{fill:var(--card);stroke:var(--ink);stroke-width:2.4}
+.dz-dot-cur{fill:var(--orange);stroke:var(--card);stroke-width:1.6}
+.dz-cur-line{stroke:var(--orange);stroke-width:1.4;stroke-dasharray:4 4}
+.dz-vline{stroke:var(--chart-axis);stroke-width:1;stroke-dasharray:2 4}
+.dz-pill{fill:var(--pill);stroke:var(--line);stroke-width:1}
+.dz-pill-text{fill:var(--ink);font-size:10.5px;font-weight:800}
+.dz-cur-text{fill:var(--orange);font-size:10px;font-weight:800}
+.dz-pill-cur{stroke:var(--orange);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:11.5px;color:var(--muted);font-weight:700;padding:0 8px 8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lg-rev{background:var(--accent)} .lg-cost{background:var(--orange)}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.sw-loss{background:var(--red);opacity:.3} .sw-profit{background:var(--green);opacity:.3}
+/* CTA */
+.cta{margin-top:16px;border-radius:22px;padding:20px 18px;background:linear-gradient(160deg,#1F3864 0%,#1F6E5A 100%);color:#fff;box-shadow:var(--shadow)}
+.cta-tag{display:inline-block;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px}
+.cta h2{font-size:21px;line-height:1.3;margin:10px 0 10px;letter-spacing:-.02em;font-weight:900;color:#fff}
+.cta .price{display:inline-block;background:#F0A35E;color:#2A1602;border-radius:10px;padding:1px 9px;font-weight:900;white-space:nowrap}
+.cta ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px;font-size:13.5px;line-height:1.5}
+.cta li{padding-left:20px;position:relative;color:rgba(255,255,255,.94)}
+.cta li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:#F6BC84}
+.cta-btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:15px;background:#F0A35E;color:#22130A;font-weight:900;font-size:16.5px;text-decoration:none;letter-spacing:-.01em}
+.cta-btn:active{transform:translateY(1px)}
+.cta-note{font-size:11.5px;color:rgba(255,255,255,.78);margin:9px 0 0;line-height:1.5}
+.cta-link{display:inline-block;margin-top:8px;font-size:12px;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:2px}
+/* explain */
+.explain{margin-top:16px}
+.explain h2{font-size:15px;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px}
+.formula .k{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.formula .v{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.formula .d{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+footer{padding:22px 4px 8px;color:var(--muted);font-size:11.5px;line-height:1.6;text-align:center}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (min-width:640px){
+  .wrap{max-width:720px;padding:0 24px 48px}
+  .topbar{max-width:720px;padding:18px 24px 6px}
+  h1{font-size:38px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .card{padding:22px 22px}
+  .cta{padding:26px 26px}
+}
+@media (max-width:340px){
+  h1{font-size:26px}
+  .opt-grid{grid-template-columns:1fr}
+  .hero-num strong{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">
+    <span class="brand-mark" aria-hidden="true">📊</span> dailykitlab · 생활 도구함
+  </a>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드로 전환" title="라이트/다크 전환">🌙</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">무료 · 10초 계산 · 회원가입 없음</span>
+    <h1>손익분기점 <em>BEP</em> 계산기</h1>
+    <p class="lead">객단가·1건당 변동비·월 고정비만 넣으면 <strong>월 BEP 매출</strong>과 <strong>월 BEP 판매량</strong>이 바로 나옵니다. 지금 판매량이 적자인지 흑자인지, 초기투자금은 언제 회수되는지까지 한 화면에서 확인하세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="inputTitle">
+    <h2 id="inputTitle"><span>① 내 숫자 넣기</span><button class="link-btn" id="resetBtn" type="button">예시 값으로 되돌리기</button></h2>
+
+    <div class="field">
+      <label for="price">판매가 (객단가)</label>
+      <div class="inbox"><input id="price" data-testid="price" type="text" inputmode="numeric" autocomplete="off" value="29,000" aria-describedby="priceHint"><span class="unit">원</span></div>
+      <div class="hint" id="priceHint">메뉴·상품 1건의 평균 판매가 (할인 전)</div>
+    </div>
+
+    <div class="field">
+      <label for="varCost">1건당 변동비</label>
+      <div class="inbox"><input id="varCost" data-testid="varCost" type="text" inputmode="numeric" autocomplete="off" value="12,180" aria-describedby="varHint"><span class="unit">원</span></div>
+      <div class="hint" id="varHint">한 건 팔 때 드는 돈 — 재료·포장·결제·배송·플랫폼 수수료. 지금 <b id="varRatioHint" data-testid="varRatioHint">객단가의 42.0%</b></div>
+    </div>
+
+    <div class="field">
+      <label for="fixed">월 고정비</label>
+      <div class="inbox"><input id="fixed" data-testid="fixed" type="text" inputmode="numeric" autocomplete="off" value="2,400,000" aria-describedby="fixedHint"><span class="unit">원</span></div>
+      <div class="hint" id="fixedHint">팔지 않아도 매달 나가는 돈의 합계 — 임대료 + 인건비 + 마케팅비 + 기타 고정비</div>
+    </div>
+
+    <div class="sep">선택 입력 — 넣으면 더 알려 드려요</div>
+    <div class="opt-grid">
+      <div class="field">
+        <label for="qty">지금 월 판매량 <small>선택</small></label>
+        <div class="inbox"><input id="qty" data-testid="qty" type="text" inputmode="numeric" autocomplete="off" value="120"><span class="unit">건</span></div>
+      </div>
+      <div class="field">
+        <label for="invest">초기투자금 <small>선택</small></label>
+        <div class="inbox"><input id="invest" data-testid="invest" type="text" inputmode="numeric" autocomplete="off" value="5,000,000"><span class="unit">원</span></div>
+      </div>
+    </div>
+    <p class="form-note">※ 매출·비용은 모두 부가세 제외 기준으로 통일하세요. 입력값은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다.</p>
+  </section>
+
+  <section class="card results" aria-labelledby="resultTitle">
+    <h2 id="resultTitle"><span>② 계산 결과</span><span id="scenarioTag" style="font-weight:700">하루 26일 영업 기준</span></h2>
+
+    <div class="hero-num">
+      <span class="lbl">월 손익분기점(BEP) 매출</span>
+      <strong id="bepRevenue" data-testid="bepRevenue">4,137,932원</strong>
+      <span class="sub" id="bepSub" data-testid="bepSub">이만큼 팔면 월 영업이익이 딱 0원이에요</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>월 BEP 판매량</span><b id="bepQty" data-testid="bepQty">143건</b></div>
+      <div class="stat"><span>하루 BEP (26일)</span><b id="bepDaily" data-testid="bepDaily">6건</b></div>
+      <div class="stat"><span>1건당 공헌이익</span><b id="contribution" data-testid="contribution">16,820원</b></div>
+      <div class="stat"><span>공헌이익률</span><b id="cmRatio" data-testid="cmRatio">58.0%</b></div>
+    </div>
+
+    <div class="callout" id="currentBox" data-testid="currentBox">
+      <div class="row"><span class="ttl">지금 판매량 기준</span><span class="pill" id="statusPill" data-testid="statusPill">적자</span></div>
+      <p class="big" id="currentOpLine" data-testid="currentOpLine">월 영업이익 <b id="currentOp" data-testid="currentOp">-381,600원</b></p>
+      <p class="meta" id="currentMeta" data-testid="currentMeta">지금 월매출 3,480,000원 · BEP까지 23건 부족 · 안전여유율 -18.9%</p>
+    </div>
+
+    <div class="callout" id="paybackBox" data-testid="paybackBox">
+      <div class="row"><span class="ttl">초기투자금 회수 (Payback)</span><span style="font-size:15px" aria-hidden="true">⏱</span></div>
+      <p id="paybackText" data-testid="paybackText">—</p>
+    </div>
+
+    <div class="chart-box">
+      <svg id="bepChart" data-testid="bepChart" viewBox="0 0 360 250" role="img" aria-label="매출선과 총비용선이 만나는 점이 손익분기점입니다."></svg>
+      <div class="legend" aria-hidden="true">
+        <span><i class="lg-rev"></i>매출 = 판매가 × 판매량</span>
+        <span><i class="lg-cost"></i>총비용 = 고정비 + 변동비 × 판매량</span>
+        <span><span class="sw sw-loss"></span>적자 구간</span>
+        <span><span class="sw sw-profit"></span>흑자 구간</span>
+      </div>
+    </div>
+    <p class="error" id="errorBox" data-testid="errorBox" role="alert" hidden></p>
+  </section>
+
+  <section class="cta" id="cta" aria-labelledby="ctaTitle">
+    <span class="cta-tag">무료 계산기로 확인한 숫자를 12개월 계획으로</span>
+    <h2 id="ctaTitle">12개월 사업계획·BEP 자동 엑셀 <span class="price">7,900원</span></h2>
+    <ul>
+      <li>노란 칸에 객단가·판매량·성장률·고정비만 넣으면 <b>12개월 손익계산서·현금흐름표</b>가 자동 완성</li>
+      <li><b>보수 / 기본 / 낙관</b> 시나리오 3종 비교 + 5×5 민감도 매트릭스</li>
+      <li>월 BEP·하루 BEP·<b>투자 회수 개월수</b>·최저현금 경보 + 1페이지 대시보드</li>
+      <li>표준 수식만 사용한 .xlsx — Excel · Google Sheets · LibreOffice 호환</li>
+    </ul>
+    <a class="cta-btn" id="ctaLink" data-testid="ctaLink" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">12개월 사업계획·BEP 자동 엑셀 보러 가기 →</a>
+    <p class="cta-note">위 계산기 숫자를 그대로 엑셀 02시트에 옮기면 12개월 매출·영업이익·현금흐름·회수 시점이 한 번에 나옵니다.</p>
+    <a class="cta-link" href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">다른 생활 도구함 상품 보기</a>
+  </section>
+
+  <section class="explain" aria-labelledby="explainTitle">
+    <h2 id="explainTitle">③ BEP, 이 3줄이면 끝</h2>
+    <div class="formula">
+      <div class="k">STEP 1 · 1건당 공헌이익</div>
+      <div class="v">판매가 − 1건당 변동비</div>
+      <div class="d">한 건 팔 때 고정비를 갚는 데 쓸 수 있는 돈. 예: 29,000 − 12,180 = 16,820원</div>
+    </div>
+    <div class="formula">
+      <div class="k">STEP 2 · 월 BEP 판매량</div>
+      <div class="v">월 고정비 ÷ 1건당 공헌이익</div>
+      <div class="d">예: 2,400,000 ÷ 16,820 = 142.7 → 143건 (올림)</div>
+    </div>
+    <div class="formula">
+      <div class="k">STEP 3 · 월 BEP 매출</div>
+      <div class="v">월 고정비 ÷ 공헌이익률</div>
+      <div class="d">공헌이익률 = 공헌이익 ÷ 판매가. 예: 2,400,000 ÷ 0.58 = 4,137,932원 (원 단위 올림)</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026–2027 dailykitlab · 이 계산기는 참고용이며 세무·회계·투자 자문이 아닙니다. 실제 수익·비용은 사업에 따라 다르니 실제 견적·정산 자료로 다시 확인하세요.<br>
+    계산은 모두 이 브라우저 안에서 이뤄지며, 입력값을 어디로도 보내지 않습니다.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULTS = { price: 29000, varCost: 12180, fixed: 2400000, qty: 120, invest: 5000000 };
+  var KEYS = ["price", "varCost", "fixed", "qty", "invest"];
+  var state = Object.assign({}, DEFAULTS);
+  var el = {};
+  KEYS.forEach(function(k){ el[k] = document.getElementById(k); });
+  var out = {
+    bepRevenue: document.getElementById("bepRevenue"),
+    bepSub: document.getElementById("bepSub"),
+    bepQty: document.getElementById("bepQty"),
+    bepDaily: document.getElementById("bepDaily"),
+    contribution: document.getElementById("contribution"),
+    cmRatio: document.getElementById("cmRatio"),
+    currentBox: document.getElementById("currentBox"),
+    statusPill: document.getElementById("statusPill"),
+    currentOpLine: document.getElementById("currentOpLine"),
+    currentOp: document.getElementById("currentOp"),
+    currentMeta: document.getElementById("currentMeta"),
+    paybackBox: document.getElementById("paybackBox"),
+    paybackText: document.getElementById("paybackText"),
+    chart: document.getElementById("bepChart"),
+    errorBox: document.getElementById("errorBox"),
+    varRatioHint: document.getElementById("varRatioHint"),
+    resetBtn: document.getElementById("resetBtn"),
+    themeToggle: document.getElementById("themeToggle")
+  };
+
+  function fmt(n){
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0; v = Math.abs(v);
+    var s = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + s;
+  }
+  function won(n){ return fmt(n) + "원"; }
+  function pct(x, d){ return (x * 100).toFixed(d == null ? 1 : d) + "%"; }
+  function signedPct(x){ var s = (x * 100).toFixed(1); return (x > 0 ? "+" : "") + s + "%"; }
+  function ceilSafe(x){ return Math.ceil(x - 1e-9); }
+  function digits(str){ return Number(String(str).replace(/[^0-9]/g, "")) || 0; }
+  function shortWon(v){
+    if (v >= 100000000) { var e = v / 100000000; return (Math.round(e * 10) / 10) + "억"; }
+    if (v >= 10000) { var m = v / 10000; return (Math.round(m * 10) / 10).toString().replace(/\.0$/, "") + "만"; }
+    return String(Math.round(v));
+  }
+  function niceCeil(v){
+    if (!(v > 0)) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log10(v)));
+    var n = v / mag, steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    for (var i = 0; i < steps.length; i++) { if (n <= steps[i] + 1e-9) return steps[i] * mag; }
+    return 10 * mag;
+  }
+
+  function syncInputValue(key){
+    var v = state[key];
+    el[key].value = v > 0 ? fmt(v) : (v === 0 ? "0" : "");
+  }
+
+  function compute(){
+    var price = state.price, vc = state.varCost, fixed = state.fixed, qty = state.qty, invest = state.invest;
+
+    // 변동비율 힌트
+    if (price > 0) out.varRatioHint.textContent = "객단가의 " + pct(vc / price) ;
+    else out.varRatioHint.textContent = "객단가의 —";
+
+    // 유효성
+    var error = "";
+    if (!(price > 0)) error = "판매가(객단가)를 1원 이상 입력해 주세요.";
+    else if (vc >= price) error = "판매가가 1건당 변동비보다 커야 손익분기점을 계산할 수 있어요. 1건 팔 때마다 남는 돈(공헌이익)이 0원 이하이면 아무리 팔아도 고정비를 덮을 수 없습니다.";
+
+    if (error){
+      out.errorBox.hidden = false; out.errorBox.textContent = "⚠ " + error;
+      out.bepRevenue.textContent = "—"; out.bepQty.textContent = "—"; out.bepDaily.textContent = "—";
+      out.contribution.textContent = "—"; out.cmRatio.textContent = "—";
+      out.bepSub.textContent = "입력값을 확인해 주세요";
+      out.currentBox.hidden = true; out.paybackBox.hidden = true;
+      out.chart.innerHTML = "";
+      out.chart.setAttribute("aria-label", "입력값을 확인하면 손익분기점 그래프가 그려집니다.");
+      return;
+    }
+    out.errorBox.hidden = true; out.errorBox.textContent = "";
+
+    var cm = price - vc;
+    var ratio = cm / price;
+    var bepRev = fixed > 0 ? ceilSafe(fixed / ratio) : 0;
+    var bepQty = fixed > 0 ? ceilSafe(bepRev / price) : 0;
+    var daily = ceilSafe(bepQty / 26);
+
+    out.bepRevenue.textContent = won(bepRev);
+    out.bepQty.textContent = fmt(bepQty) + "건";
+    out.bepDaily.textContent = fmt(daily) + "건";
+    out.contribution.textContent = won(cm);
+    out.cmRatio.textContent = pct(ratio);
+    out.bepSub.textContent = fixed > 0
+      ? "이만큼 팔면 월 영업이익이 딱 0원 · 이보다 더 팔면 그만큼 이익"
+      : "월 고정비가 0원이면 팔 때마다 바로 이익이에요";
+
+    // 현재 판매량
+    if (qty > 0){
+      var curRev = qty * price;
+      var op = qty * cm - fixed;
+      var gap = bepQty - qty;
+      var safety = curRev > 0 ? (curRev - bepRev) / curRev : 0;
+      var cls = op > 0 ? "profit" : (op < 0 ? "loss" : "even");
+      var label = op > 0 ? "흑자" : (op < 0 ? "적자" : "본전");
+      out.currentBox.hidden = false;
+      out.currentBox.className = "callout is-" + cls;
+      out.statusPill.className = "pill " + cls;
+      out.statusPill.textContent = label;
+      out.currentOp.textContent = won(op);
+      out.currentMeta.textContent = "지금 월매출 " + won(curRev) + " · " +
+        (gap > 0 ? ("BEP까지 " + fmt(gap) + "건 부족") : (gap < 0 ? ("BEP 대비 " + fmt(-gap) + "건 초과") : "딱 BEP")) +
+        " · 안전여유율 " + signedPct(safety);
+    } else {
+      out.currentBox.hidden = true;
+    }
+
+    // 회수 기간
+    if (invest > 0){
+      var opNow = qty > 0 ? (qty * cm - fixed) : null;
+      out.paybackBox.hidden = false;
+      if (opNow !== null && opNow > 0){
+        var months = invest / opNow;
+        out.paybackText.innerHTML = "현재 월 영업이익 <b>" + won(opNow) + "</b>이 그대로 유지된다면 초기투자금 <b>" + won(invest) + "</b> 회수까지 <b>약 " + months.toFixed(1) + "개월</b>";
+      } else if (opNow === null){
+        out.paybackText.textContent = "‘지금 월 판매량’을 넣으면 현재 영업이익 기준으로 초기투자금 회수 개월 수를 계산해 드려요.";
+      } else {
+        out.paybackText.innerHTML = "지금 판매량으로는 월 영업이익이 <b>" + won(opNow) + "</b>이라 회수 개월을 계산할 수 없어요. 판매량을 BEP(" + fmt(bepQty) + "건) 이상으로 올려 보세요.";
+      }
+    } else {
+      out.paybackBox.hidden = true;
+    }
+
+    renderChart({ price: price, vc: vc, fixed: fixed, bepQty: bepQty, bepRev: bepRev, qty: qty, cm: cm });
+  }
+
+  function renderChart(m){
+    var W = 360, H = 250, ml = 50, mr = 12, mt = 22, mb = 40;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var xMax = niceCeil(Math.max(m.bepQty, m.qty, 10) * 1.3);
+    var yMax = niceCeil(Math.max(m.price * xMax, m.fixed) * 1.02);
+    function sx(x){ return ml + (x / xMax) * pw; }
+    function sy(y){ return mt + ph - (y / yMax) * ph; }
+    var s = [];
+    s.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="none"/>');
+    // grid + y ticks
+    var ticks = 4;
+    for (var i = 0; i <= ticks; i++){
+      var yv = yMax * i / ticks, yy = sy(yv);
+      s.push('<line class="dz-grid" x1="' + ml + '" y1="' + yy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + yy.toFixed(1) + '"/>');
+      s.push('<text class="dz-tick" x="' + (ml - 6) + '" y="' + (yy + 3.2).toFixed(1) + '" text-anchor="end">' + shortWon(yv) + '</text>');
+    }
+    // axes
+    s.push('<line class="dz-axis" x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + (W - mr) + '" y2="' + (mt + ph) + '"/>');
+    s.push('<line class="dz-axis" x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph) + '"/>');
+    // x ticks
+    for (var j = 0; j <= 3; j++){
+      var xv = xMax * j / 3, xx = sx(xv);
+      s.push('<line class="dz-grid" x1="' + xx.toFixed(1) + '" y1="' + mt + '" x2="' + xx.toFixed(1) + '" y2="' + (mt + ph) + '"/>');
+      s.push('<text class="dz-tick" x="' + xx.toFixed(1) + '" y="' + (mt + ph + 15) + '" text-anchor="middle">' + fmt(Math.round(xv)) + '</text>');
+    }
+    s.push('<text class="dz-title" x="' + (ml + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">월 판매량 (건)</text>');
+    s.push('<text class="dz-title" x="6" y="12" text-anchor="start">금액 (원)</text>');
+
+    var xb = sx(m.bepQty), yb = sy(m.bepRev);
+    var x0 = sx(0), y0 = sy(0), yFix = sy(m.fixed);
+    var xEnd = sx(xMax), yRevEnd = sy(m.price * xMax), yCostEnd = sy(m.fixed + m.vc * xMax);
+
+    // zones
+    if (m.bepQty > 0){
+      s.push('<polygon class="dz-z-loss" points="' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' ' + xb.toFixed(1) + ',' + yb.toFixed(1) + ' ' + x0.toFixed(1) + ',' + yFix.toFixed(1) + '"/>');
+      s.push('<polygon class="dz-z-profit" points="' + xb.toFixed(1) + ',' + yb.toFixed(1) + ' ' + xEnd.toFixed(1) + ',' + yRevEnd.toFixed(1) + ' ' + xEnd.toFixed(1) + ',' + yCostEnd.toFixed(1) + '"/>');
+    } else {
+      s.push('<polygon class="dz-z-profit" points="' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' ' + xEnd.toFixed(1) + ',' + yRevEnd.toFixed(1) + ' ' + xEnd.toFixed(1) + ',' + yCostEnd.toFixed(1) + ' ' + x0.toFixed(1) + ',' + yFix.toFixed(1) + '"/>');
+    }
+    // BEP vertical guide
+    if (m.bepQty > 0){
+      s.push('<line class="dz-vline" x1="' + xb.toFixed(1) + '" y1="' + yb.toFixed(1) + '" x2="' + xb.toFixed(1) + '" y2="' + (mt + ph) + '"/>');
+    }
+    // lines
+    s.push('<line class="dz-line-cost" x1="' + x0.toFixed(1) + '" y1="' + yFix.toFixed(1) + '" x2="' + xEnd.toFixed(1) + '" y2="' + yCostEnd.toFixed(1) + '"/>');
+    s.push('<line class="dz-line-rev" x1="' + x0.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + xEnd.toFixed(1) + '" y2="' + yRevEnd.toFixed(1) + '"/>');
+
+    // current qty marker
+    if (m.qty > 0){
+      var xc = sx(m.qty), yc = sy(m.qty * m.price);
+      s.push('<line class="dz-cur-line" x1="' + xc.toFixed(1) + '" y1="' + yc.toFixed(1) + '" x2="' + xc.toFixed(1) + '" y2="' + (mt + ph) + '"/>');
+      s.push('<circle class="dz-dot-cur" cx="' + xc.toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="4"/>');
+      var curLabel = "지금 " + fmt(m.qty) + "건";
+      var ctw = 0;
+      for (var ci = 0; ci < curLabel.length; ci++) ctw += curLabel.charCodeAt(ci) > 255 ? 10.2 : 6.1;
+      var cbw = ctw + 14, cbh = 17;
+      var cbx = Math.min(Math.max(xc - cbw / 2, ml + 2), W - mr - cbw - 2);
+      var cby = yc + 9;
+      if (cby + cbh > mt + ph - 2) cby = yc - cbh - 9;
+      s.push('<rect class="dz-pill dz-pill-cur" x="' + cbx.toFixed(1) + '" y="' + cby.toFixed(1) + '" width="' + cbw.toFixed(1) + '" height="' + cbh + '" rx="8.5"/>');
+      s.push('<text class="dz-cur-text" x="' + (cbx + cbw / 2).toFixed(1) + '" y="' + (cby + 12).toFixed(1) + '" text-anchor="middle">' + curLabel + '</text>');
+    }
+    // BEP marker + label pill
+    if (m.bepQty > 0){
+      s.push('<circle class="dz-dot-bep" cx="' + xb.toFixed(1) + '" cy="' + yb.toFixed(1) + '" r="5"/>');
+      var text = "BEP " + fmt(m.bepQty) + "건";
+      var tw = 0;
+      for (var k = 0; k < text.length; k++) tw += text.charCodeAt(k) > 255 ? 10.2 : 6.1;
+      var bw = tw + 16, bh = 19;
+      var bx = Math.min(Math.max(xb - bw / 2, ml + 2), W - mr - bw - 2);
+      var by = yb - bh - 10;
+      if (by < mt + 2) by = yb + 10;
+      s.push('<rect class="dz-pill" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="9"/>');
+      s.push('<text class="dz-pill-text" x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 13.4).toFixed(1) + '" text-anchor="middle">' + text + '</text>');
+    }
+    out.chart.innerHTML = s.join("");
+    out.chart.setAttribute("aria-label",
+      "손익분기점 그래프. 월 BEP " + fmt(m.bepQty) + "건, BEP 매출 " + won(m.bepRev) + ". 매출선과 총비용선이 " + fmt(m.bepQty) + "건에서 만나고, 그보다 적게 팔면 적자, 많게 팔면 흑자입니다.");
+  }
+
+  KEYS.forEach(function(k){
+    el[k].addEventListener("input", function(){
+      var v = digits(el[k].value);
+      state[k] = v;
+      el[k].value = (v > 0 || el[k].value.replace(/[^0-9]/g, "") !== "") ? fmt(v) : "";
+      compute();
+    });
+    el[k].addEventListener("focus", function(){ el[k].select(); });
+  });
+
+  out.resetBtn.addEventListener("click", function(){
+    state = Object.assign({}, DEFAULTS);
+    KEYS.forEach(function(k){ syncInputValue(k); });
+    compute();
+  });
+
+  // ---------------------------------------------------------------- theme
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function effectiveTheme(){
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    return mq && mq.matches ? "dark" : "light";
+  }
+  function paintThemeBtn(){
+    var t = effectiveTheme();
+    out.themeToggle.textContent = t === "dark" ? "☀️" : "🌙";
+    out.themeToggle.setAttribute("aria-label", t === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+  }
+  (function initTheme(){
+    var saved = null;
+    try { saved = window.localStorage.getItem("dk-bep-theme"); } catch (e) { saved = null; }
+    if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+    paintThemeBtn();
+  })();
+  out.themeToggle.addEventListener("click", function(){
+    var next = effectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { window.localStorage.setItem("dk-bep-theme", next); } catch (e) {}
+    paintThemeBtn();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", function(){ if (!document.documentElement.getAttribute("data-theme")) paintThemeBtn(); });
+
+  // init
+  KEYS.forEach(function(k){ syncInputValue(k); });
+  compute();
+  window.__bepState = state;
+})();
+</script>
+</body>
+</html>
