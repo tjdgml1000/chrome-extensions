@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>%임피던스(%Z) 단락전류·단락용량 계산기 — 차단기 정격 추천 | 전기 실무 허브</title>
+<meta name="description" content="변압기 정격용량(kVA)·정격전압(V)·%임피던스(%Z)를 입력하면 정격전류 In, 단락전류 Is, 단락용량 Ps를 즉시 계산하고 차단기 정격차단전류·차단용량을 추천합니다.">
+<meta name="keywords" content="단락전류 계산기, %Z 계산, %임피던스, 단락용량 계산, 차단기 정격 추천, 정격차단전류, 정격전류 In, Is Ps 계산, 전기기사 실기 계산기">
+<meta name="author" content="전기 실무 허브">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2EFE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전기 실무 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="%Z 단락전류·단락용량 계산기 — 정격전류 In·Is·Ps와 차단기 정격 추천">
+<meta property="og:description" content="변압기 정격용량(kVA)·정격전압(V)·%임피던스(%Z)를 입력하면 정격전류 In, 단락전류 Is, 단락용량 Ps를 즉시 계산하고 차단기 정격차단전류·차단용량을 추천합니다.">
+<meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html">
+<meta property="og:image" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전기기사 실기 100선 퀴즈와 KEC 전기 실무 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%임피던스(%Z) 단락전류·단락용량 계산기 — 차단기 정격 추천 | 전기 실무 허브">
+<meta name="twitter:description" content="변압기 정격용량(kVA)·정격전압(V)·%임피던스(%Z)를 입력하면 정격전류 In, 단락전류 Is, 단락용량 Ps를 즉시 계산하고 차단기 정격차단전류·차단용량을 추천합니다.">
+<meta name="twitter:image" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html#app", "name": "%임피던스(%Z) 단락전류·단락용량 계산기", "url": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "browserRequirements": "HTML5, JavaScript", "inLanguage": "ko", "description": "변압기 정격용량·정격전압·%임피던스로 정격전류 In, 단락전류 Is, 단락용량 Ps를 즉시 계산하고 차단기 정격차단전류·차단용량을 추천하는 무료 계산기.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "featureList": ["정격전류 In·단락전류 Is·단락용량 Ps 즉시 계산", "3상(√3)·단상 지원", "표준 차단용량(MVA)·정격차단전류(kA)·프레임(A) 추천", "%Z별 단락전류 배수 표 제공"], "isPartOf": {"@type": "WebSite", "name": "전기 실무 허브", "url": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/"}}, {"@type": "FAQPage", "@id": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html#faq", "mainEntity": [{"@type": "Question", "name": "단락전류를 %Z로 구하는 공식은?", "acceptedAnswer": {"@type": "Answer", "text": "Is = (100 ÷ %Z) × In입니다. In은 정격전류이며 3상은 Pn × 1000 ÷ (√3 × V), 단상은 Pn × 1000 ÷ V로 구합니다. 단락용량은 Ps = (100 ÷ %Z) × Pn [kVA]입니다."}}, {"@type": "Question", "name": "%Z 5%면 단락전류는 정격전류의 몇 배인가요?", "acceptedAnswer": {"@type": "Answer", "text": "100 ÷ 5 = 20배입니다. %Z가 작을수록 단락전류가 커지므로 차단기의 정격차단전류와 차단용량을 더 크게 잡아야 합니다."}}, {"@type": "Question", "name": "차단기 정격은 어떻게 선정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "차단기의 정격차단전류가 단락전류 Is 이상, 차단용량이 단락용량 Ps 이상이 되도록 고르고, 여기에 부하 정격전류 In 이상의 프레임 정격과 정격전압·극수를 함께 맞춥니다."}}, {"@type": "Question", "name": "이 계산기의 한계는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "변압기 %Z만 반영한 간이 계산입니다. 전원측 계통 임피던스, 케이블·리액터 임피던스, 전동기 기여분은 반영하지 않으므로 실제 설계는 계통도를 기준으로 별도 계산하고 제조사 정격표를 확인하세요."}}]}, {"@type": "BreadcrumbList", "@id": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "전기 실무 허브", "item": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/"}, {"@type": "ListItem", "position": 2, "name": "계산기 5종", "item": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/"}, {"@type": "ListItem", "position": 3, "name": "단락전류", "item": "https://tjdgml1000.github.io/chrome-extensions/elec-hub/calc/short-circuit.html"}]}]}</script>
+<style>
+:root{
+  color-scheme:light;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","Apple SD Gothic Neo","Noto Sans KR",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --bg:#F2EFE7;--bg-glow:#FCF9F2;--ink:#1C2230;--ink-2:#3C465C;--muted:#566078;
+  --line:#E3DED2;--card:#FFFFFF;--card-line:rgba(20,33,61,.10);
+  --surface:#F6F4EE;--accent:#C9861E;--accent-soft:#FBF0DB;--accent-ink:#7A4A05;--accent-line:#E7C98F;
+  --ok:#157349;--ok-soft:#E2F3EA;--ok-line:#9BCFB4;--bad:#A63A2A;--bad-soft:#FBEAE6;--bad-line:#E3B5AB;
+  --blue:#2B5EA8;--blue-soft:#E6EEFA;--blue-line:#B9CEEA;
+  --btn-ink:#1B1202;--shadow:0 14px 34px rgba(20,33,61,.10),0 2px 6px rgba(20,33,61,.05);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0B1220;--bg-glow:#15213C;--ink:#E9EEF8;--ink-2:#C7D0E2;--muted:#9AA6BD;
+    --line:#232D47;--card:#151F36;--card-line:rgba(255,255,255,.08);
+    --surface:#0F1729;--accent:#F2B450;--accent-soft:#3A2C10;--accent-ink:#FFD98F;--accent-line:#5C4620;
+    --ok:#7EE2B0;--ok-soft:#123524;--ok-line:#1E5A3C;--bad:#FF9B8A;--bad-soft:#3A1C18;--bad-line:#6B3128;
+    --blue:#8AB4FF;--blue-soft:#18284A;--blue-line:#2C4578;
+    --btn-ink:#1B1202;--shadow:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);background:radial-gradient(1200px 600px at 50% -120px,var(--bg-glow),transparent 70%),var(--bg);
+  color:var(--ink);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;
+}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--accent-ink)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--btn-ink);padding:8px 12px;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:0 18px}
+.site-head{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.site-head .row{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:54px;flex-wrap:wrap;padding:6px 0}
+.brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand .bolt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px}
+.top-nav{display:flex;gap:4px;flex-wrap:wrap}
+.top-nav a{color:var(--ink-2);text-decoration:none;font-size:.86rem;font-weight:600;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.top-nav a:hover,.top-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+main{padding:18px 0 8px}
+.crumb{font-size:.82rem;color:var(--muted);margin:2px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted)}
+.crumb span[aria-hidden]{opacity:.55}
+.hero h1{font-size:clamp(1.55rem,5vw,2.15rem);line-height:1.32;letter-spacing:-.025em;margin:.1em 0 .35em;font-weight:850}
+.hero .lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.meta b{color:var(--ink-2);font-weight:700}
+.top-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:10px 13px;font-size:.87rem;margin:14px 0 0;line-height:1.5}
+.top-cta .tc-text{font-weight:700;color:var(--accent-ink)}
+.top-cta .tc-links{display:flex;flex-wrap:wrap;gap:6px}
+.top-cta a{display:inline-block;text-decoration:none;font-weight:700;font-size:.82rem;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--accent-line);color:var(--ink)}
+.top-cta a.pri{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
+.dday{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--card);border:1px solid var(--card-line);border-left:5px solid var(--accent);border-radius:14px;padding:12px 15px;margin:14px 0;box-shadow:var(--shadow)}
+.dday .num{font-family:var(--mono);font-size:1.5rem;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.dday .txt{font-size:.94rem;color:var(--ink-2)}
+.dday .txt b{color:var(--ink)}
+.keybox{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:15px 18px 12px;margin:16px 0;box-shadow:var(--shadow)}
+.keybox h2{font-size:.94rem;margin:0 0 6px;color:var(--accent-ink);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+.keybox h2::before{content:"⚡";font-size:.95rem}
+.keybox ul{margin:0;padding-left:1.15em;display:grid;gap:5px;font-size:.95rem}
+.keybox li::marker{color:var(--accent)}
+.sec{margin:28px 0 0;scroll-margin-top:70px}
+.sec>h2{font-size:1.28rem;line-height:1.4;letter-spacing:-.015em;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent-line);display:flex;gap:8px;align-items:baseline}
+.sec>h2 .hnum{font-family:var(--mono);font-size:.86rem;color:var(--accent-ink);font-weight:800;white-space:nowrap}
+.sec h3{font-size:1.04rem;margin:18px 0 6px;letter-spacing:-.01em}
+.sec p{margin:8px 0}
+.sec ul,.sec ol{margin:8px 0;padding-left:1.3em;display:grid;gap:4px}
+.sec li::marker{color:var(--accent);font-weight:700}
+.formula{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:12px 0}
+.formula .fmain{font-family:var(--mono);font-weight:700;font-size:1.02rem;line-height:1.65;overflow-x:auto;white-space:nowrap;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.formula .fnote{font-size:.86rem;color:var(--muted);margin:6px 0 0}
+.legend{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:3px;font-size:.86rem;color:var(--ink-2)}
+.legend li{padding-left:.9em;position:relative}
+.legend li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:800}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55;min-width:520px}
+caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:12px 12px 0 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--surface);font-weight:800;white-space:nowrap;font-size:.82rem;color:var(--ink-2)}
+tbody th{font-weight:700;background:var(--surface);white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.tbl-narrow table{min-width:0}
+.example{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:13px 16px 12px;margin:14px 0;box-shadow:var(--shadow)}
+.example .ehead{font-weight:800;font-size:.95rem;color:var(--accent-ink);margin:0 0 4px;display:flex;gap:7px;align-items:baseline}
+.example .ehead .tag{font-size:.72rem;font-weight:800;letter-spacing:.03em;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.example .q{margin:4px 0 6px;font-size:.95rem}
+.steps{margin:6px 0 8px;padding-left:1.3em;display:grid;gap:4px;font-size:.93rem}
+.steps li::marker{color:var(--accent);font-weight:700}
+.answer{margin:8px 0 2px;font-weight:800;color:var(--ok);background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:10px;padding:8px 11px;font-size:.93rem;line-height:1.6}
+.warn{background:var(--bad-soft);border:1px solid var(--bad-line);border-radius:12px;padding:12px 15px;margin:14px 0}
+.warn>strong{display:block;color:var(--bad);font-size:.93rem;margin-bottom:3px}
+.warn ul{margin:2px 0 0;padding-left:1.2em;display:grid;gap:4px;font-size:.92rem}
+.warn li::marker{color:var(--bad)}
+.note{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.88rem;color:var(--ink-2);line-height:1.7}
+.note b{color:var(--ink)}
+.checklist{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checklist li{position:relative;padding-left:1.7em;font-size:.94rem}
+.checklist li::before{content:"☑";position:absolute;left:0;color:var(--ok);font-weight:800}
+details.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+details.qa summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:.95rem;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:.75rem;font-weight:800;margin-top:3px}
+details.qa summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:400;flex:none}
+details.qa[open] summary::after{content:"−"}
+details.qa[open] summary{border-bottom:1px dashed var(--line)}
+.qa-a{padding:10px 14px 12px 42px;font-size:.92rem;color:var(--ink-2);line-height:1.75}
+.cta{background:linear-gradient(135deg,var(--card),var(--surface));border:1px solid var(--accent-line);border-radius:18px;padding:17px 18px 16px;margin:24px 0 0;box-shadow:var(--shadow)}
+.cta .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 4px}
+.cta h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.015em}
+.cta p{font-size:.9rem;color:var(--ink-2);margin:0 0 11px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:999px;background:var(--accent);color:var(--btn-ink);border:1px solid var(--accent);line-height:1.35}
+.btn:hover{color:var(--btn-ink);filter:brightness(1.04)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--accent-line)}
+.related{margin:26px 0 0}
+.related h2{font-size:1.06rem;margin:0 0 8px}
+.rel-list{display:grid;grid-template-columns:1fr;gap:8px}
+a.rel{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+a.rel:hover{border-color:var(--accent-line);box-shadow:var(--shadow)}
+a.rel b{display:block;font-size:.92rem;line-height:1.45}
+a.rel span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.5}
+.site-foot{border-top:1px solid var(--line);margin-top:38px;padding:20px 0 36px;font-size:.8rem;color:var(--muted);line-height:1.75}
+.site-foot p{margin:0 0 6px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}
+/* 허브(목록) */
+.hero-hub{padding:8px 0 2px}
+.hero-hub h1{font-size:clamp(1.6rem,5.4vw,2.25rem);letter-spacing:-.025em;line-height:1.3;margin:.15em 0 .3em}
+.hero-hub .lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 10px}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0}
+@media (min-width:640px){.guide-grid{grid-template-columns:1fr 1fr}}
+a.gcard{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(20,33,61,.04)}
+a.gcard:hover{border-color:var(--accent-line);box-shadow:var(--shadow);transform:translateY(-1px)}
+.gnum{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:.85rem;font-weight:800}
+.gbody{min-width:0}
+.gbody b{display:block;font-size.98rem;font-size:1rem;line-height:1.45;letter-spacing:-.01em}
+.gbody span.d{display:block;font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.55}
+.gtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.gtags i{font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.order-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
+@media (min-width:640px){.order-grid{grid-template-columns:repeat(3,1fr)}}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.order-card b{display:block;font-size:.9rem;margin-bottom:3px}
+.order-card span{display:block;font-size:.82rem;color:var(--muted);line-height:1.6}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+sub,sup{font-size:.72em;line-height:0}
+@media (max-width:560px){
+  .site-head .row{flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .site-head .row::-webkit-scrollbar{display:none}
+  .brand{flex:none}
+  .brand span:last-child{font-size:.86rem}
+  .top-nav{flex-wrap:nowrap;gap:0}
+  .top-nav a{font-size:.76rem;padding:5px 7px}
+  .wrap{padding:0 14px}
+  .qa-a{padding-left:14px}
+}
+@media print{
+  .site-head,.top-cta,.cta,.related,.skip{display:none!important}
+  body{background:#fff;color:#111}
+  .keybox,.example,.tbl-wrap,details.qa{box-shadow:none}
+  details.qa{break-inside:avoid}
+}
+
+/* ── 계산기 위젯 ─────────────────────────────── */
+.calc-widget{background:var(--card);border:1px solid var(--card-line);border-radius:18px;padding:16px 16px 14px;margin:16px 0 0;box-shadow:var(--shadow)}
+.calc-widget>h2{font-size:1.14rem;margin:0 0 3px;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;line-height:1.4}
+.calc-sub{font-size:.84rem;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px}
+@media (max-width:560px){.calc-grid{grid-template-columns:1fr}}
+.field{min-width:0;margin:0;padding:0;border:0}
+.field-full{grid-column:1/-1}
+.field>label,.field>legend{display:block;font-size:.8rem;font-weight:700;color:var(--ink-2);margin:0 0 4px;padding:0;line-height:1.45}
+.field .hint{display:block;font-size:.7rem;color:var(--muted);font-weight:500;margin-top:1px;line-height:1.4}
+.field input[type=number],.field select{width:100%;min-height:46px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:1rem;font-weight:700;line-height:1.3;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.field input[type=number]:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.85rem;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.3}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.calc-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;flex-wrap:wrap}
+.btn-mini{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-weight:700;font-size:.8rem;border-radius:999px;padding:7px 14px;min-height:38px;cursor:pointer}
+.btn-mini:hover{border-color:var(--accent-line);color:var(--ink)}
+.calc-live{font-size:.73rem;color:var(--muted)}
+.result-panel{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px;min-height:60px}
+.res-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px}
+.res-main .label{flex-basis:100%;font-size:.8rem;font-weight:800;color:var(--accent-ink);letter-spacing:.02em}
+.res-main .big{font-family:var(--mono);font-size:clamp(1.9rem,8vw,2.45rem);font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.02em;overflow-wrap:anywhere}
+.res-main .unit{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--ink-2)}
+.res-main .sub{font-family:var(--mono);font-size:.92rem;font-weight:700;color:var(--ink-2);margin-left:2px}
+.verdict{display:block;border-radius:12px;padding:9px 12px;margin:9px 0 0;font-size:.87rem;font-weight:700;line-height:1.6;word-break:keep-all}
+.verdict.ok{background:var(--ok-soft);border:1px solid var(--ok-line);color:var(--ok-deep,var(--ok))}
+.verdict.bad{background:var(--bad-soft);border:1px solid var(--bad-line);color:var(--bad)}
+.verdict.info{background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--ink-2)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+@media (min-width:600px){.res-grid{grid-template-columns:repeat(3,1fr)}}
+.res-item{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:8px 11px;min-width:0}
+.res-item .k{display:block;font-size:.71rem;color:var(--muted);font-weight:700;line-height:1.4}
+.res-item .v{display:block;font-family:var(--mono);font-size:1rem;font-weight:800;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
+.res-item .v small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--ink-2);font-weight:600;line-height:1.45}
+.reco{margin-top:10px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:10px 12px;font-size:.87rem;color:var(--accent-ink);line-height:1.7}
+.reco b{color:var(--ink)}
+.reco .line{display:block}
+.res-error{background:var(--bad-soft);border:1px solid var(--bad-line);color:var(--bad);border-radius:12px;padding:10px 12px;font-size:.88rem;font-weight:700;line-height:1.6}
+.tbl-compact table{min-width:0}
+.tbl-compact th,.tbl-compact td{padding:6px 8px;font-size:.82rem}
+.ok-t{color:var(--ok);font-weight:800}
+.bad-t{color:var(--bad);font-weight:800}
+.calc-cta{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.calc-cta p{margin:0 0 9px;font-size:.86rem;color:var(--ink-2);line-height:1.65}
+.calc-cta .cta-actions{display:flex;flex-wrap:wrap;gap:7px}
+.calc-cta .btn{font-size:.83rem;padding:9px 14px}
+.hero .meta b{white-space:nowrap}
+.pill-live{display:inline-block;font-size:.7rem;font-weight:800;color:var(--ok-deep,var(--ok));background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+@media print{.calc-widget{box-shadow:none}.calc-cta .btn,.calc-actions{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-head">
+  <div class="wrap row">
+    <a class="brand" href="../"><span class="bolt" aria-hidden="true">⚡</span><span>전기 실무 허브</span></a>
+    <nav class="top-nav" aria-label="상위 메뉴">
+      <a href="../">실기 100선 퀴즈</a>
+      <a href="../guides/">가이드 10편</a>
+      <a href="./" aria-current="page">계산기 5종</a>
+      <a href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 2,900원</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb" aria-label="현재 위치"><a href="../">전기 실무 허브</a><span aria-hidden="true">›</span><a href="./">계산기 5종</a><span aria-hidden="true">›</span><span aria-current="page">단락전류</span></nav>
+  <header class="hero">
+    <h1>%임피던스(%Z) 단락전류·단락용량 계산기</h1>
+    <p class="lead">변압기 정격용량·정격전압·%임피던스를 넣으면 정격전류 In, 단락전류 Is, 단락용량 Ps를 바로 계산하고 차단기 정격(차단용량·정격차단전류·프레임)을 추천합니다.</p>
+    <p class="meta"><span>갱신 <b><time datetime="2026-12-31">2026-12-31</time></b></span><span>무료 <b>즉시 계산</b></span><span>설치·로그인 <b>없음</b></span><span>입력값 <b>브라우저 안에서만</b></span></p>
+  </header>
+  <div class="top-cta" role="note">
+  <span class="tc-text">📝 전기기사 실기 100선 + KEC 계산기 — 무료 15문항 체험</span>
+  <span class="tc-links"><a href="../">무료 체험하기 →</a><a class="pri" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 전체 열기 2,900원 →</a></span>
+</div>
+  <section class="calc-widget" aria-labelledby="calcTitle">
+  <h2 id="calcTitle">🧮 %임피던스(%Z) 단락전류·단락용량 계산기</h2>
+  <p class="calc-sub">변압기 정격용량·정격전압·%임피던스를 넣으면 정격전류 In, 단락전류 Is, 단락용량 Ps와 차단기 정격 추천이 바로 나옵니다.</p>
+  <form id="calcForm" autocomplete="off" novalidate>
+    <div class="calc-grid">
+      <div class="field">
+        <label for="scPhase">상수</label>
+        <select id="scPhase">
+          <option value="3" selected>3상 (√3 적용)</option>
+          <option value="1">단상</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="scPn">정격용량 Pn [kVA]</label>
+        <input id="scPn" type="number" inputmode="decimal" min="0.1" step="1" value="1000">
+      </div>
+      <div class="field">
+        <label for="scV">정격전압 V [V] <span class="hint">3상은 선간전압</span></label>
+        <input id="scV" type="number" inputmode="decimal" min="1" step="1" value="380">
+      </div>
+      <div class="field">
+        <label for="scZ">%임피던스 %Z [%] <span class="hint">5%면 5 입력 (0.05 아님)</span></label>
+        <input id="scZ" type="number" inputmode="decimal" min="0.1" step="0.1" value="5">
+      </div>
+    </div>
+    <div class="calc-actions">
+      <button type="button" class="btn-mini" id="resetBtn">초기화</button>
+      <span class="calc-live">입력 즉시 자동 계산 · 입력값 서버 전송 없음</span>
+    </div>
+  </form>
+  <div class="result-panel" id="scResult" aria-live="polite"></div>
+  <div class="calc-cta" role="note">
+  <p><b>계산 결과를 실기 문제로 바로 확인해 보세요. 무료 15문항으로 감을 잡고, 틀린 공식은 오답 노트로 정리할 수 있어요.</b></p>
+  <div class="cta-actions"><a class="btn" href="../">무료 15문항 실기 체험하기</a><a class="btn ghost" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">실기 100선+퀴즈 앱 전체 열기 (2,900원)</a></div>
+</div>
+</section>
+  <section class="keybox" aria-labelledby="key-title">
+    <h2 id="key-title">30초 핵심 요약</h2>
+    <ul>
+      <li>공식 3단계: ① 정격전류 <strong>In = Pn × 1000 ÷ (√3·V)</strong> ② 단락전류 <strong>Is = (100 ÷ %Z) × In</strong> ③ 단락용량 <strong>Ps = (100 ÷ %Z) × Pn</strong>.</li>
+      <li>%Z가 작을수록 단락전류가 커집니다. 단락전류는 정격전류의 <strong>100 ÷ %Z 배</strong> — %Z 5%면 20배.</li>
+      <li>차단기는 <strong>정격차단전류 ≥ Is</strong>, <strong>차단용량 ≥ Ps</strong>, <strong>프레임 정격 ≥ In</strong>이 되도록 고릅니다.</li>
+      <li>%Z는 5%면 <strong>5</strong>를 입력합니다(0.05 아님). 3상 정격전압은 선간전압 기준입니다.</li>
+    </ul>
+  </section>
+  <section class="sec" id="formula">
+    <h2><span class="hnum">01</span>%Z 단락전류·단락용량 3단계 공식</h2>
+    <p>변압기 2차측에서 3상 단락이 발생했을 때 흐르는 단락전류와 단락용량은 <b>%임피던스(%Z)</b>만 알면 3단계로 구할 수 있습니다. %Z는 변압기 정격전류를 흘릴 때 임피던스에서 생기는 전압강하의 비율(% )입니다.</p>
+    <div class="formula">
+      <div class="fmain">① 정격전류 In = Pn × 1000 ÷ (√3 × V) [A]</div>
+      <div class="fmain">② 단락전류 Is = (100 ÷ %Z) × In [A]</div>
+      <div class="fmain">③ 단락용량 Ps = (100 ÷ %Z) × Pn [kVA]</div>
+      <ul class="legend">
+        <li>Pn: 정격용량 [kVA] · V: 정격전압 [V] (3상은 선간전압) · %Z: %임피던스 [%]</li>
+        <li>단상은 ①의 √3 대신 1을 곱합니다. ②·③은 상수와 관계없이 같은 식입니다.</li>
+        <li>단락용량 [MVA] = Ps [kVA] ÷ 1000 = √3 × V[kV] × Is[kA] (3상)</li>
+      </ul>
+    </div>
+    <div class="tbl-wrap tbl-narrow">
+      <table>
+        <caption>%Z별 단락전류 배수 (100 ÷ %Z)</caption>
+        <thead><tr><th scope="col" class="num">%Z</th><th scope="col" class="num">단락전류 배수</th><th scope="col" class="num">%Z</th><th scope="col" class="num">단락전류 배수</th></tr></thead>
+        <tbody>
+          <tr><td class="num">3%</td><td class="num">33.3배</td><td class="num">8%</td><td class="num">12.5배</td></tr>
+          <tr><td class="num">4%</td><td class="num">25.0배</td><td class="num">10%</td><td class="num">10.0배</td></tr>
+          <tr><td class="num">5%</td><td class="num">20.0배</td><td class="num">12%</td><td class="num">8.33배</td></tr>
+          <tr><td class="num">6%</td><td class="num">16.7배</td><td class="num">15%</td><td class="num">6.67배</td></tr>
+          <tr><td class="num">7%</td><td class="num">14.3배</td><td class="num">20%</td><td class="num">5.0배</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">🔎 <b>%Z가 작을수록 단락전류가 커집니다.</b> %Z는 임피던스 전압(정격전류를 흘릴 때 임피던스 강하)의 백분율로, 용량이 같다면 %Z가 작은 변압기가 더 큰 단락전류를 흘려 차단기 차단용량을 크게 잡아야 합니다. 용량이 다른 변압기의 합성 %Z는 <b>%Z_new = %Z_old × (P_new ÷ P_old)</b>로 기준 용량을 통일한 뒤 계산합니다.</div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2><span class="hnum">02</span>차단기 정격은 어떻게 고르나요?</h2>
+    <ol>
+      <li><b>차단용량</b> ≥ 단락용량 Ps [MVA] — 계산기에서 계산값 이상인 표준 차단용량을 추천합니다.</li>
+      <li><b>정격차단전류</b> ≥ 단락전류 Is [kA] — 저압 차단기(MCCB)는 kA 단위 정격차단전류로 표기합니다.</li>
+      <li><b>정격전류(프레임)</b> ≥ 정격전류 In [A] — 부하 정격전류 이상이 되도록 프레임을 고릅니다.</li>
+      <li>그 밖에 정격전압·극수·투입전류·차단시간을 함께 확인합니다.</li>
+    </ol>
+    <div class="note">💡 <b>입력 팁</b> — %Z는 5%면 <b>5</b>를 입력합니다(0.05 아님). 정격전압은 3상이면 선간전압(예: 380V, 6,600V, 22,900V)을 넣습니다.</div>
+  </section>
+
+  <section class="sec" id="example">
+    <h2><span class="hnum">03</span>숫자 예제로 검산하기</h2>
+    <div class="example">
+      <div class="ehead"><span class="tag">예제</span>3상 변압기 1,000kVA · 380V · %Z 5%</div>
+      <p class="q">3상 변압기 1,000kVA, 2차 정격전압 380V, %임피던스 5%일 때 정격전류 In, 단락전류 Is, 단락용량 Ps를 구하고 차단기 정격을 제안하세요.</p>
+      <ol class="steps">
+        <li>In = 1,000 × 1000 ÷ (√3 × 380) = <b>1,519.3A</b></li>
+        <li>Is = (100 ÷ 5) × 1,519.3 = 20 × 1,519.3 = <b>30,386.9A ≈ 30.39kA</b></li>
+        <li>Ps = (100 ÷ 5) × 1,000 = <b>20,000kVA = 20MVA</b></li>
+        <li>차단기: 차단용량 20MVA 이상 → 표준 <b>20MVA</b>, 정격차단전류 30.39kA 이상 → <b>36kA</b>, 프레임 1,519.3A → <b>1,600A</b></li>
+      </ol>
+      <div class="answer">답: In 1,519.3A · Is 30.39kA · Ps 20MVA — 차단기 차단용량 20MVA·정격차단전류 36kA 이상</div>
+    </div>
+  </section>
+
+  <section class="sec" id="caution">
+    <h2><span class="hnum">04</span>주의사항과 계산의 한계</h2>
+    <div class="warn">
+      <strong>⚠️ 이것만은 꼭 확인하세요</strong>
+      <ul>
+        <li>이 계산은 변압기 %Z만 반영한 간이식입니다. 전원측 계통 임피던스, 케이블·리액터 임피던스, 전동기 기여 전류는 반영하지 않았습니다.</li>
+        <li>차단기 정격차단전류·차단용량은 <b>정격전압별 표</b>와 제조사 카탈로그에서 최종 확인하세요. 같은 차단기도 전압에 따라 정격차단전류가 달라집니다.</li>
+        <li>%Z는 실측값 또는 변압기 명판·시험성적서 기준으로 입력하고, 환산 시 기준 용량을 통일하세요.</li>
+        <li>부하 정격전류 In과 차단기 프레임 정격은 과부하 보호 조건(IB ≤ In ≤ IZ)과 함께 검토합니다.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title"><span class="hnum">FAQ</span>자주 묻는 질문</h2>
+    <details class="qa"><summary>단락전류를 %Z로 구하는 공식은?</summary><div class="qa-a">Is = (100 ÷ %Z) × In입니다. In은 정격전류이며 3상은 Pn × 1000 ÷ (√3 × V), 단상은 Pn × 1000 ÷ V로 구합니다. 단락용량은 Ps = (100 ÷ %Z) × Pn [kVA]입니다.</div></details>
+    <details class="qa"><summary>%Z 5%면 단락전류는 정격전류의 몇 배인가요?</summary><div class="qa-a">100 ÷ 5 = 20배입니다. %Z가 작을수록 단락전류가 커지므로 차단기의 정격차단전류와 차단용량을 더 크게 잡아야 합니다.</div></details>
+    <details class="qa"><summary>차단기 정격은 어떻게 선정하나요?</summary><div class="qa-a">차단기의 정격차단전류가 단락전류 Is 이상, 차단용량이 단락용량 Ps 이상이 되도록 고르고, 여기에 부하 정격전류 In 이상의 프레임 정격과 정격전압·극수를 함께 맞춥니다.</div></details>
+    <details class="qa"><summary>이 계산기의 한계는 무엇인가요?</summary><div class="qa-a">변압기 %Z만 반영한 간이 계산입니다. 전원측 계통 임피던스, 케이블·리액터 임피던스, 전동기 기여분은 반영하지 않으므로 실제 설계는 계통도를 기준으로 별도 계산하고 제조사 정격표를 확인하세요.</div></details>
+  </section>
+  <section class="cta" aria-labelledby="cta-title">
+  <p class="eyebrow">전기 실무 허브 · 실기 100선 + KEC 계산기</p>
+  <h2 id="cta-title">계산기로 공식을 익혔다면, 15문항으로 확인해 보세요</h2>
+  <p>무료 15문항 체험 → 나머지 85문제·오답 집중 복습·모의고사 20문항·계산기 PDF 리포트는 PRO 2,900원입니다. 결제는 공식 리틀리 스토어에서 진행됩니다.</p>
+  <div class="cta-actions"><a class="btn" href="../">무료 15문항 실기 체험하기</a><a class="btn ghost" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">실기 100선+퀴즈 앱 전체 열기 (2,900원)</a></div>
+</section>
+  <section class="related" aria-labelledby="rel-title">
+  <h2 id="rel-title">다른 계산기 · 관련 가이드</h2>
+  <div class="rel-list">
+      <a class="rel" href="voltage-drop.html"><b>전압강하 계산기 (KEC 232.3.9)</b><span>단상 2선·3상 3선·3상 4선, 구리·알루미늄 — 허용치 비교와 적정 굵기 추천</span></a>
+      <a class="rel" href="capacitor-pf.html"><b>역률 콘덴서 용량 계산기</b><span>Qc[kvar]와 Δ·Y 결선 정전용량[μF], 개선 후 전류</span></a>
+      <a class="rel" href="transformer-size.html"><b>변압기 용량 계산기</b><span>수용률·부등률·역률 → 표준 kVA 추천과 1·2차 정격전류</span></a>
+      <a class="rel" href="lighting-lumen.html"><b>광속법 조명 등기구 계산기</b><span>필요 등기구 수 올림 계산, 평균조도와 배치 간격</span></a>
+      <a class="rel" href="../guides/short-circuit-current.html"><b>가이드 · %임피던스(%Z)와 단락전류·차단용량 계산 3단계 공식</b><span>%Z 정의·환산·합성과 차단기 선정 예제</span></a>
+      <a class="rel" href="../guides/breaker-rating-calc.html"><b>가이드 · 배선용차단기(MCCB)·누전차단기(ELB) 정격 선정</b><span>부하전류·KEC 212.4·ELB 정격감도전류</span></a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="사이트 링크">
+      <a href="../">전기기사 실기 100선 + KEC 계산기</a>
+      <a href="./">계산기 5종 목차</a>
+      <a href="../guides/">가이드 10편</a>
+      <a href="../../">무료 도구 &amp; 크롬 확장 허브</a>
+      <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어</a>
+    </nav>
+    <p>공개된 한국전기설비규정(KEC) 조항·공식 계산식과 자체 제작 예시를 바탕으로 한 무료 학습·실무 참고 계산기입니다. 실제 설계·시공·응시는 최신 KEC 원문과 큐넷 공고를 확인하세요.</p>
+    <p>2026년 12월 31일 갱신 · 입력값은 브라우저 밖으로 전송되지 않음 · 외부 추적·광고 없음 · 정적 HTML</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var BREAK_MVA = [2.5, 5, 7.5, 10, 12.5, 20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 300];
+  var BREAK_KA = [2.5, 5, 7.5, 10, 14, 18, 22, 25, 36, 42, 50, 65, 85, 100, 125, 150];
+  var FRAME_A = [15, 20, 30, 40, 50, 60, 75, 100, 125, 150, 175, 200, 225, 250, 300, 350, 400, 500, 600, 630, 700, 800, 1000, 1200, 1500, 1600, 2000, 2500, 3000, 3200, 4000, 5000, 6000];
+
+  function $(id) { return document.getElementById(id); }
+  function num(id) {
+    var v = parseFloat($(id).value);
+    return isFinite(v) ? v : NaN;
+  }
+  function nf(x, d) {
+    if (!isFinite(x)) return '—';
+    return Number(x).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function nextUp(arr, v) {
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] >= v * (1 - 1e-9)) return arr[i];
+    }
+    return null;
+  }
+  function item(k, v, s) {
+    return '<div class="res-item"><span class="k">' + k + '</span><span class="v">' + v + (s ? '<small>' + s + '</small>' : '') + '</span></div>';
+  }
+
+  function calc() {
+    var out = $('scResult');
+    var is3 = $('scPhase').value !== '1';
+    var Pn = num('scPn'), V = num('scV'), Z = num('scZ');
+    if (!(Pn > 0 && V > 0 && Z > 0)) {
+      out.innerHTML = '<div class="res-error">정격용량·정격전압·%임피던스에 0보다 큰 숫자를 입력하세요.</div>';
+      return;
+    }
+    var k = is3 ? Math.sqrt(3) : 1;
+    var In = Pn * 1000 / (k * V);
+    var ratio = 100 / Z;
+    var Is = ratio * In;
+    var Ps_kva = ratio * Pn;
+    var Ps_mva = Ps_kva / 1000;
+    var Is_ka = Is / 1000;
+
+    var mva = nextUp(BREAK_MVA, Ps_mva);
+    var ka = nextUp(BREAK_KA, Is_ka);
+    var frame = nextUp(FRAME_A, In);
+
+    var r1 = mva !== null
+      ? '차단용량 ≥ 단락용량 Ps ' + nf(Ps_mva, 2) + ' MVA → <b>표준 ' + nf(mva, mva % 1 ? 1 : 0) + ' MVA</b>'
+      : '차단용량 ≥ Ps ' + nf(Ps_mva, 2) + ' MVA → 표준 계열 초과 — 제조사 사양 확인';
+    var r2 = ka !== null
+      ? '정격차단전류 ≥ 단락전류 Is ' + nf(Is_ka, 2) + ' kA → <b>' + nf(ka, ka % 1 ? 1 : 0) + ' kA 이상</b>'
+      : '정격차단전류 ≥ Is ' + nf(Is_ka, 2) + ' kA → 표준 계열 초과 — 제조사 사양 확인';
+    var r3 = frame !== null
+      ? '정격전류(프레임) ≥ 정격전류 In ' + nf(In, 1) + ' A → <b>' + nf(frame, 0) + ' A 이상</b>'
+      : '정격전류(프레임) ≥ In ' + nf(In, 1) + ' A → 표준 계열 초과 — 제조사 사양 확인';
+
+    out.innerHTML =
+      '<div class="res-main"><span class="label">단락전류 Is</span>' +
+      '<span class="big">' + nf(Is, 0) + '</span><span class="unit">A</span>' +
+      '<span class="sub">= ' + nf(Is_ka, 2) + ' kA</span></div>' +
+      '<div class="verdict info">ℹ️ %Z ' + nf(Z, 2) + '% 기준 — 단락전류는 정격전류의 <b>' + nf(ratio, 2) + '배</b>입니다. (' + (is3 ? '3상' : '단상') + ' · 정격용량 ' + nf(Pn, 0) + ' kVA)</div>' +
+      '<div class="res-grid">' +
+      item('정격전류 In', nf(In, 1) + ' A', 'Pn × 1000 ÷ (' + (is3 ? '√3 × ' : '') + 'V)') +
+      item('단락전류 Is', nf(Is, 0) + ' A', nf(Is_ka, 2) + ' kA') +
+      item('단락용량 Ps', nf(Ps_mva, 2) + ' MVA', nf(Ps_kva, 0) + ' kVA') +
+      item('%임피던스 %Z', nf(Z, 2) + ' %', '100 ÷ %Z = ' + nf(ratio, 2) + '배') +
+      item('정격전압 V', nf(V, 0) + ' V', is3 ? '선간전압' : '단상전압') +
+      item('정격용량 Pn', nf(Pn, 0) + ' kVA', '') +
+      '</div>' +
+      '<div class="reco"><span class="line">🛡️ 차단기 정격 추천 (계산값 이상인 표준 계열)</span>' +
+      '<span class="line">· ' + r1 + '</span>' +
+      '<span class="line">· ' + r2 + '</span>' +
+      '<span class="line">· ' + r3 + '</span>' +
+      '<span class="line" style="font-size:.8rem">※ 표준 계열은 참고용 예시이며, 실제 선정은 정격전압·극수·제조사 정격표를 확인하세요.</span></div>';
+  }
+
+  var ids = ['scPhase', 'scPn', 'scV', 'scZ'];
+  for (var i = 0; i < ids.length; i++) {
+    $(ids[i]).addEventListener('input', calc);
+    $(ids[i]).addEventListener('change', calc);
+  }
+  $('resetBtn').addEventListener('click', function () {
+    $('calcForm').reset();
+    calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
