@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AICE Associate 25선 실전 합격 허브 — 파이썬 코드 카드 25장 + 실전 모의고사 15문항</title>
+<meta name="description" content="AICE Associate 실기 대비 파이썬·판다스 코드 카드 25선(C01~C25)을 무료 체험 8장 + 자가진단 8문항으로 시작하고, PRO 잠금 해제로 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(타이머)·오답 집중 복습·A4 인쇄 치트시트를 여는 정적 웹 앱. 1,900원 런칭 특가.">
+<meta name="keywords" content="AICE Associate, AICE Associate 시험, AICE Associate 실기, AICE 자격증, 파이썬 코드 카드, 판다스 결측치, 원핫 인코딩, StandardScaler, keras Sequential, AICE 모의고사">
+<meta name="author" content="AICE 실전 허브">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#F2F4F9" id="themeColorMeta">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AICE 실전 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AICE Associate 25선 실전 합격 허브 — 코드 카드 25장 + 모의고사 15문항">
+<meta property="og:description" content="AICE Associate 파이썬 코드 카드 25선 무료 체험 8장 + 자가진단 8문항. PRO에서 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항·A4 인쇄 치트시트까지. 1,900원 런칭 특가.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AICE Associate 25선 실전 합격 허브 — 코드 카드 25장과 실전 모의고사 15문항">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AICE Associate 25선 실전 합격 허브">
+<meta name="twitter:description" content="코드 카드 25장 무료 체험 8장 + 자가진단 8문항. PRO로 실전 모의고사 15문항·감점 TOP 10 집중 덱·A4 치트시트까지.">
+<meta name="twitter:image" content="og-image.png">
+<!-- 배포 시 실제 주소로 canonical·og:url 을 추가하세요 (PAYWALL_SETUP.md 4장 참고) -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AICE Associate 25선 실전 합격 허브","applicationCategory":"EducationalApplication","operatingSystem":"All","inLanguage":"ko","browserRequirements":"HTML5, JavaScript","description":"AICE Associate 실기 대비 파이썬·판다스 코드 카드 25선(무료 체험 8장)과 자가진단 8문항, PRO 잠금 해제로 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(타이머)·오답 집중 복습·A4 인쇄 치트시트. 정적 HTML 한 파일로 동작.","offers":{"@type":"Offer","price":"1900","priceCurrency":"KRW","description":"PRO 잠금 해제 (리틀리 런칭 특가) — C09–C25 전체 카드·오답 집중 복습·감점 TOP 10 집중 덱·실전 모의고사 15문항·코드 원탭 복사·A4 인쇄 치트시트"},"featureList":["AICE Associate 파이썬 코드 카드 C01–C25 (무료 체험 8장)","무료 자가진단 퀴즈 8문항","파이썬·판다스 핵심 치트시트","오답 집중 복습(오답노트)","감점 TOP 10 집중 덱","실전 모의고사 15문항 랜덤 (15분 타이머)","코드 원탭 복사","A4 인쇄·PDF 요약 치트시트 (PRO)"]}
+</script>
+<script>
+(function () {
+  var t = null;
+  try { t = window.localStorage.getItem('aiceHub.theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e2) { t = 'light'; }
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+/* ─────────────────────────────────────────────────────────────
+ * paid-aice-hub · app.css
+ * AICE Associate 25선 실전 합격 허브 (모바일 퍼스트 · 다크/라이트)
+ * ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Apple SD Gothic Neo", "Noto Sans KR", monospace;
+  --bg: #F2F4F9;
+  --bg-glow: #FCFDFF;
+  --ink: #17203A;
+  --ink-2: #3B4560;
+  --muted: #5E6884;
+  --line: #DFE3EE;
+  --card: #FFFFFF;
+  --card-line: rgba(23, 32, 58, 0.10);
+  --shadow: 0 14px 34px rgba(23, 32, 58, 0.10), 0 2px 6px rgba(23, 32, 58, 0.05);
+  --surface: #F6F8FC;
+  --chip: #FFFFFF;
+  --chip-line: #CDD4E4;
+  --chip-ink: #3B4560;
+  --chip-on: #4338CA;
+  --chip-on-ink: #FFFFFF;
+  --code-bg: #0F1730;
+  --code-ink: #E7ECF8;
+  --code-line: #1F2A4D;
+  --code-muted: #9AA8CC;
+  --tip-bg: #FFF7E6;
+  --tip-line: #F0D49B;
+  --tip-ink: #5B3D05;
+  --tip-label: #9A6505;
+  --ok: #157349;
+  --ok-soft: #E2F3EA;
+  --ok-deep: #12613E;
+  --ok-line: #9BCFB4;
+  --bad: #A63A2A;
+  --bad-soft: #FBEAE6;
+  --bad-deep: #8B2E20;
+  --bad-line: #E3B5AB;
+  --warn-soft: #FDF0D8;
+  --warn-deep: #7A4E05;
+  --warn-line: #E7BC69;
+  --accent: #4F46E5;
+  --accent-soft: #ECEBFF;
+  --accent-ink: #2E29A8;
+  --accent-line: #C4C0F5;
+  --nav-bg: #FFFFFF;
+  --nav-line: #CDD4E4;
+  --nav-ink: #3B4560;
+  --toast-bg: #17203A;
+  --toast-ink: #FFFFFF;
+  --backdrop: rgba(10, 14, 30, 0.58);
+  --bar-bg: rgba(242, 244, 249, 0.94);
+  --blue: #2B5EA8;
+  --blue-soft: #E6EEFA;
+  --blue-line: #B9CEEA;
+  --input-bg: #FFFFFF;
+  --input-line: #C9D0E0;
+  --lock-bg: #17203A;
+  --lock-ink: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B0F1E;
+  --bg-glow: #182042;
+  --ink: #E9EDF9;
+  --ink-2: #C6CEE4;
+  --muted: #97A1BD;
+  --line: #242C4A;
+  --card: #141A2F;
+  --card-line: rgba(255, 255, 255, 0.08);
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30);
+  --surface: #0E1427;
+  --chip: #131A30;
+  --chip-line: #2D3658;
+  --chip-ink: #C6CEE4;
+  --chip-on: #8F8BFF;
+  --chip-on-ink: #14103A;
+  --code-bg: #060A16;
+  --code-ink: #E7ECF8;
+  --code-line: #1B2440;
+  --code-muted: #8C9AC0;
+  --tip-bg: #2A2212;
+  --tip-line: #584823;
+  --tip-ink: #F4D795;
+  --tip-label: #F0BC5A;
+  --ok: #2FA36C;
+  --ok-soft: #12301F;
+  --ok-deep: #7FDDB0;
+  --ok-line: #2C5C45;
+  --bad: #E07A66;
+  --bad-soft: #3A1B16;
+  --bad-deep: #F8B3A3;
+  --bad-line: #6B342A;
+  --warn-soft: #33260D;
+  --warn-deep: #F6CE86;
+  --warn-line: #6A5222;
+  --accent: #9A94FF;
+  --accent-soft: #232152;
+  --accent-ink: #C7C3FF;
+  --accent-line: #4A458F;
+  --nav-bg: #131A30;
+  --nav-line: #2D3658;
+  --nav-ink: #C6CEE4;
+  --toast-bg: #EDF1FA;
+  --toast-ink: #101828;
+  --backdrop: rgba(0, 0, 0, 0.68);
+  --bar-bg: rgba(11, 15, 30, 0.94);
+  --blue: #8FB6F2;
+  --blue-soft: #15294A;
+  --blue-line: #2C4A78;
+  --input-bg: #0E1427;
+  --input-line: #33405F;
+  --lock-bg: #9A94FF;
+  --lock-ink: #14103A;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -180px, var(--bg-glow), transparent 70%), var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.5;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+body.modal-open { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+a { color: var(--blue); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 8px; top: 8px; z-index: 200; background: var(--card); padding: 8px 12px; border-radius: 10px; }
+code { font-family: var(--mono); font-size: 0.92em; }
+p code, li code, .when code, .tip-text code, .opt code, .qtitle code, .why code, .exp code {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px;
+  color: var(--accent-ink); white-space: pre-wrap; word-break: break-all;
+}
+:root[data-theme="dark"] p code, :root[data-theme="dark"] li code, :root[data-theme="dark"] .when code,
+:root[data-theme="dark"] .tip-text code, :root[data-theme="dark"] .opt code, :root[data-theme="dark"] .why code {
+  color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent-line);
+}
+
+/* ── 앱 셸 ── */
+.app { max-width: 880px; margin: 0 auto; padding: 0 16px 28px; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 56px; padding: 8px 0;
+  background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; min-width: 0; }
+.brand .cap { font-size: 20px; line-height: 1; }
+.brand .sub { color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap; }
+.pro-badge {
+  display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+  background: var(--accent); color: var(--chip-on-ink); border-radius: 999px; padding: 2px 8px;
+}
+:root[data-theme="dark"] .pro-badge { color: #14103A; }
+.top-actions { display: flex; align-items: center; gap: 6px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--chip-line);
+  background: var(--chip); font-size: 19px; display: inline-flex; align-items: center; justify-content: center;
+}
+
+.tabs {
+  position: sticky; top: 56px; z-index: 35;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 6px; margin: 2px 0 12px;
+  background: var(--nav-bg); border: 1px solid var(--nav-line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.tab {
+  min-height: 44px; border-radius: 12px; font-weight: 800; font-size: 13.5px; line-height: 1.15;
+  color: var(--nav-ink); padding: 6px 4px; display: flex; align-items: center; justify-content: center; text-align: center;
+  letter-spacing: -0.02em;
+}
+.tab[aria-selected="true"] { background: var(--chip-on); color: var(--chip-on-ink); box-shadow: 0 6px 14px rgba(67, 56, 202, 0.28); }
+:root[data-theme="dark"] .tab[aria-selected="true"] { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35); }
+
+/* ── 진행률 ── */
+.progress-wrap {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 16px;
+  padding: 12px 14px 10px; box-shadow: var(--shadow); margin-bottom: 10px;
+}
+.progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.ptitle { font-size: 12.5px; font-weight: 800; color: var(--ink-2); letter-spacing: -0.01em; }
+.pct { font-size: 19px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.track { height: 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; margin-top: 6px; }
+.fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #7C6CFF); transition: width 0.3s ease; }
+:root[data-theme="dark"] .fill { background: linear-gradient(90deg, #8F8BFF, #B9B5FF); }
+.pmeta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 7px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.pmeta .m-ok { color: var(--ok); }
+.pmeta .m-no { color: var(--bad); }
+.pmeta .m-lock { color: var(--accent-ink); }
+
+/* ── 모드·파트 칩 ── */
+.mode-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+.chip {
+  min-height: 44px; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--chip-line);
+  background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip[aria-pressed="true"] { background: var(--chip-on); border-color: var(--chip-on); color: var(--chip-on-ink); }
+.chip .lk { font-size: 11px; }
+.chip .cnt { font-size: 11px; font-weight: 900; background: var(--bad-soft); color: var(--bad-deep); border-radius: 999px; padding: 1px 6px; }
+.chip[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, 0.25); color: inherit; }
+
+/* ── 공통 카드 ── */
+.panel-card {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 18px;
+  box-shadow: var(--shadow); padding: 16px 15px 15px;
+}
+.panel-card.empty { text-align: center; padding: 34px 18px; }
+.panel-card .emoji { font-size: 42px; line-height: 1; margin-bottom: 8px; }
+.panel-card h2 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.03em; }
+.panel-card p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
+.hint-line { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
+
+.btn-primary {
+  min-height: 48px; padding: 11px 16px; border-radius: 13px; background: var(--accent); color: var(--chip-on-ink);
+  font-weight: 800; font-size: 15px; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 8px 18px rgba(67, 56, 202, 0.25);
+}
+:root[data-theme="dark"] .btn-primary { color: #14103A; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35); }
+.btn-primary:disabled { opacity: 0.45; box-shadow: none; }
+.btn-block { width: 100%; }
+.btn-ghost {
+  min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--chip-line);
+  background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 14px; width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-danger { background: var(--bad); color: #FFFFFF; border: 0; min-height: 46px; padding: 10px 16px; border-radius: 12px; font-weight: 800; }
+.btn-cancel { background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip-line); min-height: 46px; padding: 10px 16px; border-radius: 12px; font-weight: 800; }
+.link-btn { display: block; margin: 10px auto 0; min-height: 44px; padding: 4px 10px; color: var(--muted); font-weight: 700; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 코드 카드 뷰 ── */
+.ccard {
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 18px;
+  box-shadow: var(--shadow); padding: 15px 15px 12px;
+}
+.ctop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.badge { font-size: 11px; font-weight: 900; letter-spacing: 0.04em; background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.cpart { font-size: 12px; font-weight: 800; color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cid { margin-left: auto; font-family: var(--mono); font-weight: 900; font-size: 15px; color: var(--accent-ink); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; border: 1px solid var(--accent-line); }
+.pill { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 8px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok-deep); border-color: var(--ok-line); }
+.pill.no { background: var(--bad-soft); color: var(--bad-deep); border-color: var(--bad-line); }
+.cmeta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ctype { color: var(--accent-ink); font-weight: 800; }
+.ctitle { margin: 8px 0 0; font-size: 21px; line-height: 1.3; letter-spacing: -0.035em; }
+.when { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; }
+.when-label { display: block; font-size: 11px; font-weight: 900; letter-spacing: 0.04em; color: var(--accent-ink); margin-bottom: 2px; }
+.when p { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.code-head .clabel { font-size: 12px; font-weight: 900; color: var(--muted); letter-spacing: 0.02em; }
+.copy-btn {
+  min-height: 44px; padding: 6px 11px; border-radius: 10px; border: 1.5px solid var(--chip-line);
+  background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 12.5px;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.copy-btn .lock-tag, .foot-btn .lock-tag {
+  font-size: 10.5px; font-weight: 800; background: var(--lock-bg); color: var(--lock-ink); border-radius: 999px; padding: 2px 7px; letter-spacing: 0.03em;
+}
+.copy-btn .lock-tag.free, .foot-btn .lock-tag.free { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+pre.code {
+  margin: 6px 0 0; padding: 13px 13px; border-radius: 13px; background: var(--code-bg); color: var(--code-ink);
+  border: 1px solid var(--code-line); font-family: var(--mono); font-size: 12.5px; line-height: 1.6;
+  overflow-x: visible; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; tab-size: 4;
+}
+pre.code:focus-visible { outline-offset: 3px; }
+.tip { margin-top: 11px; background: var(--tip-bg); border: 1px solid var(--tip-line); border-radius: 12px; padding: 9px 11px; }
+.tip-label { display: block; font-size: 11.5px; font-weight: 900; color: var(--tip-label); letter-spacing: 0.02em; margin-bottom: 2px; }
+.tip-text { margin: 0; font-size: 13px; line-height: 1.55; color: var(--tip-ink); font-weight: 600; }
+.tip-text code { background: rgba(255, 255, 255, 0.55); border-color: var(--tip-line); color: inherit; }
+:root[data-theme="dark"] .tip-text code { background: rgba(0, 0, 0, 0.25); border-color: var(--tip-line); color: inherit; }
+.cactions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.learn-btn {
+  min-height: 48px; width: 100%; border-radius: 13px; border: 1.5px solid var(--accent-line);
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 800; font-size: 14.5px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.learn-btn.done { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-deep); }
+.qnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.nav-btn {
+  width: 48px; height: 48px; border-radius: 13px; border: 1.5px solid var(--chip-line); background: var(--chip);
+  color: var(--chip-ink); font-size: 17px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-btn:disabled { opacity: 0.38; }
+.pos { font-size: 12.5px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ── 카드 목록 ── */
+.card-footer { margin-top: 12px; }
+.foot-btn {
+  width: 100%; min-height: 48px; padding: 10px 13px; border-radius: 14px; border: 1.5px solid var(--chip-line);
+  background: var(--chip); color: var(--chip-ink); font-weight: 800; font-size: 13.5px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+}
+.clist { margin-top: 8px; background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; padding: 10px; box-shadow: var(--shadow); }
+.clist-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cnum {
+  min-height: 44px; border-radius: 10px; border: 1.5px solid var(--chip-line); background: var(--chip);
+  font-family: var(--mono); font-weight: 800; font-size: 12px; color: var(--chip-ink);
+  display: flex; align-items: center; justify-content: center; gap: 2px; position: relative;
+}
+.cnum.done { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-deep); }
+.cnum.cur { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+.cnum.locked { color: var(--muted); background: var(--surface); border-style: dashed; }
+.cnum .nlock { font-size: 9px; }
+.clist-note { margin: 8px 2px 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+/* ── 전환 화면 ── */
+.conv-hero { text-align: center; padding: 4px 0 2px; }
+.conv-hero .kicker { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 4px 10px; }
+.conv-hero h2 { margin: 9px 0 4px; font-size: 23px; letter-spacing: -0.035em; line-height: 1.25; }
+.conv-hero p { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.score-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 8px; }
+.score-box { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 9px 6px; text-align: center; }
+.score-box b { display: block; font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+.score-box span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.score-box.ok b { color: var(--ok); }
+.score-box.no b { color: var(--bad); }
+.wrong-box { background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: 13px; padding: 10px 12px; margin-top: 8px; }
+.wrong-box h3 { margin: 0 0 4px; font-size: 13px; font-weight: 900; color: var(--bad-deep); }
+.wrong-box ul { margin: 0; padding-left: 17px; font-size: 12.5px; color: var(--bad-deep); line-height: 1.55; }
+.wrong-box li b { font-family: var(--mono); margin-right: 4px; }
+.all-right { background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 13px; padding: 11px 12px; color: var(--ok-deep); font-weight: 700; font-size: 13px; margin-top: 8px; }
+.check-box { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; margin-top: 10px; }
+.check-box h3 { margin: 0 0 6px; font-size: 13px; font-weight: 900; color: var(--accent-ink); letter-spacing: -0.01em; }
+.check-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.check-box li { font-size: 12.5px; font-weight: 600; color: var(--ink-2); padding-left: 20px; position: relative; line-height: 1.45; }
+.check-box li::before { content: "✅"; position: absolute; left: 0; top: 0; font-size: 11px; }
+.offer { margin-top: 13px; border: 2px solid var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--card) 62%); border-radius: 16px; padding: 14px 13px 13px; }
+.offer-kicker { font-size: 12px; font-weight: 900; color: var(--accent-ink); letter-spacing: 0.02em; }
+.offer h3 { margin: 5px 0 8px; font-size: 17px; letter-spacing: -0.03em; line-height: 1.35; }
+.offer ul { margin: 0 0 10px; padding-left: 18px; font-size: 13px; color: var(--ink-2); line-height: 1.6; font-weight: 600; }
+.price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 0 10px; }
+.price-row .strike { color: var(--muted); text-decoration: line-through; font-weight: 700; font-size: 13.5px; }
+.price-row .now { font-size: 27px; font-weight: 900; letter-spacing: -0.04em; color: var(--accent); }
+.price-row .tag { font-size: 11.5px; font-weight: 900; background: var(--bad); color: #FFFFFF; border-radius: 999px; padding: 3px 9px; }
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 13px 16px;
+  border-radius: 14px; background: var(--accent); color: #FFFFFF; font-weight: 900; font-size: 15.5px; letter-spacing: -0.02em;
+  text-decoration: none; box-shadow: 0 10px 22px rgba(67, 56, 202, 0.30); text-align: center;
+}
+:root[data-theme="dark"] .cta { color: #14103A; }
+.offer .btn-ghost { margin-top: 8px; }
+.offer .note { margin: 9px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.result-actions { margin-top: 12px; }
+.result-actions .btn-ghost { margin-bottom: 8px; }
+
+/* ── 퀴즈 ── */
+.qcard { background: var(--card); border: 1px solid var(--card-line); border-radius: 18px; box-shadow: var(--shadow); padding: 15px 14px 13px; }
+.qtop { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.qid { margin-left: auto; font-family: var(--mono); font-weight: 900; font-size: 13.5px; color: var(--accent-ink); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; border: 1px solid var(--accent-line); }
+.qmeta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.exam-timer { font-family: var(--mono); font-weight: 900; font-size: 15px; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 9px; padding: 3px 9px; font-variant-numeric: tabular-nums; }
+.exam-timer.low { color: var(--bad-deep); background: var(--bad-soft); border-color: var(--bad-line); }
+.qtitle { margin: 10px 0 0; font-size: 18.5px; line-height: 1.42; letter-spacing: -0.025em; word-break: keep-all; }
+.opts { display: grid; gap: 8px; margin-top: 12px; }
+.opt {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--chip-line);
+  background: var(--chip); color: var(--ink); font-size: 14px; font-weight: 600; text-align: left;
+  display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; word-break: break-word;
+}
+.opt .num {
+  flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); margin-top: 1px;
+}
+.opt .otxt { flex: 1 1 auto; min-width: 0; }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .num { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.opt.correct { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok-deep); }
+.opt.correct .num { background: var(--ok); color: #FFFFFF; border-color: var(--ok); }
+.opt.wrong { border-color: var(--bad-line); background: var(--bad-soft); color: var(--bad-deep); }
+.opt.wrong .num { background: var(--bad); color: #FFFFFF; border-color: var(--bad); }
+.opt:disabled { cursor: default; }
+.opt .mark { flex: 0 0 auto; font-weight: 900; font-size: 15px; }
+.why { margin-top: 11px; border-radius: 13px; padding: 10px 12px; font-size: 13px; line-height: 1.55; font-weight: 600; }
+.why.ok { background: var(--ok-soft); border: 1px solid var(--ok-line); color: var(--ok-deep); }
+.why.no { background: var(--bad-soft); border: 1px solid var(--bad-line); color: var(--bad-deep); }
+.why b { display: block; font-size: 13px; margin-bottom: 2px; font-weight: 900; }
+.why p { margin: 0; color: var(--ink-2); }
+.quiz-actions { margin-top: 12px; display: grid; gap: 8px; }
+.exam-sheet { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 10px; }
+.exam-sheet h3 { margin: 0 0 7px; font-size: 12px; font-weight: 900; color: var(--muted); letter-spacing: 0.02em; }
+.sheet-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sheet-num {
+  min-height: 44px; border-radius: 10px; border: 1.5px solid var(--chip-line); background: var(--chip);
+  font-family: var(--mono); font-weight: 800; font-size: 12.5px; color: var(--chip-ink);
+  display: flex; align-items: center; justify-content: center;
+}
+.sheet-num.ans { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+.sheet-num.cur { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+.deck-front { text-align: center; padding: 10px 4px 4px; }
+.deck-front .mk { font-size: 34px; line-height: 1; }
+.deck-front .dtag { display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.05em; color: var(--bad-deep); background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: 999px; padding: 3px 10px; }
+.deck-point { margin: 10px 0 0; font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: -0.025em; }
+.deck-fix { margin-top: 12px; background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 13px; padding: 11px 12px; }
+.deck-fix .flabel { display: block; font-size: 11.5px; font-weight: 900; color: var(--ok-deep); margin-bottom: 3px; letter-spacing: 0.02em; }
+.deck-fix p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); font-weight: 600; }
+.grade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+.g-btn { min-height: 48px; border-radius: 13px; font-weight: 800; font-size: 14px; border: 1.5px solid; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.g-btn.ok { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok-deep); }
+.g-btn.no { background: var(--bad-soft); border-color: var(--bad-line); color: var(--bad-deep); }
+.qnav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+.exam-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.exam-bar .btn-ghost, .exam-bar .btn-primary { min-height: 48px; font-size: 14.5px; }
+
+.intro-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.intro-list li { display: flex; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.5; }
+.intro-list .ic { flex: 0 0 auto; }
+.result-hero { text-align: center; padding: 4px 0 0; }
+.result-hero .score-big { font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; color: var(--accent); }
+.result-hero .score-sub { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.pass-badge { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 900; border-radius: 999px; padding: 5px 12px; }
+.pass-badge.pass { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+.pass-badge.fail { background: var(--bad-soft); color: var(--bad-deep); border: 1px solid var(--bad-line); }
+.wrong-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.wrong-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; }
+.wrong-list li .wq { font-weight: 800; color: var(--ink); }
+.wrong-list li .wa { color: var(--ok-deep); font-weight: 800; margin-top: 3px; }
+.wrong-list li .ww { color: var(--muted); font-weight: 600; margin-top: 2px; }
+.empty-note { text-align: center; padding: 18px 6px 8px; color: var(--muted); font-size: 13.5px; }
+
+/* ── 치트시트 ── */
+.cheat-head h1 { margin: 4px 0 4px; font-size: 23px; letter-spacing: -0.035em; line-height: 1.25; }
+.cheat-head .lead { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.cheat-group { background: var(--card); border: 1px solid var(--card-line); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 13px; margin-bottom: 10px; }
+.cheat-group h2 { margin: 0 0 8px; font-size: 15.5px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
+.cheat-items { display: grid; gap: 9px; }
+.cheat-item { border-top: 1px dashed var(--line); padding-top: 8px; min-width: 0; }
+.cheat-item:first-child { border-top: 0; padding-top: 0; }
+.cheat-item .ck { display: block; font-size: 12px; font-weight: 900; color: var(--accent-ink); letter-spacing: 0.01em; margin-bottom: 3px; }
+.cheat-item pre.cc {
+  margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--code-bg); color: var(--code-ink);
+  border: 1px solid var(--code-line); font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  overflow-x: visible; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+}
+pre.cc {
+  margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--code-bg); color: var(--code-ink);
+  border: 1px solid var(--code-line); font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  overflow-x: visible; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+}
+.cheat-item .cn { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+.lock-panel { background: var(--card); border: 2px dashed var(--accent-line); border-radius: 16px; padding: 14px 13px; margin: 4px 0 10px; }
+.lock-panel .lp-tag { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.04em; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 3px 9px; }
+.lock-panel h2 { margin: 8px 0 4px; font-size: 17px; letter-spacing: -0.03em; }
+.lock-panel p { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); line-height: 1.55; font-weight: 600; }
+.lock-panel ul { margin: 0 0 12px; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; font-weight: 600; }
+.print-btn {
+  width: 100%; min-height: 50px; padding: 11px 14px; border-radius: 13px; border: 0; background: var(--accent); color: var(--chip-on-ink);
+  font-weight: 800; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 8px 18px rgba(67, 56, 202, 0.25);
+}
+:root[data-theme="dark"] .print-btn { color: #14103A; }
+.print-btn .lock-tag { font-size: 10.5px; font-weight: 800; background: var(--lock-bg); color: var(--lock-ink); border-radius: 999px; padding: 2px 7px; }
+.print-btn .lock-tag.free { background: var(--ok-soft); color: var(--ok-deep); border: 1px solid var(--ok-line); }
+.pro-block { margin-bottom: 10px; }
+.pro-block .pro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 2px 8px; }
+.pro-block .pro-head h2 { margin: 0; font-size: 16px; letter-spacing: -0.02em; }
+.pro-badge-soft { font-size: 11px; font-weight: 900; letter-spacing: 0.05em; background: var(--accent); color: var(--chip-on-ink); border-radius: 999px; padding: 3px 8px; }
+:root[data-theme="dark"] .pro-badge-soft { color: #14103A; }
+.table-wrap { background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; box-shadow: var(--shadow); overflow-x: auto; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+table.stable { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.5; }
+table.stable th, table.stable td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.stable th { background: var(--surface); font-weight: 900; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+table.stable tr:last-child td { border-bottom: 0; }
+table.stable td:first-child { font-weight: 800; color: var(--ink); min-width: 62px; }
+table.stable code { font-size: 11px; word-break: break-all; }
+.toggle-list { background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; box-shadow: var(--shadow); padding: 4px 12px; margin-bottom: 10px; }
+.toggle-list details { border-bottom: 1px solid var(--line); }
+.toggle-list details:last-child { border-bottom: 0; }
+.toggle-list summary { list-style: none; cursor: pointer; min-height: 46px; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; padding: 8px 0; }
+.toggle-list summary .stitle { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.toggle-list .td-body pre.cc, .toggle-list .td-body .cn { min-width: 0; overflow-wrap: anywhere; }
+.toggle-list summary::-webkit-details-marker { display: none; }
+.toggle-list summary .tid { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 7px; padding: 1px 6px; flex: 0 0 auto; }
+.toggle-list summary .arrow { margin-left: auto; color: var(--muted); font-size: 11px; transition: transform 0.15s ease; }
+.toggle-list details[open] summary .arrow { transform: rotate(90deg); }
+.toggle-list .td-body { padding: 0 0 10px; }
+.one-line-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.one-line-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 7px 10px; font-size: 12.5px; line-height: 1.5; }
+.one-line-list li b { font-family: var(--mono); color: var(--accent-ink); margin-right: 5px; }
+
+/* ── 푸터 ── */
+.footer { margin-top: 20px; padding: 14px 4px 0; border-top: 1px solid var(--line); text-align: center; }
+.footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.55; }
+
+/* ── 모달 ── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: var(--backdrop);
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.modal {
+  position: relative; width: 100%; max-width: 430px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--card-line); border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 18px 16px 16px; margin: auto;
+  max-height: calc(100dvh - 24px); overflow-y: auto;
+}
+.modal-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 10px; font-size: 16px; font-weight: 800; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pw-badge { display: inline-block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.03em; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 4px 10px; }
+.modal h2 { margin: 9px 0 4px; font-size: 20px; letter-spacing: -0.03em; line-height: 1.3; padding-right: 30px; }
+.pw-reason { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+.pw-summary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 0 0 8px; }
+.pw-summary h3 { margin: 0 0 4px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.03em; color: var(--accent-ink); }
+.pw-summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.pw-summary li { font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; padding-left: 15px; position: relative; }
+.pw-summary li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 900; }
+.pw-summary .wtopic { color: var(--bad-deep); font-weight: 800; }
+.pw-list { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pw-list li { font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; padding-left: 17px; position: relative; }
+.pw-list li::before { content: "✔"; position: absolute; left: 0; color: var(--accent); font-weight: 900; font-size: 11px; }
+.pw-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.pw-price .strike { color: var(--muted); text-decoration: line-through; font-weight: 700; font-size: 13px; }
+.pw-price .now { font-size: 25px; font-weight: 900; letter-spacing: -0.04em; color: var(--accent); }
+.pw-price .tag { font-size: 11px; font-weight: 900; background: var(--bad); color: #FFFFFF; border-radius: 999px; padding: 3px 8px; }
+.pw-note { margin: 8px 0 10px; font-size: 11.5px; color: var(--muted); line-height: 1.5; font-weight: 600; }
+#pwForm { margin: 0; }
+#pwForm label { display: block; font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 4px; }
+.code-row { display: flex; gap: 6px; }
+.code-row input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--input-line);
+  background: var(--input-bg); color: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.03em;
+}
+.code-row input::placeholder { color: var(--muted); font-weight: 600; letter-spacing: 0; font-size: 13px; }
+.code-row .btn-primary { flex: 0 0 auto; min-height: 48px; padding: 0 18px; }
+.err { margin: 7px 0 0; font-size: 12px; font-weight: 800; color: var(--bad-deep); }
+.shake { animation: shake 0.32s ease; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+/* ── 토스트 ── */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); z-index: 150;
+  background: var(--toast-bg); color: var(--toast-ink); font-weight: 800; font-size: 13px;
+  padding: 11px 16px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; max-width: calc(100vw - 28px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+#printReport { display: none; }
+
+/* ── 데스크톱 ── */
+@media (min-width: 760px) {
+  .app { padding: 0 24px 34px; }
+  .topbar { min-height: 62px; }
+  .tabs { top: 62px; }
+  .brand { font-size: 19px; }
+  .ptitle { font-size: 13.5px; }
+  .ccard, .qcard { padding: 20px 20px 16px; }
+  .ctitle { font-size: 24px; }
+  pre.code { font-size: 13px; }
+  .cheat-items { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .cheat-item:nth-child(2) { border-top: 0; padding-top: 0; }
+  .sheet-grid, .clist-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .modal { max-width: 460px; padding: 22px 22px 20px; }
+  .grade-row, .exam-bar { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1020px) {
+  .app { max-width: 960px; }
+  table.stable { font-size: 12.5px; }
+  table.stable th, table.stable td { padding: 8px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── 인쇄 (PRO: A4 요약 치트시트) ── */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #FFFFFF !important; color: #111827 !important; }
+  body > *:not(#printReport) { display: none !important; }
+  #printReport { display: block !important; font-size: 9.6pt; line-height: 1.5; color: #111827; }
+  #printReport h1 { margin: 0 0 2px; font-size: 19pt; letter-spacing: -0.02em; }
+  #printReport .pr-sub { margin: 0 0 10px; font-size: 8.8pt; color: #4B5563; }
+  #printReport h2 { margin: 14px 0 5px; font-size: 12.5pt; border-bottom: 2px solid #111827; padding-bottom: 3px; page-break-after: avoid; }
+  #printReport h3 { margin: 10px 0 4px; font-size: 10.5pt; }
+  #printReport table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: 4px 0 8px; }
+  #printReport th, #printReport td { border: 1px solid #9CA3AF; padding: 3px 5px; text-align: left; vertical-align: top; }
+  #printReport th { background: #F3F4F6; font-weight: 700; }
+  #printReport pre.pr-code { margin: 2px 0 6px; padding: 5px 7px; border: 1px solid #D1D5DB; background: #F9FAFB; font-family: "DejaVu Sans Mono", Consolas, Menlo, monospace; font-size: 7.9pt; line-height: 1.45; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+  #printReport .pr-card { page-break-inside: avoid; margin-bottom: 6px; }
+  #printReport .pr-card .pr-cid { font-weight: 800; }
+  #printReport .pr-card .pr-meta { font-size: 8pt; color: #4B5563; }
+  #printReport .pr-note { margin-top: 10px; font-size: 8pt; color: #4B5563; border-top: 1px solid #9CA3AF; padding-top: 6px; }
+  #printReport .pr-foot { margin-top: 12px; font-size: 7.5pt; color: #6B7280; text-align: right; }
+  #printReport .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  #printReport .pr-check { margin: 0; padding-left: 16px; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="cap" aria-hidden="true">🎓</span>
+      <span>AICE 실전 허브</span>
+      <span class="sub">Associate 25선</span>
+      <span class="pro-badge" id="proBadge" hidden>PRO</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="다크 테마로 전환">🌙</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button type="button" class="tab" role="tab" id="tabCards" aria-selected="true" aria-controls="panelCards" data-tab="cards">📚 코드 카드 25</button>
+    <button type="button" class="tab" role="tab" id="tabQuiz" aria-selected="false" aria-controls="panelQuiz" data-tab="quiz" tabindex="-1">🎯 퀴즈·모의고사</button>
+    <button type="button" class="tab" role="tab" id="tabCheat" aria-selected="false" aria-controls="panelCheat" data-tab="cheat" tabindex="-1">🧾 치트시트</button>
+  </nav>
+
+  <main id="main">
+    <!-- ══════════ TAB 1 · 코드 카드 25 (C01–C08 무료) ══════════ -->
+    <section id="panelCards" role="tabpanel" aria-labelledby="tabCards">
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span class="ptitle" id="pTitle">AICE Associate 25선 · 무료 체험 C01–C08</span>
+          <span class="pct" id="pPct">0%</span>
+        </div>
+        <div class="track" id="pTrack" role="progressbar" aria-label="카드 학습 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fill" id="pFill"></div>
+        </div>
+        <div class="pmeta" id="pMeta"></div>
+      </div>
+
+      <div class="mode-chips" id="partChips" role="group" aria-label="파트 필터"></div>
+      <div id="cardBody"></div>
+
+      <div class="card-footer">
+        <button type="button" class="foot-btn" id="cardListToggle" aria-expanded="false" aria-controls="cardListWrap">
+          <span>📋 카드 목록 · C01–C25</span>
+          <span class="lock-tag" id="listLockTag">8장 무료</span>
+        </button>
+        <div class="clist" id="cardListWrap" hidden></div>
+        <button type="button" class="link-btn" id="resetBtn">학습 기록 초기화</button>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 2 · 퀴즈 · 모의고사 ══════════ -->
+    <section id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden>
+      <div class="mode-chips" id="quizChips" role="group" aria-label="퀴즈 모드"></div>
+      <div id="quizBody"></div>
+    </section>
+
+    <!-- ══════════ TAB 3 · 치트시트 ══════════ -->
+    <section id="panelCheat" role="tabpanel" aria-labelledby="tabCheat" hidden>
+      <div class="cheat-head">
+        <h1>🧾 파이썬·판다스 핵심 치트시트</h1>
+        <p class="lead">시험 직전 5분에 보는 1줄 요약 — <b>결측치 · 이상치 · 인코딩 · 스케일링 · 모델 · 딥러닝</b>을 코드 한 줄씩 모았어요.</p>
+      </div>
+      <div id="cheatBody"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>공개 출제범위 기반 독립 학습 자료 · 출제기관 공식 교재 아님 · 특정 회사·기관 내부 자료 없음</p>
+    <p>2026년 12월 초판 · <a href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">리틀리 상품 페이지</a></p>
+  </footer>
+</div>
+
+<!-- ══════════ 페이월 모달 ══════════ -->
+<div class="modal-backdrop" id="paywallModal" hidden>
+  <div class="modal paywall" id="pwDialog" role="dialog" aria-modal="true" aria-labelledby="pwTitle" aria-describedby="pwReason">
+    <button type="button" class="modal-x" id="pwClose" aria-label="닫기">✕</button>
+    <span class="pw-badge">🔒 PRO 전용</span>
+    <h2 id="pwTitle">AICE Associate 25선 전체 열기</h2>
+    <p class="pw-reason" id="pwReason">C09부터는 PRO에서 열려요.</p>
+    <div class="pw-summary" id="pwSummary">
+      <h3>합격 체크 요약 — 시험장에서 점수가 새는 포인트</h3>
+      <ul id="pwSummaryList"></ul>
+    </div>
+    <ul class="pw-list" id="pwList">
+      <li>C09–C25 나머지 17장 코드 카드 + TIP</li>
+      <li>오답 집중 복습 — 틀린 문항만 모아 다시</li>
+      <li>감점 TOP 10 집중 덱</li>
+      <li>실전 모의고사 15문항 랜덤 (15분 타이머)</li>
+      <li>코드 원탭 복사 + A4 인쇄·PDF 요약 치트시트</li>
+    </ul>
+    <div class="pw-price" id="pwPrice"><span class="strike">정가 15,000원</span><span class="now">1,900원</span><span class="tag">리틀리 런칭 특가</span></div>
+    <a class="cta" id="pwCta" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">💳 리틀리에서 결제하고 코드 받기 →</a>
+    <p class="pw-note">결제 완료 후 리틀리 <b>자동 전달 메시지</b>로 잠금 해제 코드가 발송돼요. 코드를 아래에 넣으면 이 브라우저에서 바로 열려요.</p>
+    <form id="pwForm" novalidate>
+      <label for="pwCode">잠금 해제 코드</label>
+      <div class="code-row">
+        <input id="pwCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예: AICE25-PRO-XXXX">
+        <button type="submit" class="btn-primary" id="pwSubmit">열기</button>
+      </div>
+      <p class="err" id="pwError" role="alert" hidden>코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ 확인 모달 (초기화 · 모의고사 제출) ══════════ -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfDesc">
+    <h2 id="cfTitle">확인</h2>
+    <p id="cfDesc"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cfCancel">취소</button>
+      <button type="button" class="btn-danger" id="cfOk">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printReport" aria-hidden="true"></div>
+
+<noscript>
+  <p style="padding:16px;text-align:center">이 앱은 JavaScript 가 필요해요. 브라우저에서 JavaScript 를 켜고 다시 열어 주세요.</p>
+</noscript>
+
+<script>
+var CARDS = [{"id":"C01","part":1,"title":"필수 라이브러리 한 번에 불러오기","exam":"유형 1 · 라이브러리 준비","when":"문제 첫 문항이 “필요한 라이브러리를 불러오시오”일 때, 그리고 모든 코드의 첫 셀","code":"# 유형 1 · 필수 라이브러리 한 번에 불러오기\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport warnings\n\nwarnings.filterwarnings('ignore')             # 경고 문구 숨기기\npd.set_option('display.max_columns', None)   # 컬럼 전부 보기\nplt.rcParams['axes.unicode_minus'] = False   # 마이너스 기호 깨짐 방지\n# 한글 폰트가 깨질 때만: plt.rcParams['font.family'] = 'Malgun Gothic'","tip":"한 번 실행해 두면 커널을 다시 시작하기 전까지 그대로 유지됩니다. `tensorflow`는 PART 5의 C23~C25에서 필요할 때 그 안에서 따로 불러옵니다."},{"id":"C02","part":1,"title":"데이터 불러오기와 저장하기","exam":"유형 2 · 데이터 불러오기/저장","when":"“`data.csv`를 불러오시오” · “결과를 `result.csv`로 저장하시오”","code":"# 유형 2 · 데이터 불러오기와 저장하기\ndf = pd.read_csv('data.csv', encoding='utf-8')\n# df = pd.read_csv('data.csv', encoding='cp949')   # 한글 깨질 때\n# df = pd.read_excel('data.xlsx', sheet_name=0)\n\nprint(df.shape)    # (행, 열)\nprint(df.head())   # 앞 5행\n\ndf.to_csv('result.csv', index=False, encoding='utf-8-sig')","tip":"파일 경로는 문제에서 지정해 주니 그대로 넣습니다. `index=False`를 빼면 저장 결과에 불필요한 인덱스 열이 하나 더 붙습니다."},{"id":"C03","part":1,"title":"데이터 구조와 품질 한눈에 확인하기","exam":"유형 2 · 데이터 구성·특성 파악, 품질 점검","when":"“데이터 구성과 특성을 확인하시오” · “결측치와 기초 통계량을 구하시오”","code":"# 유형 2 · 데이터 구조와 품질 한눈에 확인하기\nprint(df.shape)\nprint(df.dtypes)\nprint(df.isna().sum())                  # 컬럼별 결측치 개수\ndisplay(df.describe(include='all'))     # 수치형·범주형 요약\ndisplay(df.head())\ndisplay(df.tail(3))\n\nprint(df['region'].value_counts())      # 범주형 빈도\nprint(df.corr(numeric_only=True))       # 수치형 상관계수","tip":"문항이 “구성 및 특성을 확인해 `정답01`에 저장하시오”처럼 변수명을 요구하면, 출력만 보고 넘어가지 말고 결과를 그 변수명에 할당해야 합니다."},{"id":"C04","part":1,"title":"두 데이터 합치기 — merge / concat","exam":"유형 3 · 데이터 통합·연결","when":"데이터가 두 개로 주어지고 “하나로 합치시오” · “공통 키로 연결하시오”라고 할 때","code":"# 유형 3 · 두 데이터 합치기 (가로: merge / 세로: concat)\ndf_merge = pd.merge(df1, df2, on='id', how='left')\ndf_merge2 = pd.merge(df, df2, on=['id', 'region'], how='inner')\n\ndf_concat = pd.concat([df1, df2], axis=0, ignore_index=True)  # 위아래로\ndf_side = pd.concat([df1, df2], axis=1)                        # 옆으로\n\nprint(df.shape, df_merge.shape, df_concat.shape, df_side.shape)","tip":"`how`는 문제 문장 그대로 고릅니다 — “왼쪽 데이터 모두”는 `left`, “양쪽에 모두 있는 것만”은 `inner`, “전부”는 `outer`. 결합 기준이 여러 개면 `on=[...]` 리스트로 넘깁니다."},{"id":"C05","part":1,"title":"그룹별 집계와 파생 컬럼 만들기","exam":"유형 2 · 데이터 다루기(집계·파생 변수)","when":"“범주별 평균을 구하시오” · “새로운 파생 컬럼을 만드시오”","code":"# 유형 2 · 그룹별 집계와 파생 컬럼 만들기\ndf_grp = df.groupby('region')['income'].agg(['count', 'mean', 'median', 'max'])\ndf_grp = df_grp.sort_values('mean', ascending=False)\nprint(df_grp)\n\ndf_grp2 = df.groupby('region').agg(\n    income_mean=('income', 'mean'),\n    price_sum=('price', 'sum'),\n    rows=('id', 'count'),\n)\nprint(df_grp2)\n\ndf['income_per_age'] = df['income'] / df['age']          # 파생 컬럼\ndf['age_group'] = pd.cut(df['age'], bins=[0, 29, 39, 49, 100],\n                         labels=['20대', '30대', '40대', '50+'])","tip":"`.agg(['mean', 'max'])`처럼 한 번에 여러 통계를 낼 수 있고, 결과에 `.reset_index()`를 붙이면 그룹 이름이 일반 컬럼으로 돌아옵니다."},{"id":"C06","part":2,"title":"수치형 변수 분포 그리기","exam":"유형 4 · 데이터 분포 시각화","when":"“수치형 컬럼의 분포를 히스토그램과 박스플롯으로 확인하시오”","code":"# 유형 4 · 수치형 변수 분포 그리기\nfig, axes = plt.subplots(1, 2, figsize=(12, 4))\nsns.histplot(df['income'].dropna(), bins=30, kde=True, ax=axes[0])\naxes[0].set_title('income 분포')\nsns.boxplot(x=df['income'], ax=axes[1])\naxes[1].set_title('income 박스플롯')\nplt.tight_layout()\nplt.show()","tip":"결측치가 있으면 `dropna()`를 붙여야 에러 없이 그려집니다. `kde=True`는 분포 곡선을 함께 그립니다."},{"id":"C07","part":2,"title":"범주형 변수 분포 그리기","exam":"유형 4 · 데이터 분포 시각화","when":"“범주별 데이터 개수를 막대그래프로 나타내시오”","code":"# 유형 4 · 범주형 변수 분포 그리기\norder = df['region'].value_counts().index\nax = sns.countplot(data=df, x='region', order=order)\nax.set_title('지역별 건수')\nfor p in ax.patches:\n    ax.annotate(f'{int(p.get_height())}',\n                (p.get_x() + p.get_width() / 2, p.get_height()),\n                ha='center', va='bottom', fontsize=9)\nplt.tight_layout()\nplt.show()\n\nprint(df['region'].value_counts(normalize=True).round(3))  # 비율","tip":"`order=`를 빼면 알파벳순으로 정렬됩니다. 건수 많은 순으로 보고 싶다면 위처럼 `value_counts().index`를 넘기세요."},{"id":"C08","part":2,"title":"수치형 변수 간 상관관계","exam":"유형 5 · 변수 간 관계 파악","when":"“상관계수를 구하고 히트맵으로 나타내시오”","code":"# 유형 5 · 수치형 변수 간 상관관계\nnum_cols = df.select_dtypes(include='number').columns\ncorr = df[num_cols].corr(numeric_only=True)\n\nplt.figure(figsize=(8, 6))\nsns.heatmap(corr, annot=True, fmt='.2f', cmap='coolwarm', center=0)\nplt.title('상관계수 히트맵')\nplt.tight_layout()\nplt.show()\n\npairs = corr.where(~np.eye(len(corr), dtype=bool)).unstack()\npairs = pairs.dropna().sort_values(ascending=False)\nprint(pairs.head(6))","tip":"`annot=True`는 숫자를 칸 안에, `fmt='.2f'`는 소수 둘째 자리까지 보여 줍니다. 상관계수가 양수면 같이 커지고, 음수면 반대로 움직입니다."},{"id":"C09","part":2,"title":"두 변수 사이의 관계 파악하기","exam":"유형 5 · 변수 간 관계 파악","when":"“두 수치형 변수의 관계를 산점도로” · “범주별 수치 차이를 박스플롯으로”","code":"# 유형 5 · 두 변수 사이의 관계 파악하기\nfig, axes = plt.subplots(1, 2, figsize=(12, 4))\nsns.scatterplot(data=df, x='age', y='income', hue='target',\n                alpha=0.7, ax=axes[0])\naxes[0].set_title('age와 income의 관계')\nsns.boxplot(data=df, x='region', y='price', ax=axes[1])\naxes[1].set_title('지역별 price')\nplt.tight_layout()\nplt.show()\n\nprint(df.groupby('region')['price'].mean().sort_values(ascending=False))","tip":"`hue=`에 범주형 컬럼을 넣으면 색으로 구분됩니다. 범주가 3개 이상이면 `sns.pairplot(df, hue='target')`으로 한 번에 볼 수도 있습니다."},{"id":"C10","part":2,"title":"그래프 제목·축·저장까지 한 번에","exam":"유형 4~5 · 그래프 출력 (모델링 그래픽 출력에도 재사용)","when":"“그래프를 저장하시오” · “제목과 축 라벨을 지정하시오”","code":"# 유형 4~5 · 그래프 제목·축·저장까지 한 번에\nfig, ax = plt.subplots(figsize=(8, 5))\nsns.barplot(data=df, x='region', y='price', estimator='mean',\n            errorbar=None, ax=ax)\nax.set_title('지역별 평균 price')\nax.set_xlabel('region')\nax.set_ylabel('평균 price')\nplt.tight_layout()\nplt.savefig('plot.png', dpi=150, bbox_inches='tight')  # show 전에 저장\nplt.show()","tip":"저장 파일 이름·dpi·제목은 문제에 준 그대로 쓰세요. `bbox_inches='tight'`는 축 라벨이 잘리지 않게 합니다."},{"id":"C11","part":3,"title":"결측치 확인하고 채우기 / 지우기","exam":"유형 7 · 데이터 결측치 처리","when":"“결측치를 중앙값으로 대체하시오” · “결측치가 있는 행을 삭제하시오”","code":"# 유형 7 · 결측치 확인하고 채우기 / 지우기\nprint(df.isna().sum())              # 컬럼별 결측치 개수\nprint(df.isna().mean().round(3))    # 컬럼별 결측 비율\n\ndf['age'] = df['age'].fillna(df['age'].median())            # 수치형: 중앙값\ndf['income'] = df['income'].fillna(df['income'].mean())     # 평균으로도 가능\ndf['region'] = df['region'].fillna(df['region'].mode()[0])  # 범주형: 최빈값\n\ndf_drop_row = df.dropna(subset=['region']).reset_index(drop=True)\ndf_drop_all = df.dropna().reset_index(drop=True)\nprint(df.isna().sum())","tip":"채울 값은 문제에서 지정합니다 — “중앙값”이면 `median()`, “평균”이면 `mean()`, “최빈값”이면 `mode()[0]`. 행을 삭제했다면 `reset_index(drop=True)`로 인덱스를 정리하세요."},{"id":"C12","part":3,"title":"이상치 확인과 처리 — IQR 기준","exam":"유형 6 · 데이터 이상치 처리","when":"“IQR 기준으로 이상치를 찾아 제거(또는 대체)하시오”","code":"# 유형 6 · IQR 기준으로 이상치 확인하고 처리하기\nQ1 = df['income'].quantile(0.25)\nQ3 = df['income'].quantile(0.75)\nIQR = Q3 - Q1\nlow = Q1 - 1.5 * IQR\nhigh = Q3 + 1.5 * IQR\nprint(f'정상 범위: {low:.1f} ~ {high:.1f}')\n\nmask = (df['income'] \u003c low) | (df['income'] \u003e high)\nprint('이상치 개수:', mask.sum())\n\ndf_removed = df[~mask].copy()                      # 방법 1: 행 제거\ndf['income_clip'] = df['income'].clip(low, high)   # 방법 2: 경계값으로 자르기\nprint(df.shape, df_removed.shape)","tip":"1.5배는 일반적인 기준입니다. 문제가 “Q1−1.5×IQR 미만 또는 Q3+1.5×IQR 초과를 제거”처럼 공식을 주니 그 문장대로 경계를 잡고, 어떤 컬럼인지 꼭 확인하세요."},{"id":"C13","part":3,"title":"불필요한 컬럼 정리하기","exam":"유형 8 · 불필요한 컬럼 정리","when":"“필요 없는 컬럼을 제거하시오” · “컬럼 이름을 바꾸시오”","code":"# 유형 8 · 불필요한 컬럼 정리하기\ndf_clean = df.drop(columns=['id'])                 # 컬럼 제거 (복사본)\ndf_clean = df_clean.drop(columns=['extra'], errors='ignore')  # 없어도 에러 X\ndf_clean = df_clean.rename(columns={'region': '지역'})        # 이름 변경\ndf_clean = df_clean.reset_index(drop=True)         # 인덱스 0부터 다시\nprint(df_clean.columns.tolist())\nprint(df_clean.shape)","tip":"문제가 “df에서 컬럼을 제거하시오”라고 하면 `df = df.drop(columns=[...])`처럼 결과를 다시 `df`에 받으세요. `errors='ignore'`는 없는 컬럼을 지목해도 에러 없이 넘어갑니다."},{"id":"C14","part":3,"title":"라벨 인코딩 — 문자를 숫자로","exam":"유형 9 · 범주형 변수 인코딩","when":"“범주형 변수를 라벨 인코딩하시오” · “문자열 컬럼을 숫자로 변환하시오”","code":"# 유형 9 · 범주형 변수 라벨 인코딩 (문자 → 숫자)\nfrom sklearn.preprocessing import LabelEncoder\n\nle = LabelEncoder()\ndf['region_le'] = le.fit_transform(df['region'])\nprint(le.classes_)                            # 알파벳순 번호\nprint(df[['region', 'region_le']].head())\n\ndf['product_le'] = df['product'].map({'A': 0, 'B': 1, 'C': 2})  # 직접 매핑\nprint(le.inverse_transform(df['region_le'])[:3])  # 숫자 → 문자 되돌리기","tip":"`LabelEncoder`는 문자열을 알파벳순 0, 1, 2…로 바꿉니다. 순서가 있는 값(소·중·대)이면 `map`으로 직접 번호를 정하는 편이 안전합니다."},{"id":"C15","part":3,"title":"원핫 인코딩 — 0/1 더미 컬럼 만들기","exam":"유형 9 · 범주형 변수 인코딩","when":"“범주형 변수를 원핫 인코딩하시오” · “더미 변수를 만드시오”","code":"# 유형 9 · 원핫 인코딩 (범주 → 0/1 더미 컬럼)\ncat_cols = ['region', 'product']\ndf_dum = pd.get_dummies(df, columns=cat_cols, dtype=int)\nprint(df_dum.shape)\nprint(df_dum.columns.tolist())\n\n# sklearn 방식으로 하라는 문제라면\nfrom sklearn.preprocessing import OneHotEncoder\nohe = OneHotEncoder(sparse_output=False, handle_unknown='ignore')\nencoded = ohe.fit_transform(df[cat_cols])\nprint(ohe.get_feature_names_out(cat_cols))\nprint(encoded[:2])","tip":"`pd.get_dummies`는 `region_서울`, `region_경기`처럼 컬럼 이름이 자동으로 생깁니다. 다중공선성을 줄이려면 `drop_first=True`를 추가합니다."},{"id":"C16","part":3,"title":"X/y 분리와 train/test 분할","exam":"유형 10 · Train/Test 데이터셋 분할","when":"“정답 컬럼을 분리하고 학습·평가 데이터로 나누시오”","code":"# 유형 10 · X/y 분리 후 학습·평가 데이터로 나누기\nfrom sklearn.model_selection import train_test_split\n\nX = df_dum.drop(columns=['target', 'price'])  # 정답·다른 타깃은 제외\ny = df_dum['target']                          # 회귀라면 df_dum['price']\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42, stratify=y\n)\nprint(X_train.shape, X_test.shape, y_train.shape, y_test.shape)","tip":"`random_state`를 고정해야 결과가 재현됩니다. 분류에서 클래스 비율이 한쪽으로 쏠렸다면 `stratify=y`를 꼭 넣으세요."},{"id":"C17","part":3,"title":"스케일링 — train으로 fit, test는 transform","exam":"유형 10 · 데이터 스케일링","when":"“StandardScaler(또는 MinMaxScaler)로 스케일링하시오”","code":"# 유형 10 · 스케일링 — train으로 fit, test는 transform만\nfrom sklearn.preprocessing import StandardScaler, MinMaxScaler\n\nscaler = StandardScaler()                    # 평균 0, 표준편차 1\nX_train_s = scaler.fit_transform(X_train)    # 기준을 train에서 학습\nX_test_s = scaler.transform(X_test)          # test는 변환만 (fit 금지)\n\nmm = MinMaxScaler()                          # 0~1 범위로 바꿀 때\nX_train_mm = mm.fit_transform(X_train)\nX_test_mm = mm.transform(X_test)\nprint(X_train_s[:2])","tip":"`StandardScaler`는 수치형 컬럼에만 씁니다. train으로 `fit_transform`, test는 `transform`만 — test로 다시 `fit`하면 데이터 누수입니다."},{"id":"C18","part":4,"title":"분류 모델 학습과 예측","exam":"유형 11 · 머신러닝 모델 학습","when":"“LogisticRegression으로 학습하고 예측하시오” · “RandomForest 분류 모델을 만드시오”","code":"# 유형 11 · 머신러닝 분류 모델 학습과 예측\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\nmodel = LogisticRegression(max_iter=1000, random_state=42)\nmodel.fit(X_train_s, y_train)\ny_pred = model.predict(X_test_s)\ny_proba = model.predict_proba(X_test_s)[:, 1]   # 양성(1) 확률\nprint(y_pred[:10])\n\n# 다른 모델을 함께 만들어 비교하고 싶을 때\nrf = RandomForestClassifier(n_estimators=200, max_depth=5, random_state=42)\nrf.fit(X_train_s, y_train)\ntree = DecisionTreeClassifier(max_depth=4, random_state=42)\ntree.fit(X_train_s, y_train)","tip":"로지스틱 회귀는 스케일링한 데이터(`X_train_s`)에서 잘 동작하고, 트리 계열은 스케일링 없이도 됩니다. `max_iter`를 늘리지 않으면 수렴 경고가 날 수 있습니다."},{"id":"C19","part":4,"title":"회귀 모델 학습과 예측","exam":"유형 11 · 머신러닝 모델 학습","when":"“집값 같은 연속형 값을 예측하는 회귀 모델을 만드시오”","code":"# 유형 11 · 머신러닝 회귀 모델 학습과 예측\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nX = df_dum.drop(columns=['price', 'target'])   # 회귀 정답은 price\ny = df_dum['price']\nX_train_r, X_test_r, y_train_r, y_test_r = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\n\nscaler_r = StandardScaler()\nX_train_r = scaler_r.fit_transform(X_train_r)\nX_test_r = scaler_r.transform(X_test_r)\n\nreg = LinearRegression()\nreg.fit(X_train_r, y_train_r)\ny_pred_r = reg.predict(X_test_r)\n\nrf_r = RandomForestRegressor(n_estimators=200, max_depth=5, random_state=42)\nrf_r.fit(X_train_r, y_train_r)\ny_pred_rf = rf_r.predict(X_test_r)\nprint(y_pred_r[:5])","tip":"회귀 정답 컬럼은 문제에서 지정합니다(`price`는 예시). 회귀에는 `stratify`를 쓰지 않고, 분류 정답(`target`)은 X에서 반드시 뺍니다."},{"id":"C20","part":4,"title":"분류 성능 평가","exam":"유형 12 · 머신러닝 모델 성능 평가","when":"“정확도·정밀도·재현율·F1·ROC-AUC를 구하시오” · “혼동행렬을 출력하시오”","code":"# 유형 12 · 분류 성능 평가 — 문제에서 요구한 지표만 정확히\nfrom sklearn.metrics import (\n    accuracy_score, precision_score, recall_score, f1_score,\n    confusion_matrix, classification_report, roc_auc_score\n)\n\nprint('정확도  accuracy :', accuracy_score(y_test, y_pred))\nprint('정밀도  precision:', precision_score(y_test, y_pred, zero_division=0))\nprint('재현율  recall   :', recall_score(y_test, y_pred, zero_division=0))\nprint('F1               :', f1_score(y_test, y_pred, zero_division=0))\nprint('ROC-AUC          :', roc_auc_score(y_test, y_proba))\nprint(confusion_matrix(y_test, y_pred))\nprint(classification_report(y_test, y_pred, digits=4, zero_division=0))","tip":"문제가 “재현율”이라면 `recall_score`, “정확도”라면 `accuracy_score`입니다. `roc_auc_score`에는 예측값이 아니라 양성 확률(`y_proba`)을 넣습니다."},{"id":"C21","part":4,"title":"회귀 성능 평가","exam":"유형 12 · 머신러닝 모델 성능 평가","when":"“MAE·MSE·RMSE·R²를 구하시오”","code":"# 유형 12 · 회귀 성능 평가 — MAE / MSE / RMSE / R²\nimport numpy as np\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\nmae = mean_absolute_error(y_test_r, y_pred_r)\nmse = mean_squared_error(y_test_r, y_pred_r)\nrmse = np.sqrt(mse)                       # RMSE = 루트(MSE)\nr2 = r2_score(y_test_r, y_pred_r)\nprint(f'MAE  : {mae:.4f}')\nprint(f'MSE  : {mse:.4f}')\nprint(f'RMSE : {rmse:.4f}')\nprint(f'R2   : {r2:.4f}')","tip":"RMSE 전용 함수가 없는 버전도 많으니 `np.sqrt(mean_squared_error(...))`로 계산합니다. R²는 1에 가까울수록 좋습니다."},{"id":"C22","part":4,"title":"여러 모델 비교와 최고 모델 저장","exam":"유형 12 · 모델 성능 평가·개선","when":"“여러 모델 중 성능이 가장 좋은 모델을 고르시오” · “모델을 저장하시오”","code":"# 유형 12 · 여러 모델을 같은 지표로 비교해 최고 모델 고르기\nimport joblib\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\n\ncandidates = {\n    'LogisticRegression': LogisticRegression(max_iter=1000, random_state=42),\n    'RandomForest': RandomForestClassifier(n_estimators=200, random_state=42),\n    'DecisionTree': DecisionTreeClassifier(max_depth=4, random_state=42),\n}\nscores = {}\nfor name, m in candidates.items():\n    m.fit(X_train_s, y_train)\n    scores[name] = accuracy_score(y_test, m.predict(X_test_s))\n\nbest_name = max(scores, key=scores.get)\nbest_model = candidates[best_name].fit(X_train_s, y_train)\nprint(scores)\nprint('best:', best_name)\n\njoblib.dump(best_model, 'best_model.pkl')\nloaded = joblib.load('best_model.pkl')\nprint(accuracy_score(y_test, loaded.predict(X_test_s)))","tip":"평가지표는 하나로 통일해야 비교가 됩니다(분류이면 accuracy, 회귀이면 r2 등). `max(scores, key=scores.get)`은 점수가 가장 높은 모델 이름을 돌려줍니다."},{"id":"C23","part":5,"title":"keras Sequential로 딥러닝 모델 설계하기","exam":"유형 13 · 딥러닝 모델 설계","when":"“Sequential 모델로 층을 구성하시오” · “그림과 같은 구조의 모델을 만드시오”","code":"# 유형 13 · keras Sequential로 딥러닝 모델 설계하기\nfrom tensorflow.keras import Sequential, Input\nfrom tensorflow.keras.layers import Dense, Dropout\n\nmodel = Sequential([\n    Input(shape=(X_train_s.shape[1],)),\n    Dense(64, activation='relu'),\n    Dropout(0.2),\n    Dense(32, activation='relu'),\n    Dropout(0.2),\n    Dense(1, activation='sigmoid'),   # 이진 분류: 1개 + sigmoid\n])\n\nmodel.summary()","tip":"출력층은 문제 유형에 따라 바꿉니다 — 이진 분류 `Dense(1, sigmoid)` · 다중 분류 `Dense(클래스 수, softmax)` · 회귀 `Dense(1)`(활성함수 없음). 층 수·노드 수·`Dropout` 비율은 문제에 준 숫자 그대로 넣습니다."},{"id":"C24","part":5,"title":"compile · EarlyStopping · ModelCheckpoint와 fit","exam":"유형 13 · 딥러닝 모델 학습","when":"“모델을 컴파일하고 학습하시오” · “조기 종료와 체크포인트를 적용하시오”","code":"# 유형 13 · compile → EarlyStopping·checkpoint와 함께 fit\nfrom tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint\n\nmodel.compile(\n    optimizer='adam',\n    loss='binary_crossentropy',   # 이진 분류\n    metrics=['accuracy'],\n)\n\nearly_stop = EarlyStopping(\n    monitor='val_loss', patience=5, restore_best_weights=True\n)\ncheckpoint = ModelCheckpoint(\n    'best_dl_model.keras', monitor='val_loss', save_best_only=True\n)\n\nhistory = model.fit(\n    X_train_s, y_train,\n    epochs=100,\n    batch_size=32,\n    validation_split=0.2,\n    callbacks=[early_stop, checkpoint],\n    verbose=1,\n)","tip":"`loss`와 `metrics`는 출력층 조합에 맞춰 바꿉니다(부록 A). `epochs`·`batch_size`·`patience`는 문제에 나온 숫자를 그대로 넣습니다."},{"id":"C25","part":5,"title":"딥러닝 평가·예측·학습 곡선·저장 모델 불러오기","exam":"유형 14 · 딥러닝 모델 평가·관리","when":"“학습한 모델을 평가하고 예측하시오” · “학습 곡선을 그리시오” · “저장한 모델을 불러오시오”","code":"# 유형 14 · evaluate·predict·학습 곡선·저장 모델 불러오기\nfrom tensorflow.keras.models import load_model\n\nloss, acc = model.evaluate(X_test_s, y_test, verbose=0)\nprint(f'loss: {loss:.4f} / accuracy: {acc:.4f}')\n\ny_pred_dl = (model.predict(X_test_s) \u003e 0.5).astype(int).ravel()\nprint(y_pred_dl[:10])\n\n# 학습 곡선\nplt.figure(figsize=(10, 4))\nplt.subplot(1, 2, 1)\nplt.plot(history.history['loss'], label='train loss')\nplt.plot(history.history['val_loss'], label='val loss')\nplt.legend(); plt.title('Loss')\nplt.subplot(1, 2, 2)\nplt.plot(history.history['accuracy'], label='train acc')\nplt.plot(history.history['val_accuracy'], label='val acc')\nplt.legend(); plt.title('Accuracy')\nplt.tight_layout()\nplt.show()\n\nbest_dl = load_model('best_dl_model.keras')\ny_new = (best_dl.predict(X_test_s[:10]) \u003e 0.5).astype(int).ravel()\nprint(y_new)","tip":"다중 분류라면 `model.predict(X_test_s).argmax(axis=1)`, 회귀라면 예측값을 그대로 씁니다. 학습이 잘 됐는지는 `loss`가 줄어드는지, `val_loss`와 벌어지지 않는지로 봅니다."}];
+var PARTS = [{"num":1,"title":"데이터 준비","types":"1~3","desc":"라이브러리를 불러오고, CSV·Excel을 읽어 구조를 확인한 뒤, 필요하면 두 표를 합칩니다. 이 파트의 코드를 첫 2~3개 셀에 그대로 붙여넣고 시작하세요.","short":"준비","count":5},{"num":2,"title":"데이터 분석 및 시각화","types":"4~5","desc":"분포를 그리고(`hist`·`boxplot`·`countplot`), 변수 사이의 관계를 봅니다(`scatter`·`heatmap`·`groupby`). 그래프 문제는 제목·축 라벨·저장까지 한 번에 처리합니다.","short":"분석","count":5},{"num":3,"title":"데이터 전처리","types":"6~10","desc":"이상치 → 결측치 → 불필요한 컬럼 → 인코딩 → 분할·스케일링 순서가 시험의 기본 흐름입니다. 25장 중 7장으로 가장 비중이 큽니다.","short":"전처리","count":7},{"num":4,"title":"머신러닝 모델 개발","types":"11~12","desc":"분류든 회귀든 “모델 생성 → `fit` → `predict` → 지표 평가” 네 줄이 뼈대입니다. 여러 모델을 만들면 같은 지표로 비교해 가장 좋은 모델을 고릅니다.","short":"머신러닝","count":5},{"num":5,"title":"딥러닝 모델 개발","types":"13~14","desc":"`tensorflow.keras`의 `Sequential`로 층을 쌓고, `compile` → `EarlyStopping`과 함께 `fit` → `evaluate`·`predict`·학습 곡선 순서입니다. 출력층과 손실함수 조합은 부록 A의 표로 정리했습니다.","short":"딥러닝","count":3}];
+var MISTAKES = [{"n":1,"point":"채점 변수명을 놓치고 내 마음대로 저장","fix":"문제에 “`정답01`에 저장”처럼 변수명이 나오면 이름을 그대로 복사합니다. `result`·`answer`로 저장하면 그 문항은 0점입니다."},{"n":2,"point":"앞 문항의 답을 덮어씀","fix":"같은 변수명(`df`, `X_train`)을 다시 쓸 때는 셀 번호를 확인합니다. 답안 변수(`정답01` 등)는 다른 이름으로 다시 쓰지 않습니다."},{"n":3,"point":"test 데이터로 스케일러를 다시 fit","fix":"`fit_transform`은 train에만, test는 `transform`만. test로 다시 `fit`하면 기준이 달라져 데이터 누수가 됩니다."},{"n":4,"point":"전처리 기준을 전체 데이터로 계산","fix":"결측치 대체값·스케일링 기준은 train에서만 뽑습니다. 시험 문제 순서를 그대로 따르면 보통 이 순서가 됩니다."},{"n":5,"point":"문자열 컬럼을 남긴 채 모델에 투입","fix":"인코딩 후 `X.dtypes`로 전부 숫자인지 확인합니다. `could not convert string to float` 에러가 나면 범주형 컬럼이 남은 것입니다."},{"n":6,"point":"결측치를 확인하지 않고 모델에 넣음","fix":"모델링 전에 `df.isna().sum()`을 먼저 출력합니다. 대부분의 sklearn 모델은 NaN에서 멈춥니다."},{"n":7,"point":"문제가 요구한 지표와 다른 지표 사용","fix":"“RMSE”인데 MSE를 쓰거나 “재현율”인데 accuracy를 쓰면 감점입니다. RMSE는 `np.sqrt(mse)`로 계산합니다."},{"n":8,"point":"딥러닝 출력층·손실함수 조합 오류","fix":"이진분류 `Dense(1, sigmoid)`+`binary_crossentropy`, 다중분류 `Dense(n, softmax)`+`sparse_categorical_crossentropy`, 회귀 `Dense(1)`+`mse`. 부록 A 표 그대로."},{"n":9,"point":"그래프 제목·축 라벨·저장 누락","fix":"문제에 준 제목·라벨·`figsize`를 그대로 넣고, `plt.show()` 전에 `plt.savefig('파일명.png')`로 저장합니다."},{"n":10,"point":"시간 관리 실패·셀 미실행","fix":"한 문항에 5분 이상 막히면 표시만 해 두고 다음으로 넘어갑니다. 마지막 5분은 Run All로 셀 순서와 에러를 점검합니다."}];
+var APPENDIX = [{"title":"A · 딥러닝 출력층·손실함수 선택표","header":["문제 유형","마지막 Dense","loss","metrics","예측값 변환"],"rows":[["이진 분류 (0/1)","`Dense(1, activation='sigmoid')`","`binary_crossentropy`","`accuracy`","`(predict \u003e 0.5).astype(int)`"],["다중 분류 (정수 라벨)","`Dense(클래스 수, activation='softmax')`","`sparse_categorical_crossentropy`","`accuracy`","`predict.argmax(axis=1)`"],["다중 분류 (원핫 라벨)","`Dense(클래스 수, activation='softmax')`","`categorical_crossentropy`","`accuracy`","`predict.argmax(axis=1)`"],["회귀 (연속값)","`Dense(1)` — 활성함수 없음","`mse`","`mae`","`predict` 값 그대로"]]},{"title":"B · 자주 쓰는 모델·전처리·평가 이름 (모두 `sklearn.` 아래)","header":["목적","클래스·함수 (import 경로)","평가·용도"],"rows":[["분류 · 로지스틱 회귀","`linear_model.LogisticRegression`","`accuracy_score` · `precision_score` · `recall_score` · `f1_score` · `roc_auc_score`"],["분류 · 결정트리","`tree.DecisionTreeClassifier`","`confusion_matrix` · `classification_report`"],["분류 · 랜덤포레스트","`ensemble.RandomForestClassifier`","위와 동일"],["회귀 · 선형 회귀","`linear_model.LinearRegression`","`mean_absolute_error` · `mean_squared_error` · `r2_score`"],["회귀 · 랜덤포레스트","`ensemble.RandomForestRegressor`","위와 동일"],["스케일링","`preprocessing.StandardScaler` · `MinMaxScaler`","train `fit_transform` → test `transform`"],["인코딩","`preprocessing.LabelEncoder` · `OneHotEncoder`","`pd.get_dummies`도 가능"],["분할","`model_selection.train_test_split`","`test_size` · `random_state` · `stratify`"]]},{"title":"C · 자주 쓰는 시각화 함수 한 줄 요약","header":["목적","코드","언제 쓰나"],"rows":[["수치형 분포","`sns.histplot(df['컬럼'], bins=30, kde=True)`","히스토그램·분포 곡선"],["이상치·사분위","`sns.boxplot(x=df['컬럼'])`","박스플롯으로 이상치 확인"],["범주형 빈도","`sns.countplot(data=df, x='컬럼')`","범주별 개수 막대그래프"],["두 수치의 관계","`sns.scatterplot(data=df, x='A', y='B', hue='target')`","산점도·그룹 색 구분"],["상관관계","`sns.heatmap(df.corr(numeric_only=True), annot=True, fmt='.2f')`","상관계수 히트맵"],["그래프 저장","`plt.savefig('plot.png', dpi=150, bbox_inches='tight')`","`plt.show()` 전에 저장"]]}];
+var SCHEDULE = [["D-7","시험 구조·응시 환경 확인, 데이터 불러오기","공식 출제요강 다시 확인 · C01 · C02 · C03"],["D-6","탐색적 데이터 분석 — 구조·집계","C04 · C05 · C06 · C07"],["D-5","시각화와 변수 사이 관계","C08 · C09 · C10"],["D-4","전처리 ① 이상치·결측치·컬럼 정리","C11 · C12 · C13"],["D-3","전처리 ② 인코딩·분할·스케일링","C14 · C15 · C16 · C17"],["D-2","머신러닝 분류·회귀·평가·모델 비교","C18 · C19 · C20 · C21 · C22"],["D-1","딥러닝 설계·학습·평가, 부록 표 외우기","C23 · C24 · C25 · 부록 A"],["시험 당일","90분 시간 배분으로 실전 리허설 1회","시험 흐름 체크리스트 · C01~C25 훑기"]];
+var EXAMFACTS = [["자격명","AICE Associate — AI Certificate for Everyone, Associate 등급"],["자격 성격","과학기술정보통신부 공인 민간자격 (공인번호 제2024-02호, 2024년 공인)"],["평가 방식","파이썬 실기 100% (필기 없음) · Jupyter Notebook 환경"],["문항 / 시간","14문항 / 90분"],["합격 기준","100점 만점 중 80점 이상"],["출제 데이터","정형(Tabular) 데이터 — 한 데이터셋을 단계별로 가공·모델링"],["응시 방식","온라인 감독(웹캠 필요) 또는 오프라인 시험장 — 회차별 선택"],["참고 자료","제한적 오픈북: 공식 제공 참고자료만. 생성형 AI·메신저 등은 금지(회차별 응시 안내 확인)"],["자격 유효기간","3년"],["응시료","80,000원 (VAT 포함)"]];
+var EXAMAREAS = {"header":["출제 분야","문항 수","배점","공개된 출제 범위"],"rows":[["데이터 분석","5~6문항","30점","필요 라이브러리 준비, 데이터 구성·특성 파악, 데이터 품질 점검, 분포·관계 시각화"],["데이터 전처리","4~5문항","30점","결측치·이상치 처리, 불필요한 컬럼 정리, 스케일링, 라벨·원핫 인코딩, Train/Test 분할"],["AI 모델링","4~5문항","40점","머신러닝·딥러닝 모델 학습, 성능 평가 및 시뮬레이션, 성능 개선 및 그래픽 출력"]]};
+var FLOW = [["① 데이터 준비 (10분)","유형 1~3"],["② 데이터 분석·시각화 (10~15분)","유형 4~5"],["③ 데이터 전처리 (25~30분)","유형 6~10"],["④ 머신러닝 모델 개발 (15~20분)","유형 11~12"],["⑤ 딥러닝 모델 개발 (15~20분)","유형 13~14"]];
+var DIAG = [{"id":"Q01","card":"C11","part":3,"topic":"결측치","q":"수치형 컬럼 `age`의 결측치를 **중앙값**으로 채우는 코드는?","opts":["`df['age'].fillna(df['age'].mean())`","`df['age'].fillna(df['age'].median())`","`df['age'].fillna(0)`","`df['age'].dropna()`"],"a":1,"why":"중앙값은 `median()`, 평균은 `mean()`, 최빈값은 `mode()[0]`이에요. 문제에서 지정한 값으로 채우는 것이 핵심입니다."},{"id":"Q02","card":"C12","part":3,"topic":"이상치 IQR","q":"IQR 기준으로 이상치의 정상 범위를 바르게 구한 것은? (`Q1`=25% 분위수, `Q3`=75% 분위수)","opts":["`Q1 - 1.5 * IQR` ~ `Q3 + 1.5 * IQR`","`Q1 - 3 * IQR` ~ `Q3 + 3 * IQR`","`mean ± 1.5 * std`","`min` ~ `max`"],"a":0,"why":"`IQR = Q3 - Q1`이고 경계는 `Q1 - 1.5 * IQR`, `Q3 + 1.5 * IQR`이에요. 문제가 공식을 주면 그 문장 그대로 경계를 잡습니다."},{"id":"Q03","card":"C15","part":3,"topic":"원핫 인코딩","q":"“범주형 컬럼 `region`을 **0/1 더미 컬럼**으로 바꾸시오”에 맞는 코드는?","opts":["`LabelEncoder().fit_transform(df['region'])`","`pd.get_dummies(df, columns=['region'])`","`StandardScaler().fit_transform(df[['region']])`","`df['region'].astype(int)`"],"a":1,"why":"0/1 더미 컬럼은 원핫 인코딩 — `pd.get_dummies` 또는 `OneHotEncoder`예요. `LabelEncoder`는 문자 범주를 0, 1, 2… 정수 하나로 바꿉니다."},{"id":"Q04","card":"C17","part":3,"topic":"스케일링","q":"스케일링에서 올바른 순서는?","opts":["train·test 모두 `sc.fit_transform(...)`","train은 `sc.fit_transform(...)`, test는 `sc.transform(...)`","test로 먼저 `fit`한 뒤 train을 `transform`","전체 데이터로 `fit`한 뒤 train/test로 나누기"],"a":1,"why":"`fit`은 train에만, test에는 `transform`만! test로 다시 `fit`하면 기준이 달라져 데이터 누수가 됩니다."},{"id":"Q05","card":"C21","part":4,"topic":"회귀 평가","q":"회귀 모델에서 **RMSE**를 구하는 코드는?","opts":["`mean_absolute_error(y_test, y_pred)`","`mean_squared_error(y_test, y_pred)`","`np.sqrt(mean_squared_error(y_test, y_pred))`","`r2_score(y_test, y_pred)`"],"a":2,"why":"RMSE = √(MSE)예요. 문제가 요구한 지표와 다른 지표를 쓰면 감점입니다 — RMSE는 `np.sqrt(mse)`."},{"id":"Q06","card":"C23","part":5,"topic":"딥러닝 출력층","q":"**이진 분류(0/1)** 딥러닝의 마지막 출력층과 loss 조합으로 맞는 것은?","opts":["`Dense(1, activation='sigmoid')` + `binary_crossentropy`","`Dense(2, activation='softmax')` + `mse`","`Dense(1)` + `sparse_categorical_crossentropy`","`Dense(클래스 수, activation='softmax')` + `binary_crossentropy`"],"a":0,"why":"이진 분류 `Dense(1, sigmoid)` + `binary_crossentropy` · 다중 분류 `Dense(클래스 수, softmax)` + `sparse_categorical_crossentropy` · 회귀 `Dense(1)` + `mse`."},{"id":"Q07","card":"C10","part":2,"topic":"그래프 저장","q":"그래프를 그림 파일로 저장하는 올바른 순서는?","opts":["`plt.show()` 다음 줄에 `plt.savefig('plot.png')`","`plt.show()` 전에 `plt.savefig('plot.png', dpi=150, bbox_inches='tight')`","`plt.close()` 다음에 `plt.savefig('plot.png')`","저장은 자동이라 따로 쓰지 않는다"],"a":1,"why":"`plt.show()` 다음에 저장하면 빈 파일이 됩니다. 저장 파일 이름·dpi·제목은 문제에 준 그대로, `plt.savefig`는 `plt.show()` 전에!"},{"id":"Q08","card":"C03","part":1,"topic":"데이터 품질 점검","q":"“데이터의 결측치를 확인하시오” — 모델링 전에 **가장 먼저** 실행할 코드는?","opts":["`df.isna().sum()`","`df.dropna()`","`model.fit(X_train, y_train)`","`plt.hist(df['age'])`"],"a":0,"why":"모델링 전에 `df.isna().sum()`으로 컬럼별 결측치 개수를 먼저 확인합니다. 대부분의 sklearn 모델은 NaN에서 멈춥니다."}];
+var MOCK = [{"id":"M01","card":"C02","part":1,"topic":"파일 저장","q":"결과 CSV를 저장할 때 **불필요한 인덱스 열**이 붙지 않게 하는 옵션은?","opts":["`df.to_csv('result.csv', index=False)`","`df.to_csv('result.csv', header=False)`","`df.to_csv('result.csv', encoding='utf-8-sig')`","`df.to_csv('result.csv', sep=',')`"],"a":0,"why":"`index=False`를 빼면 저장 결과에 불필요한 인덱스 열이 하나 더 붙습니다. `utf-8-sig`는 엑셀에서 한글이 깨지지 않게 합니다."},{"id":"M02","card":"C02","part":1,"topic":"데이터 불러오기","q":"CSV를 `utf-8`로 읽었더니 한글이 깨질 때 다시 시도할 encoding 값은?","opts":["`encoding='ascii'`","`encoding='cp949'`","`encoding='utf-16'`","`encoding='latin-1'`"],"a":1,"why":"한글 CSV가 깨지면 `encoding='cp949'`로 다시 읽어 봅니다. 엑셀 파일은 `pd.read_excel('data.xlsx')`."},{"id":"M03","card":"C03","part":1,"topic":"데이터 품질 점검","q":"**컬럼별 결측치 개수**를 한 번에 출력하는 코드는?","opts":["`df.isna().sum()`","`df.dropna().sum()`","`df.duplicated().sum()`","`df.describe().sum()`"],"a":0,"why":"`df.isna().sum()`이 컬럼별 결측치 개수, `df.isna().mean()`은 결측 비율입니다. 모델링 전에 먼저 확인하세요."},{"id":"M04","card":"C04","part":1,"topic":"데이터 통합","q":"두 표를 공통 키 `id`로 **가로로** 합치는 함수는?","opts":["`pd.concat([df1, df2], axis=0)`","`pd.merge(df1, df2, on='id', how='left')`","`pd.crosstab(df1['id'], df2['id'])`","`df1.sort_values('id')`"],"a":1,"why":"공통 키로 가로 연결은 `pd.merge(..., on='id', how=...)`. 위아래(세로) 결합은 `pd.concat([df1, df2], axis=0, ignore_index=True)`."},{"id":"M05","card":"C04","part":1,"topic":"데이터 통합","q":"`how=` 값 중 **양쪽에 모두 있는 것만** 남기는 것은?","opts":["`left`","`inner`","`outer`","`right`"],"a":1,"why":"“왼쪽 데이터 모두”는 `left`, “양쪽에 모두 있는 것만”은 `inner`, “전부”는 `outer`입니다."},{"id":"M06","card":"C05","part":1,"topic":"그룹 집계","q":"**지역별 평균 income**을 구하는 코드는?","opts":["`df.groupby('region')['income'].mean()`","`df.groupby('income')['region'].mean()`","`df['region'].value_counts()`","`df['income'].describe()`"],"a":0,"why":"`groupby('기준컬럼')['집계컬럼'].mean()` 순서입니다. 여러 통계는 `.agg(['count', 'mean', 'median', 'max'])`."},{"id":"M07","card":"C06","part":2,"topic":"분포 시각화","q":"수치형 컬럼의 분포를 **히스토그램 + 분포 곡선**으로 그리는 코드는?","opts":["`sns.countplot(data=df, x='income')`","`sns.histplot(df['income'], bins=30, kde=True)`","`sns.boxplot(x=df['income'])`","`sns.heatmap(df.corr(numeric_only=True))`"],"a":1,"why":"`histplot`에 `kde=True`를 주면 분포 곡선이 함께 그려집니다. `countplot`은 범주형 빈도, `boxplot`은 사분위·이상치 확인용이에요."},{"id":"M08","card":"C07","part":2,"topic":"분포 시각화","q":"`countplot`에서 **건수가 많은 순**으로 정렬하려면 `order=`에 무엇을 넘기나?","opts":["`df['region'].value_counts().index`","`df['region'].unique()`","`df.columns`","`df['region'].isna().sum()`"],"a":0,"why":"`order=`를 빼면 알파벳순으로 정렬됩니다. 건수 많은 순은 `value_counts().index`를 넘깁니다."},{"id":"M09","card":"C08","part":2,"topic":"상관관계","q":"상관계수 히트맵에서 **칸 안에 숫자를 표시**하는 옵션은?","opts":["`annot=True`","`fmt='.2f'`","`cmap='coolwarm'`","`center=0`"],"a":0,"why":"`annot=True`가 숫자 표시, `fmt='.2f'`는 소수 둘째 자리 형식입니다. 상관계수가 양수면 같이 커지고 음수면 반대로 움직여요."},{"id":"M10","card":"C09","part":2,"topic":"변수 간 관계","q":"산점도에서 `target` 값으로 **점 색을 구분**하는 옵션은?","opts":["`hue='target'`","`order='target'`","`annot=True`","`kde=True`"],"a":0,"why":"`sns.scatterplot(data=df, x='age', y='income', hue='target')`처럼 `hue=`에 범주형 컬럼을 넣으면 색으로 구분됩니다."},{"id":"M11","card":"C10","part":2,"topic":"그래프 저장","q":"그래프를 그림 파일로 저장하는 올바른 방법은?","opts":["`plt.show()` 다음 줄에 `plt.savefig('plot.png')`","`plt.show()` 전에 `plt.savefig('plot.png', dpi=150, bbox_inches='tight')`","`plt.close()` 뒤에 `plt.savefig('plot.png')`","`plt.tight_layout('plot.png')`"],"a":1,"why":"`plt.show()` 다음에 저장하면 빈 파일이 됩니다. 저장 파일 이름·dpi·제목은 문제에 준 그대로 쓰고 `bbox_inches='tight'`로 라벨이 잘리지 않게 합니다."},{"id":"M12","card":"C11","part":3,"topic":"결측치","q":"범주형 컬럼 `region`의 결측치를 **최빈값**으로 채우는 코드는?","opts":["`df['region'].fillna(df['region'].mean())`","`df['region'].fillna(df['region'].median())`","`df['region'].fillna(df['region'].mode()[0])`","`df['region'].fillna(df['region'].max())`"],"a":2,"why":"범주형은 최빈값 `mode()[0]`입니다. 수치형은 문제에서 지정한 중앙값(`median()`) 또는 평균(`mean()`)으로 채워요."},{"id":"M13","card":"C12","part":3,"topic":"이상치 IQR","q":"IQR을 바르게 계산한 식은? (`Q1`=25% 분위수, `Q3`=75% 분위수)","opts":["`IQR = Q3 - Q1`","`IQR = Q1 - Q3`","`IQR = Q3 - df['income'].mean()`","`IQR = Q3 + Q1`"],"a":0,"why":"`IQR = Q3 - Q1`이고 경계는 `Q1 - 1.5 * IQR`, `Q3 + 1.5 * IQR`입니다. `quantile(0.25)`·`quantile(0.75)`로 구해요."},{"id":"M14","card":"C12","part":3,"topic":"이상치 IQR","q":"`mask`가 이상치 위치(True)일 때, **이상치 행을 제거**하는 코드는?","opts":["`df[mask].copy()`","`df[~mask].copy()`","`df.clip(low, high)`","`df.reset_index(drop=True)`"],"a":1,"why":"`~mask`로 정상 행만 남깁니다. `df['x'].clip(low, high)`는 행을 지우지 않고 경계값으로 자르는 대체 방법입니다."},{"id":"M15","card":"C13","part":3,"topic":"컬럼 정리","q":"컬럼 이름 `region`을 `지역`으로 바꾸는 코드는?","opts":["`df.rename(columns={'region': '지역'})`","`df.drop(columns=['region'])`","`df.columns = '지역'`","`df.reset_index(columns='region')`"],"a":0,"why":"이름 변경은 `rename(columns={원래: 새이름})`, 제거는 `drop(columns=[...])`입니다."},{"id":"M16","card":"C14","part":3,"topic":"라벨 인코딩","q":"`LabelEncoder`로 `region`을 숫자 라벨로 바꾸는 코드는?","opts":["`le = LabelEncoder(); df['region_le'] = le.fit_transform(df['region'])`","`df['region_le'] = le.transform(df['region'])`  (fit 없이)","`df['region_le'] = pd.get_dummies(df['region'])`","`df['region_le'] = df['region'].astype(str)`"],"a":0,"why":"`LabelEncoder`는 `fit_transform`으로 알파벳순 0, 1, 2… 번호를 붙입니다. 0/1 더미 컬럼은 `pd.get_dummies` 또는 `OneHotEncoder`."},{"id":"M17","card":"C15","part":3,"topic":"원핫 인코딩","q":"`pd.get_dummies(df, columns=['region'], drop_first=True)`의 `drop_first=True` 목적은?","opts":["결측치가 있는 첫 행을 삭제한다","첫 번째 범주 컬럼을 빼서 다중공선성을 줄인다","가장 빈도가 낮은 범주를 삭제한다","컬럼 이름을 알파벳순으로 정렬한다"],"a":1,"why":"첫 더미 컬럼을 빼서 기준 범주로 삼아 다중공선성을 줄입니다. `pd.get_dummies`는 `region_서울`처럼 컬럼 이름이 자동으로 생겨요."},{"id":"M18","card":"C16","part":3,"topic":"train/test 분할","q":"`train_test_split`에서 분류 **클래스 비율을 train/test에도 유지**하는 옵션은?","opts":["`random_state=42`","`stratify=y`","`test_size=0.2`","`shuffle=True`"],"a":1,"why":"클래스 비율이 한쪽으로 쏠렸을 때 `stratify=y`를 넣습니다. `random_state`는 재현용이고, 회귀에는 stratify를 쓰지 않아요."},{"id":"M19","card":"C17","part":3,"topic":"스케일링","q":"`StandardScaler`를 올바르게 쓴 것은?","opts":["train·test 모두 `fit_transform`","train은 `fit_transform`, test는 `transform`","train은 `transform`, test는 `fit_transform`","전체 데이터로 먼저 `fit`한 뒤 train/test로 나누기"],"a":1,"why":"`fit`은 train에만. test로 다시 `fit`하면 기준이 달라져 데이터 누수가 됩니다."},{"id":"M20","card":"C17","part":3,"topic":"스케일링","q":"`StandardScaler`가 변환한 데이터의 특징은?","opts":["최솟값 0 · 최댓값 1","평균 0 · 표준편차 1","중앙값 0 · 사분위범위 1","모든 값이 0~100"],"a":1,"why":"`StandardScaler`는 평균 0, 표준편차 1로 바꿉니다. 0~1 범위로 바꾸는 것은 `MinMaxScaler`예요."},{"id":"M21","card":"C18","part":4,"topic":"분류 모델","q":"로지스틱 회귀에서 **양성(1) 확률**을 얻는 코드는?","opts":["`model.predict(X_test_s)`","`model.predict_proba(X_test_s)[:, 1]`","`model.score(X_test_s, y_test)`","`model.coef_[0]`"],"a":1,"why":"`predict`는 0/1 클래스, `predict_proba[:, 1]`은 양성 확률입니다. ROC-AUC에는 예측값이 아니라 이 확률을 넣어요."},{"id":"M22","card":"C20","part":4,"topic":"분류 평가","q":"문제가 **재현율(recall)**을 요구할 때 쓰는 함수는?","opts":["`accuracy_score(y_test, y_pred)`","`precision_score(y_test, y_pred)`","`recall_score(y_test, y_pred)`","`f1_score(y_test, y_pred)`"],"a":2,"why":"문제가 요구한 지표 이름 그대로 — 재현율 `recall_score`, 정밀도 `precision_score`, 정확도 `accuracy_score`, F1 `f1_score`."},{"id":"M23","card":"C20","part":4,"topic":"분류 평가","q":"`roc_auc_score(y_test, ?)`의 두 번째 인자로 알맞은 것은?","opts":["0/1 예측값 `y_pred`","양성(1) 확률 `y_proba`","`y_test` 그대로","`confusion_matrix(y_test, y_pred)`"],"a":1,"why":"`roc_auc_score`에는 예측값이 아니라 양성 확률(`predict_proba[:, 1]`)을 넣습니다."},{"id":"M24","card":"C21","part":4,"topic":"회귀 평가","q":"회귀 평가지표 **R²**에 대한 설명으로 맞는 것은?","opts":["0에 가까울수록 좋다","1에 가까울수록 좋다","항상 음수다","단위는 y와 같다"],"a":1,"why":"R²는 1에 가까울수록 좋습니다. MAE·RMSE는 작을수록 좋고, RMSE = `np.sqrt(mean_squared_error(...))`."},{"id":"M25","card":"C22","part":4,"topic":"모델 저장","q":"학습한 모델을 파일로 **저장**하는 코드는?","opts":["`joblib.dump(best_model, 'best_model.pkl')`","`joblib.load('best_model.pkl')`","`best_model.to_csv('best_model.pkl')`","`plt.savefig('best_model.pkl')`"],"a":0,"why":"저장은 `joblib.dump`, 불러오기는 `joblib.load`입니다. 여러 모델은 같은 지표로 비교해 `max(scores, key=scores.get)`으로 고릅니다."},{"id":"M26","card":"C23","part":5,"topic":"딥러닝 출력층","q":"**다중 분류(정수 라벨)**의 마지막 출력층으로 맞는 것은?","opts":["`Dense(1, activation='sigmoid')`","`Dense(클래스 수, activation='softmax')`","`Dense(1)` — 활성함수 없음","`Dense(1, activation='softmax')`"],"a":1,"why":"다중 분류는 클래스 수만큼 노드 + `softmax`. 이진 분류는 `Dense(1, sigmoid)`, 회귀는 `Dense(1)`(활성함수 없음)입니다."},{"id":"M27","card":"C24","part":5,"topic":"딥러닝 학습","q":"`EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)`에서 `patience=5`의 뜻은?","opts":["학습을 총 5 epoch만 한다","개선이 5 epoch 동안 없으면 멈춘다","5 epoch마다 체크포인트를 저장한다","학습률을 5배로 줄인다"],"a":1,"why":"`patience`는 개선을 기다려 주는 epoch 수입니다. `restore_best_weights=True`는 가장 좋았던 가중치로 되돌립니다."},{"id":"M28","card":"C24","part":5,"topic":"딥러닝 학습","q":"`ModelCheckpoint('best_dl_model.keras', monitor='val_loss', save_best_only=True)`의 동작은?","opts":["매 epoch마다 덮어쓴다","`val_loss`가 가장 좋아질 때만 저장한다","학습이 끝난 뒤 한 번만 저장한다","정확도가 가장 나쁠 때 저장한다"],"a":1,"why":"`save_best_only=True`는 `monitor` 지표가 가장 좋을 때만 저장합니다. `epochs`·`batch_size`·`patience`는 문제에 나온 숫자를 그대로 넣어요."},{"id":"M29","card":"C25","part":5,"topic":"딥러닝 평가","q":"이진 분류 딥러닝 `model.predict(X_test_s)` 결과(확률)를 **0/1**로 바꾸는 코드는?","opts":["`model.predict(X_test_s)` 그대로","`(model.predict(X_test_s) \u003e 0.5).astype(int).ravel()`","`model.predict(X_test_s).argmax(axis=1)`","`np.sqrt(model.predict(X_test_s))`"],"a":1,"why":"이진 분류는 0.5 초과를 1로 바꿉니다. 다중 분류는 `.argmax(axis=1)`, 회귀는 predict 값을 그대로 씁니다."},{"id":"M30","card":"C01","part":1,"topic":"라이브러리 준비","q":"**경고 문구를 숨기는** 라이브러리 설정 코드는?","opts":["`warnings.filterwarnings('ignore')`","`pd.set_option('display.max_columns', None)`","`plt.rcParams['axes.unicode_minus'] = False`","`np.random.seed(42)`"],"a":0,"why":"`warnings.filterwarnings('ignore')`가 경고 숨기기입니다. 나머지는 컬럼 전부 보기 · 마이너스 기호 깨짐 방지 · 시드 고정이에요."}];
+var CHEAT = [{"group":"결측치","emoji":"🕳️","items":[{"k":"결측 확인","code":"df.isna().sum()","note":"컬럼별 결측치 개수 · df.isna().mean()은 결측 비율"},{"k":"수치형 채우기","code":"df['age'] = df['age'].fillna(df['age'].median())","note":"중앙값 · 평균은 mean() · 문제가 지정한 값으로"},{"k":"범주형 채우기","code":"df['region'] = df['region'].fillna(df['region'].mode()[0])","note":"최빈값(mode()[0])"},{"k":"행 삭제","code":"df = df.dropna(subset=['region']).reset_index(drop=True)","note":"subset 컬럼만 기준 · 인덱스 정리"}]},{"group":"이상치 · IQR","emoji":"📏","items":[{"k":"경계 구하기","code":"Q1 = df['income'].quantile(0.25); Q3 = df['income'].quantile(0.75); IQR = Q3 - Q1","note":"경계 = Q1 − 1.5×IQR ~ Q3 + 1.5×IQR"},{"k":"제거 / 대체","code":"df = df[~mask].copy()   ·   df['x'] = df['x'].clip(low, high)","note":"행 제거 · 경계값으로 자르기(대체)"}]},{"group":"인코딩","emoji":"🔤","items":[{"k":"라벨 인코딩","code":"le = LabelEncoder(); df['region_le'] = le.fit_transform(df['region'])","note":"문자 범주 → 0, 1, 2… 알파벳순 번호"},{"k":"원핫 인코딩","code":"df = pd.get_dummies(df, columns=['region'], drop_first=True)","note":"0/1 더미 컬럼 · drop_first로 다중공선성 줄이기"},{"k":"sklearn 원핫","code":"OneHotEncoder(sparse_output=False, handle_unknown='ignore').fit_transform(df[cat_cols])","note":"get_feature_names_out(cat_cols)로 컬럼 이름 확인"}]},{"group":"분할 · 스케일링","emoji":"✂️","items":[{"k":"X / y 분리","code":"X = df_dum.drop(columns=['target', 'price']); y = df_dum['target']","note":"정답 컬럼은 X에서 제외 · 회귀면 y = df_dum['price']"},{"k":"train / test 분할","code":"train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)","note":"분류는 stratify=y · random_state 고정"},{"k":"스케일링","code":"sc = StandardScaler(); X_train_s = sc.fit_transform(X_train); X_test_s = sc.transform(X_test)","note":"fit은 train만! test는 transform만"}]},{"group":"모델 · 평가","emoji":"🤖","items":[{"k":"분류 모델","code":"LogisticRegression(max_iter=1000) · RandomForestClassifier · DecisionTreeClassifier","note":"fit(X_train_s, y_train) → predict(X_test_s)"},{"k":"분류 평가","code":"accuracy_score · precision_score · recall_score · f1_score · confusion_matrix","note":"문제가 요구한 지표 이름 그대로 · ROC-AUC에는 y_proba"},{"k":"회귀 모델","code":"LinearRegression() · RandomForestRegressor()","note":"y = df_dum['price'] · 회귀에는 stratify 금지"},{"k":"회귀 평가","code":"MAE = mean_absolute_error(...) · MSE = mean_squared_error(...) · RMSE = np.sqrt(mse) · R² = r2_score(...)","note":"작을수록 좋은 MAE·RMSE, 1에 가까울수록 좋은 R²"}]},{"group":"딥러닝","emoji":"🧠","items":[{"k":"출력층 · 손실","code":"이진 Dense(1, 'sigmoid') + binary_crossentropy · 다중 Dense(클래스 수, 'softmax') + sparse_categorical_crossentropy · 회귀 Dense(1) + mse","note":"부록 A 표 그대로"},{"k":"컴파일 · 학습","code":"model.compile(optimizer='adam', loss=..., metrics=['accuracy']) → model.fit(X_train_s, y_train, epochs=100, validation_split=0.2, callbacks=[early_stop, checkpoint])","note":"EarlyStopping(patience=5, restore_best_weights=True) · ModelCheckpoint(save_best_only=True)"},{"k":"예측 변환","code":"이진 (predict \u003e 0.5).astype(int) · 다중 predict.argmax(axis=1) · 회귀 predict 그대로","note":"학습 곡선은 history.history['loss'] · ['val_loss']"}]}];
+var CHECKLIST = ["변수명은 문제 그대로 — “정답01에 저장”이면 이름까지 채점","test에는 transform만 — 스케일러 fit은 train으로","모델 전에 X.dtypes로 문자열 컬럼 0 확인","plt.savefig는 plt.show() 전에","마지막 5분 Run All — 에러 셀 0 확인"];
+var META = {"version":"1.0","builtAt":"2026-12-31 09:52 KST","freeCards":8,"totalCards":25,"price":1900,"priceFull":15000,"payUrl":"https://litt.ly/dailykitlab/sale/llyQuii","codeHashes":["b4647f4815ab7652a4580a1b9a514aff60d344771fb58658f5735c64663bd570"],"diagCount":8,"mockCount":15,"mockPool":30,"mockMinutes":15,"passScore":80,"pdfPages":32};
+</script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+ * paid-aice-hub · core.js
+ * DOM 을 건드리지 않는 순수 로직(단위 테스트 대상)
+ *   - 잠금 해제 코드 정규화 · SHA-256(순수 JS, 외부 라이브러리 0)
+ *   - 퀴즈 채점(자가진단 8문항 · 모의고사 15문항) · 합격선 판정
+ *   - 모의고사 문제 뽑기(5개 파트 고르게 랜덤 15문항) · 타이머 표기
+ * ───────────────────────────────────────────────────────────── */
+(function (root) {
+  'use strict';
+
+  /* ── 잠금 해제 코드 정규화: 영숫자만 남기고 대문자 ── */
+  function normCode(s) {
+    return String(s == null ? '' : s).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  }
+
+  /* ── SHA-256 (순수 JS · 외부 라이브러리 0) ── */
+  var SHA_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function utf8Bytes(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) {
+        bytes.push(c);
+      } else if (c < 0x800) {
+        bytes.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      } else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      } else {
+        bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      }
+    }
+    return bytes;
+  }
+
+  function sha256Hex(input) {
+    var str = String(input == null ? '' : input);
+    var bytes = utf8Bytes(str);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0,
+      (bitLen >>> 24) & 0xFF, (bitLen >>> 16) & 0xFF, (bitLen >>> 8) & 0xFF, bitLen & 0xFF);
+
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var t;
+      for (t = 0; t < 16; t++) {
+        w[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) | 0;
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (var j = 0; j < 8; j++) {
+      out += ('00000000' + (H[j] >>> 0).toString(16)).slice(-8);
+    }
+    return out;
+  }
+
+  /* ── 암호 코드 → 해시 일치 여부 ── */
+  function hashMatches(code, hashes) {
+    var norm = normCode(code);
+    if (!norm) return false;
+    if (!hashes || !hashes.length) return false;
+    return hashes.indexOf(sha256Hex(norm)) !== -1;
+  }
+
+  /* ── 인라인 마크다운 최소 변환: **굵게** · `코드` (HTML 이스케이프 후) ── */
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return ESC[ch]; });
+  }
+  function mdInline(s) {
+    var parts = String(s == null ? '' : s).split(/(`[^`]+`)/);
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.length >= 2 && p.charAt(0) === '`' && p.charAt(p.length - 1) === '`') {
+        out += '<code>' + escHtml(p.slice(1, -1)) + '</code>';
+      } else {
+        out += escHtml(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+    }
+    return out;
+  }
+
+  /* ── 채점: questions(id·a 정답 인덱스) + answers({id: 선택 인덱스}) ── */
+  function gradeMC(questions, answers) {
+    answers = answers || {};
+    var correct = 0, wrong = [], unanswered = 0;
+    for (var i = 0; i < questions.length; i++) {
+      var q = questions[i];
+      var pick = answers[q.id];
+      if (pick === undefined || pick === null || pick === -1) { unanswered++; wrong.push(q.id); continue; }
+      if (Number(pick) === Number(q.a)) correct++;
+      else wrong.push(q.id);
+    }
+    var total = questions.length;
+    var pct = total ? Math.round(correct / total * 100) : 0;
+    return { total: total, correct: correct, wrong: wrong, unanswered: unanswered, pct: pct };
+  }
+
+  /* ── 합격선 판정(AICE Associate: 100점 만점 80점 이상) ── */
+  function passCheck(correct, total, passScore) {
+    var p = (passScore == null ? 80 : passScore);
+    var need = Math.ceil(total * p / 100);
+    return { passed: correct >= need, need: need, margin: need - correct };
+  }
+
+  /* ── 랜덤 셔플(Fisher–Yates) · rng 주입 가능(테스트 결정적) ── */
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    var r = typeof rng === 'function' ? rng : Math.random;
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(r() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ── 모의고사 15문항 뽑기: 파트별 counts 만큼 랜덤 → 섞기 ──
+   * pool: [{id, part}], counts: {1:3, 2:3, 3:4, 4:3, 5:2}, rng 선택
+   */
+  function pickMock(pool, counts, rng) {
+    var picked = [];
+    var parts = Object.keys(counts);
+    for (var i = 0; i < parts.length; i++) {
+      var part = Number(parts[i]);
+      var group = pool.filter(function (q) { return Number(q.part) === part; });
+      var k = Math.min(counts[parts[i]], group.length);
+      picked = picked.concat(shuffle(group, rng).slice(0, k));
+    }
+    return shuffle(picked, rng).map(function (q) { return q.id; });
+  }
+
+  /* ── 남은 시간 → "MM:SS" ── */
+  function fmtClock(ms) {
+    var s = Math.max(0, Math.ceil(Number(ms) / 1000));
+    var m = Math.floor(s / 60);
+    var ss = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+
+  /* ── 오답 패턴 요약: 틀린 문항의 topic 빈도 내림차순 ── */
+  function wrongTopics(questions, answers) {
+    var g = gradeMC(questions, answers);
+    var byId = {};
+    for (var i = 0; i < questions.length; i++) byId[questions[i].id] = questions[i];
+    var cnt = {};
+    g.wrong.forEach(function (id) {
+      var topic = (byId[id] && byId[id].topic) || '기타';
+      cnt[topic] = (cnt[topic] || 0) + 1;
+    });
+    return Object.keys(cnt).map(function (k) { return { topic: k, count: cnt[k] }; })
+      .sort(function (a, b) { return b.count - a.count || (a.topic < b.topic ? -1 : 1); });
+  }
+
+  var api = {
+    normCode: normCode,
+    sha256Hex: sha256Hex,
+    hashMatches: hashMatches,
+    escHtml: escHtml,
+    mdInline: mdInline,
+    gradeMC: gradeMC,
+    passCheck: passCheck,
+    shuffle: shuffle,
+    pickMock: pickMock,
+    fmtClock: fmtClock,
+    wrongTopics: wrongTopics
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+  root.AiceCore = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+ * paid-aice-hub · app.js
+ * AICE Associate 25선 실전 합격 허브 (Freemium)
+ *  · 무료: 코드 카드 C01–C08 · 파이썬·판다스 1줄 치트시트 · 자가진단 8문항
+ *  · PRO(1,900원): C09–C25 카드 · 오답 집중 복습 · 감점 TOP 10 집중 덱 ·
+ *                  실전 모의고사 15문항(타이머) · 코드 원탭 복사 · A4 인쇄 치트시트
+ * 데이터: CARDS · PARTS · MISTAKES · APPENDIX · SCHEDULE · EXAMFACTS · EXAMAREAS ·
+ *         FLOW · DIAG · MOCK · CHEAT · CHECKLIST · META (build_app.py 가 주입)
+ * ───────────────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  var Core = window.AiceCore;
+
+  var FREE_COUNT = META.freeCards || 8;
+  var FREE_IDS = CARDS.slice(0, FREE_COUNT).map(function (c) { return c.id; });
+  var ALL_IDS = CARDS.map(function (c) { return c.id; });
+  var PAY_URL = META.payUrl || 'https://litt.ly/dailykitlab/sale/llyQuii';
+  var CODE_HASHES = META.codeHashes || [];
+  var MOCK_MINUTES = META.mockMinutes || 15;
+  var PASS_SCORE = META.passScore || 80;
+  var KEY = {
+    theme: 'aiceHub.theme',
+    pro: 'aiceHub.pro',
+    cardPrefix: 'aiceHub.card.',
+    qPrefix: 'aiceHub.q.',
+    examBest: 'aiceHub.exam.best'
+  };
+
+  var byId = {};
+  CARDS.forEach(function (c) { byId[c.id] = c; });
+  var partByNum = {};
+  PARTS.forEach(function (p) { partByNum[p.num] = p; });
+
+  /* 감점 TOP 10 집중 덱 (D01–D10) */
+  var DECK = MISTAKES.map(function (m, i) {
+    return {
+      id: 'D' + (i + 1 < 10 ? '0' : '') + (i + 1),
+      n: m.n, point: m.point, fix: m.fix, topic: '감점 포인트'
+    };
+  });
+  var qById = {};
+  DIAG.concat(MOCK).forEach(function (q) { qById[q.id] = q; });
+  var deckById = {};
+  DECK.forEach(function (d) { deckById[d.id] = d; });
+  var ALL_Q_IDS = DIAG.map(function (q) { return q.id; })
+    .concat(MOCK.map(function (q) { return q.id; }))
+    .concat(DECK.map(function (d) { return d.id; }));
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return Core.escHtml(s); }
+  function md(s) { return Core.mdInline(s); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ── 상태 ── */
+  var status = {};              /* qid → 'ok' | 'no'  (Q01–Q08 · M01–M30 · D01–D10) */
+  ALL_Q_IDS.forEach(function (id) {
+    var v = lsGet(KEY.qPrefix + id);
+    if (v === 'ok' || v === 'no') status[id] = v;
+  });
+  var cardDone = {};            /* cid → true */
+  CARDS.forEach(function (c) { if (lsGet(KEY.cardPrefix + c.id) === '1') cardDone[c.id] = true; });
+
+  var state = {
+    tab: 'cards',
+    pro: lsGet(KEY.pro) === '1',
+    cardId: 'C01',
+    cardFilter: 'all',
+    cardListOpen: false,
+    showConversion: false,
+    quizMode: 'diag',
+    diagIdx: 0,
+    diagPicks: {},              /* qid → 선택 옵션 인덱스 (이번 풀이) */
+    diagDone: false,
+    deckIdx: 0,
+    deckReveal: false,
+    deckDone: false,
+    exam: null,                 /* { ids, answers, startedAt, durationMs, ended, reason, score, best } */
+    examIdx: 0,
+    rvIdx: 0,
+    rvPick: null,               /* { qid, idx } */
+    rvReveal: false,
+    paywallReason: ''
+  };
+
+  /* ── DOM refs ── */
+  var appEl = $('app');
+  var proBadge = $('proBadge'), themeBtn = $('themeBtn'), themeColorMeta = $('themeColorMeta');
+  var tabCards = $('tabCards'), tabQuiz = $('tabQuiz'), tabCheat = $('tabCheat');
+  var panelCards = $('panelCards'), panelQuiz = $('panelQuiz'), panelCheat = $('panelCheat');
+  var pTitle = $('pTitle'), pPct = $('pPct'), pFill = $('pFill'), pTrack = $('pTrack'), pMeta = $('pMeta');
+  var partChips = $('partChips'), cardBody = $('cardBody');
+  var cardListToggle = $('cardListToggle'), cardListWrap = $('cardListWrap'), listLockTag = $('listLockTag');
+  var resetBtn = $('resetBtn');
+  var quizChips = $('quizChips'), quizBody = $('quizBody');
+  var cheatBody = $('cheatBody');
+  var paywallModal = $('paywallModal'), pwDialog = $('pwDialog'), pwClose = $('pwClose'), pwReason = $('pwReason');
+  var pwSummaryList = $('pwSummaryList'), pwForm = $('pwForm'), pwCode = $('pwCode'), pwError = $('pwError'), pwCta = $('pwCta');
+  var confirmModal = $('confirmModal'), cfTitle = $('cfTitle'), cfDesc = $('cfDesc'), cfOk = $('cfOk'), cfCancel = $('cfCancel');
+  var toastEl = $('toast'), printReport = $('printReport');
+
+  /* ── 토스트 ── */
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 1800);
+  }
+
+  /* ── 클립보드 복사(원탭) ── */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0';
+      ta.style.width = '1px'; ta.style.height = '1px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  /* ── 기록 ── */
+  function recordAnswer(qid, correct) {
+    var val = correct ? 'ok' : 'no';
+    status[qid] = val;
+    lsSet(KEY.qPrefix + qid, val);
+  }
+  function wrongList() {
+    var out = [];
+    ALL_Q_IDS.forEach(function (id) { if (status[id] === 'no') out.push(id); });
+    return out;
+  }
+  function wrongTopicText() {
+    var cnt = {}, order = [];
+    wrongList().forEach(function (id) {
+      var t = qById[id] ? qById[id].topic : (deckById[id] ? '감점 포인트' : '기타');
+      if (!cnt[t]) { cnt[t] = 0; order.push(t); }
+      cnt[t]++;
+    });
+    order.sort(function (a, b) { return cnt[b] - cnt[a] || (a < b ? -1 : 1); });
+    return order.slice(0, 3).map(function (t) { return t + ' ' + cnt[t] + '개'; }).join(' · ');
+  }
+  function diagStats() {
+    var answered = 0, ok = 0, wrong = [];
+    DIAG.forEach(function (q) {
+      var st = status[q.id];
+      if (st === 'ok' || st === 'no') { answered++; if (st === 'ok') ok++; }
+      else return;
+      if (st === 'no') wrong.push(q);
+    });
+    return { answered: answered, ok: ok, wrong: wrong, total: DIAG.length };
+  }
+
+  /* ════════════════════════════════════════
+   *  코드 카드 탭
+   * ════════════════════════════════════════ */
+  function isLocked(id) { return !state.pro && FREE_IDS.indexOf(id) === -1; }
+
+  function filterIds() {
+    if (state.cardFilter === 'all') return ALL_IDS.slice();
+    var p = Number(state.cardFilter);
+    return CARDS.filter(function (c) { return c.part === p; }).map(function (c) { return c.id; });
+  }
+  function partHasFree(num) {
+    return CARDS.some(function (c) { return c.part === num && FREE_IDS.indexOf(c.id) !== -1; });
+  }
+
+  function cardProgress() {
+    var ids = state.pro ? ALL_IDS : FREE_IDS;
+    var done = 0;
+    ids.forEach(function (id) { if (cardDone[id]) done++; });
+    var total = ids.length;
+    return { done: done, total: total, left: total - done, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+
+  function renderTopbar() {
+    proBadge.hidden = !state.pro;
+    listLockTag.textContent = state.pro ? '전체 열림' : '8장 무료';
+    listLockTag.className = 'lock-tag' + (state.pro ? ' free' : '');
+  }
+
+  function renderProgress() {
+    var p = cardProgress();
+    pTitle.textContent = state.pro
+      ? 'AICE Associate 25선 · PRO 전체 C01–C25'
+      : 'AICE Associate 25선 · 무료 체험 C01–C08';
+    pPct.textContent = p.pct + '%';
+    pFill.style.width = p.pct + '%';
+    pTrack.setAttribute('aria-valuenow', String(p.pct));
+    pTrack.setAttribute('aria-valuetext', (state.pro ? '전체 25장' : '무료 체험 8장') + ' 중 ' + p.done + '장 학습 완료, ' + p.pct + '%');
+    pMeta.innerHTML =
+      '<span class="m-ok">✅ 학습 완료 ' + p.done + '</span>' +
+      '<span>남음 ' + p.left + ' / ' + p.total + '</span>' +
+      (state.pro ? '' : '<span class="m-lock">🔒 PRO 카드 17장</span>');
+  }
+
+  function renderPartChips() {
+    var chips = [{ key: 'all', label: '전체 25', locked: false }];
+    PARTS.forEach(function (p) {
+      chips.push({ key: String(p.num), label: 'PART ' + p.num + ' ' + p.short, locked: !state.pro && !partHasFree(p.num) });
+    });
+    var h = '';
+    chips.forEach(function (c) {
+      var pressed = state.cardFilter === c.key;
+      h += '<button type="button" class="chip" data-act="part" data-filter="' + c.key + '" aria-pressed="' + pressed + '">' +
+        esc(c.label) +
+        (c.locked ? ' <span class="lk" aria-hidden="true">🔒</span><span class="sr-only">잠금 — PRO 전용</span>' : '') +
+        '</button>';
+    });
+    partChips.innerHTML = h;
+  }
+
+  function renderCards() {
+    renderTopbar();
+    renderProgress();
+    renderPartChips();
+    renderCardBody();
+    renderCardList();
+  }
+
+  function renderCardBody() {
+    if (!state.pro && state.showConversion) { renderConversion(); return; }
+    renderCard();
+  }
+
+  function renderCard() {
+    var list = filterIds();
+    var id = list.indexOf(state.cardId) !== -1 ? state.cardId : list[0];
+    state.cardId = id;
+    var c = byId[id];
+    var part = partByNum[c.part];
+    var pos = list.indexOf(id);
+    var done = !!cardDone[id];
+    var h = '<article class="ccard" id="ccard" data-part="' + c.part + '">' +
+      '<div class="ctop">' +
+        '<span class="badge">PART ' + c.part + '</span>' +
+        '<span class="cpart">' + esc(part.short) + '</span>' +
+        '<span class="cid" id="cId">' + esc(c.id) + '</span>' +
+        (done ? '<span class="pill ok" id="cPill">✅ 완료</span>' : '<span class="pill" id="cPill">미학습</span>') +
+      '</div>' +
+      '<div class="cmeta-row">' +
+        '<span>코드 카드 · <span class="pos" id="cPos">' + esc(c.id) + ' · ' + (pos + 1) + ' / ' + list.length + '</span></span>' +
+        '<span class="ctype" id="cType">' + md(c.exam) + '</span>' +
+      '</div>' +
+      '<h2 class="ctitle" id="cTitle">' + esc(c.title) + '</h2>' +
+      '<div class="when"><span class="when-label">언제 쓰나</span><p id="cWhen">' + md(c.when) + '</p></div>' +
+      '<div class="code-head"><span class="clabel">🐍 코드</span>' +
+        '<button type="button" class="copy-btn" id="copyBtn" data-act="copy">📋 복사 ' +
+          (state.pro ? '<span class="lock-tag free" id="copyLock">열림</span>' : '<span class="lock-tag" id="copyLock">🔒 PRO</span>') +
+        '</button></div>' +
+      '<pre class="code" id="cCode" tabindex="0" aria-label="' + esc(c.id) + ' 코드">' + esc(c.code) + '</pre>' +
+      '<div class="tip"><span class="tip-label">💡 TIP — 시험장 포인트</span><p class="tip-text" id="cTip">' + md(c.tip) + '</p></div>' +
+      '<div class="cactions">' +
+        '<button type="button" class="learn-btn' + (done ? ' done' : '') + '" id="learnBtn" data-act="learn">' +
+          (done ? '✅ 학습 완료됨 — 누르면 해제' : '☐ 학습 완료로 표시') +
+        '</button>' +
+      '</div>' +
+      '<div class="qnav">' +
+        '<button type="button" class="nav-btn" id="prevBtn" data-act="card-prev" aria-label="이전 카드"' + (pos === 0 ? ' disabled' : '') + '>◀</button>' +
+        '<span class="pos">' + esc(c.id) + ' · ' + (pos + 1) + ' / ' + list.length + '</span>' +
+        '<button type="button" class="nav-btn" id="nextBtn" data-act="card-next" aria-label="다음 카드"' + (pos === list.length - 1 ? ' disabled' : '') + '>▶</button>' +
+      '</div>' +
+    '</article>';
+    cardBody.innerHTML = h;
+    appEl.setAttribute('data-part', String(c.part));
+  }
+
+  function renderCardList() {
+    cardListWrap.hidden = !state.cardListOpen;
+    cardListToggle.setAttribute('aria-expanded', String(state.cardListOpen));
+    if (!state.cardListOpen) { cardListWrap.innerHTML = ''; return; }
+    var h = '<div class="clist-grid">';
+    CARDS.forEach(function (c) {
+      var locked = isLocked(c.id);
+      var cls = 'cnum' + (cardDone[c.id] ? ' done' : '') + (c.id === state.cardId && !state.showConversion ? ' cur' : '') + (locked ? ' locked' : '');
+      h += '<button type="button" class="' + cls + '" data-act="pick-card" data-cid="' + c.id + '" aria-label="' + c.id + ' ' + esc(c.title) + (locked ? ' (PRO 잠금)' : '') + '">' +
+        c.id + (locked ? '<span class="nlock" aria-hidden="true">🔒</span>' : '') + '</button>';
+    });
+    h += '</div><p class="clist-note">' + (state.pro ? '25장 전체 열림 — 누르면 바로 이동해요.' : 'C01–C08은 무료 · C09–C25는 🔒 PRO 전용이에요.') + '</p>';
+    cardListWrap.innerHTML = h;
+  }
+
+  function partChipClick(filter) {
+    if (filter !== 'all') {
+      var num = Number(filter);
+      if (!state.pro && !partHasFree(num)) {
+        var p = partByNum[num];
+        openPaywall('PART ' + num + ' · ' + p.title + '(' + p.types + ') 카드는 PRO 전용이에요.');
+        return;
+      }
+    }
+    state.cardFilter = filter;
+    state.showConversion = false;
+    var list = filterIds();
+    if (list.indexOf(state.cardId) === -1) state.cardId = list[0];
+    renderCards();
+  }
+
+  function cardPrev() {
+    var list = filterIds();
+    var pos = list.indexOf(state.cardId);
+    if (pos <= 0) return;
+    state.cardId = list[pos - 1];
+    state.showConversion = false;
+    renderCards();
+    scrollTopOf(cardBody);
+  }
+  function cardNext() {
+    var list = filterIds();
+    var pos = list.indexOf(state.cardId);
+    if (pos < 0 || pos >= list.length - 1) return;
+    var nextId = list[pos + 1];
+    if (isLocked(nextId)) {
+      state.showConversion = true;
+      renderCards();
+      scrollTopOf(cardBody);
+      return;
+    }
+    state.cardId = nextId;
+    renderCards();
+    scrollTopOf(cardBody);
+  }
+  function pickCardFromList(cid) {
+    if (isLocked(cid)) {
+      openPaywall(cid + '부터 C25까지 나머지 17장 카드는 PRO 전용이에요 — 결제 후 잠금 해제 코드로 바로 열려요.');
+      return;
+    }
+    if (filterIds().indexOf(cid) === -1) state.cardFilter = 'all';
+    state.cardId = cid;
+    state.showConversion = false;
+    renderCards();
+    scrollTopOf(cardBody);
+  }
+  function toggleLearn() {
+    var id = state.cardId;
+    if (isLocked(id)) { openPaywall('이 카드는 PRO 전용이에요.'); return; }
+    if (cardDone[id]) {
+      delete cardDone[id]; lsDel(KEY.cardPrefix + id);
+      showToast('학습 완료를 해제했어요', 1400);
+      renderCards();
+      return;
+    }
+    cardDone[id] = true; lsSet(KEY.cardPrefix + id, '1');
+    if (!state.pro && id === FREE_IDS[FREE_IDS.length - 1]) {
+      state.showConversion = true;
+      renderCards();
+      scrollTopOf(cardBody);
+      return;
+    }
+    showToast('✅ ' + id + ' 학습 완료 (' + cardProgress().done + '/' + cardProgress().total + ')', 1500);
+    renderCards();
+  }
+  function copyCurrentCode() {
+    if (!state.pro) {
+      openPaywall('코드 원탭 복사는 PRO 전용이에요. 무료 카드의 코드는 화면에서 직접 선택해 복사할 수 있어요.');
+      return;
+    }
+    var c = byId[state.cardId];
+    copyText(c.code).then(function (ok) {
+      showToast(ok ? '📋 ' + c.id + ' 코드 복사됨 — Jupyter 셀에 붙여넣으세요' : '복사에 실패했어요 — 코드를 길게 눌러 선택해 주세요', 2000);
+    });
+  }
+  function scrollTopOf(el) {
+    try {
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 118;
+      if (y > 0 && (window.pageYOffset || 0) > y) window.scrollTo(0, y);
+    } catch (e) {}
+  }
+
+  /* ── 오답 패턴·합격 체크 요약 HTML ── */
+  function checklistHtml(limit) {
+    var items = CHECKLIST.slice(0, limit || CHECKLIST.length);
+    return items.map(function (t) { return '<li>' + md(t) + '</li>'; }).join('');
+  }
+
+  /* ── 8번째 카드 완료 → 전환 화면 ── */
+  function renderConversion() {
+    var st = diagStats();
+    var doneCount = FREE_IDS.filter(function (id) { return !!cardDone[id]; }).length;
+    var wrongHtml;
+    if (st.wrong.length) {
+      wrongHtml = '<div class="wrong-box" id="convWrong"><h3>❌ 자가진단 오답 ' + st.wrong.length + '개 — 오답 패턴: ' + esc(wrongTopicText()) + '</h3><ul>' +
+        st.wrong.slice(0, 5).map(function (q) {
+          var c = byId[q.card];
+          return '<li><b>' + esc(q.id) + '</b>' + esc(q.topic) + ' — ' + esc(c ? c.title : '') + '</li>';
+        }).join('') +
+        (st.wrong.length > 5 ? '<li>… 외 ' + (st.wrong.length - 5) + '문항</li>' : '') + '</ul></div>';
+    } else if (st.answered > 0) {
+      wrongHtml = '<div class="all-right" id="convAllRight">🎉 자가진단 ' + st.answered + '문항을 모두 맞혔어요! 그래도 나머지 17장 카드와 모의고사 15문항으로 최종 점검해 보세요.</div>';
+    } else {
+      wrongHtml = '<div class="check-box" id="convDiagHint"><h3>🎯 자가진단 8문항은 아직 안 풀었어요</h3><p style="margin:0 0 8px">무료로 먼저 풀어 보면 내 오답 패턴을 알려 줄게요.</p><button type="button" class="btn-ghost" data-act="go-diag">무료 자가진단 8문항 풀기 →</button></div>';
+    }
+    var pct = st.answered ? Math.round(st.ok / st.answered * 100) : null;
+
+    cardBody.innerHTML = '<div class="panel-card" id="conversionCard">' +
+      '<div class="conv-hero">' +
+        '<span class="kicker">무료 체험 C01–C08 완료</span>' +
+        '<h2>핵심 8장, 다 훑었어요</h2>' +
+        '<p>AICE Associate 25선 · 코드 카드 무료 체험</p>' +
+      '</div>' +
+      '<div class="score-strip">' +
+        '<div class="score-box ok"><b>' + doneCount + ' / ' + FREE_IDS.length + '</b><span>학습한 카드</span></div>' +
+        '<div class="score-box"><b>' + (st.answered ? st.ok + ' / ' + st.answered : '—') + '</b><span>자가진단 정답</span></div>' +
+        '<div class="score-box"><b>' + (pct === null ? '—' : pct + '%') + '</b><span>정답률</span></div>' +
+      '</div>' +
+      wrongHtml +
+      '<div class="check-box" id="convCheck"><h3>✅ 합격 체크 요약 — 시험장에서 점수가 새는 포인트</h3><ul>' + checklistHtml(5) + '</ul></div>' +
+      offerHtml('conv') +
+      '<div class="result-actions"><button type="button" class="btn-ghost" id="convBackBtn" data-act="conv-back">← 무료 카드 다시 보기</button></div>' +
+    '</div>';
+  }
+
+  function offerHtml(prefix) {
+    prefix = prefix || 'conv';
+    return '<div class="offer" id="' + prefix + 'Offer">' +
+      '<div class="offer-kicker">🔓 PRO 잠금 해제 · C09–C25</div>' +
+      '<h3>나머지 17장 카드와 모의고사 15문항까지 열까요?</h3>' +
+      '<ul>' +
+        '<li>C09–C25 나머지 17장 코드 카드 + TIP</li>' +
+        '<li>오답 집중 복습 — 틀린 문항만 모아 다시</li>' +
+        '<li>감점 TOP 10 집중 덱</li>' +
+        '<li>실전 모의고사 15문항 랜덤 (15분 타이머)</li>' +
+        '<li>코드 원탭 복사 + A4 인쇄·PDF 요약 치트시트</li>' +
+      '</ul>' +
+      '<div class="price-row"><span class="strike">정가 15,000원</span><span class="now">1,900원</span><span class="tag">리틀리 런칭 특가</span></div>' +
+      '<a class="cta" id="' + prefix + 'Cta" href="' + esc(PAY_URL) + '" target="_blank" rel="noopener">1,900원에 전체 열기 →</a>' +
+      '<button type="button" class="btn-ghost" id="' + prefix + 'CodeBtn" data-act="open-code">이미 결제했어요 — 코드 입력</button>' +
+      '<p class="note">리틀리에서 결제하면 <b>자동 전달 메시지</b>로 잠금 해제 코드가 와요. 코드를 넣으면 이 브라우저에서 바로 열려요.</p>' +
+    '</div>';
+  }
+
+  /* ════════════════════════════════════════
+   *  모달 · 페이월
+   * ════════════════════════════════════════ */
+  var lastFocusBeforeModal = null;
+  function openModals() {
+    return [paywallModal, confirmModal].filter(function (m) { return !m.hidden; });
+  }
+  function openModal(el, focusSel) {
+    if (!openModals().length) lastFocusBeforeModal = document.activeElement;
+    el.hidden = false;
+    document.body.classList.add('modal-open');
+    var f = null;
+    if (focusSel) f = el.querySelector(focusSel);
+    if (!f) f = el.querySelector('button, a[href], input');
+    if (f) { try { f.focus(); } catch (e) {} }
+  }
+  function closeModal(el) {
+    el.hidden = true;
+    if (!openModals().length) {
+      document.body.classList.remove('modal-open');
+      if (lastFocusBeforeModal && lastFocusBeforeModal.focus) { try { lastFocusBeforeModal.focus(); } catch (e) {} }
+      lastFocusBeforeModal = null;
+    }
+  }
+
+  function renderPwSummary() {
+    var h = '';
+    var wrong = wrongList();
+    if (wrong.length) {
+      h += '<li>내 오답 패턴: <span class="wtopic">' + esc(wrongTopicText()) + '</span></li>';
+    }
+    h += checklistHtml(4);
+    pwSummaryList.innerHTML = h;
+  }
+
+  function openPaywall(reason, focusCode) {
+    state.paywallReason = reason || '이 기능은 PRO 전용이에요.';
+    pwReason.textContent = state.paywallReason;
+    pwError.hidden = true;
+    pwError.textContent = '코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.';
+    pwDialog.classList.remove('shake');
+    renderPwSummary();
+    openModal(paywallModal, focusCode ? '#pwCode' : '#pwCta');
+  }
+
+  function handleSubmitCode(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var raw = pwCode.value || '';
+    var norm = Core.normCode(raw);
+    if (!norm) {
+      pwError.textContent = '잠금 해제 코드를 입력해 주세요.';
+      pwError.hidden = false;
+      try { pwCode.focus(); } catch (err) {}
+      return;
+    }
+    var ok = Core.hashMatches(norm, CODE_HASHES);
+    if (!ok) {
+      pwError.textContent = '코드가 맞지 않아요. 결제 후 받은 자동 전달 메시지의 코드를 확인해 주세요.';
+      pwError.hidden = false;
+      pwDialog.classList.remove('shake');
+      void pwDialog.offsetWidth;
+      pwDialog.classList.add('shake');
+      try { pwCode.focus(); pwCode.select(); } catch (err2) {}
+      return;
+    }
+    unlockPro();
+  }
+
+  function unlockPro() {
+    state.pro = true;
+    lsSet(KEY.pro, '1');
+    closeModal(paywallModal);
+    pwCode.value = '';
+    pwError.hidden = true;
+    state.showConversion = false;
+    if (state.quizMode === 'diag' && state.diagDone) state.quizMode = 'diag';
+    render();
+    showToast('🔓 PRO 잠금 해제 완료 — C01–C25 전체가 열렸어요!', 2600);
+  }
+
+  /* 확인 모달 */
+  var confirmCb = null;
+  function openConfirm(opts) {
+    cfTitle.textContent = opts.title || '확인';
+    cfDesc.textContent = opts.desc || '';
+    cfOk.textContent = opts.okText || '확인';
+    cfOk.className = opts.okClass || 'btn-danger';
+    confirmCb = opts.onOk || null;
+    openModal(confirmModal, '#cfCancel');
+  }
+  function closeConfirm(run) {
+    var cb = confirmCb;
+    confirmCb = null;
+    closeModal(confirmModal);
+    if (run && cb) cb();
+  }
+
+  /* ════════════════════════════════════════
+   *  학습 기록 초기화
+   * ════════════════════════════════════════ */
+  function askReset() {
+    openConfirm({
+      title: '학습 기록을 초기화할까요?',
+      desc: '카드 학습 완료 표시와 자가진단·모의고사·감점 덱의 맞음/오답 기록이 모두 지워져요. PRO 잠금 해제와 테마는 그대로 남아요.',
+      okText: '초기화',
+      okClass: 'btn-danger',
+      onOk: doReset
+    });
+  }
+  function doReset() {
+    ALL_IDS.forEach(function (id) { lsDel(KEY.cardPrefix + id); });
+    ALL_Q_IDS.forEach(function (id) { lsDel(KEY.qPrefix + id); });
+    lsDel(KEY.examBest);
+    cardDone = {};
+    status = {};
+    stopExamTimer();
+    state.exam = null;
+    state.examIdx = 0;
+    state.showConversion = false;
+    state.diagIdx = 0; state.diagPicks = {}; state.diagDone = false;
+    state.deckIdx = 0; state.deckReveal = false; state.deckDone = false;
+    state.rvIdx = 0; state.rvPick = null; state.rvReveal = false;
+    if (state.quizMode === 'review' || state.quizMode === 'exam') state.quizMode = 'diag';
+    if (state.cardFilter !== 'all') state.cardFilter = 'all';
+    if (isLocked(state.cardId)) state.cardId = 'C01';
+    render();
+    showToast('학습 기록을 초기화했어요', 1800);
+  }
+
+  /* ════════════════════════════════════════
+   *  테마
+   * ════════════════════════════════════════ */
+  var currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  function applyTheme(t, persist) {
+    document.documentElement.setAttribute('data-theme', t);
+    currentTheme = t;
+    if (persist) lsSet(KEY.theme, t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환');
+    if (themeColorMeta) themeColorMeta.setAttribute('content', t === 'dark' ? '#0B0F1E' : '#F2F4F9');
+  }
+
+  /* ════════════════════════════════════════
+   *  퀴즈 탭 · 모드 칩
+   * ════════════════════════════════════════ */
+  function renderQuizChips() {
+    var chips = [
+      { key: 'diag', label: '🎯 무료 자가진단 8문항', locked: false },
+      { key: 'deck', label: '🔥 감점 TOP 10 집중 덱', locked: !state.pro, count: null },
+      { key: 'exam', label: '⏱️ 실전 모의고사 15문항', locked: !state.pro, count: null },
+      { key: 'review', label: '🔁 오답 집중 복습', locked: !state.pro, count: wrongList().length }
+    ];
+    var h = '';
+    chips.forEach(function (c) {
+      var pressed = state.quizMode === c.key;
+      h += '<button type="button" class="chip" data-act="qmode" data-qmode="' + c.key + '" aria-pressed="' + pressed + '">' +
+        esc(c.label) +
+        (c.count != null ? ' <span class="cnt">' + c.count + '</span>' : '') +
+        (c.locked ? ' <span class="lk" aria-hidden="true">🔒</span><span class="sr-only">잠금 — PRO 전용</span>' : '') +
+        '</button>';
+    });
+    quizChips.innerHTML = h;
+  }
+
+  function setQuizMode(mode) {
+    if (mode === 'deck' && !state.pro) { openPaywall('감점 TOP 10 집중 덱은 PRO 전용이에요 — 시험장에서 점수가 새는 실수 10가지를 집중 복습!'); return; }
+    if (mode === 'exam' && !state.pro) { openPaywall('실전 모의고사 15문항은 PRO 전용이에요 — 5개 파트에서 고르게 뽑은 15문항, 15분 타이머!'); return; }
+    if (mode === 'review' && !state.pro) { openPaywall('오답 집중 복습은 PRO 전용이에요 — 틀린 문항과 감점 포인트만 모아 다시 볼 수 있어요.'); return; }
+    if (state.quizMode === 'exam' && mode !== 'exam' && state.exam && !state.exam.ended) {
+      stopExamTimer();
+      state.exam = null;
+      state.examIdx = 0;
+    }
+    state.quizMode = mode;
+    if (mode === 'review') { state.rvIdx = 0; state.rvPick = null; state.rvReveal = false; }
+    if (mode === 'deck' && state.deckDone) { state.deckDone = false; state.deckIdx = 0; state.deckReveal = false; }
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+
+  function renderQuiz() {
+    renderQuizChips();
+    renderQuizBody();
+  }
+
+  function renderQuizBody() {
+    if (state.quizMode === 'diag') {
+      if (state.diagDone) renderDiagResult(); else renderDiagQuestion();
+    } else if (state.quizMode === 'deck') {
+      if (state.deckDone) renderDeckDone(); else renderDeckCard();
+    } else if (state.quizMode === 'exam') {
+      if (!state.exam) renderExamIntro();
+      else if (state.exam.ended) renderExamResult();
+      else renderExamQuestion();
+    } else {
+      renderReview();
+    }
+  }
+
+  /* ── 자가진단 8문항 ── */
+  function renderDiagQuestion() {
+    var idx = Math.max(0, Math.min(state.diagIdx, DIAG.length - 1));
+    state.diagIdx = idx;
+    var q = DIAG[idx];
+    var pos = idx + 1, total = DIAG.length;
+    var pick = state.diagPicks[q.id];
+    var answered = pick !== undefined;
+    var opts = '';
+    for (var i = 0; i < q.opts.length; i++) {
+      var cls = 'opt';
+      var mark = '';
+      if (answered) {
+        if (i === q.a) { cls += ' correct'; mark = '<span class="mark">✓</span>'; }
+        else if (i === pick) { cls += ' wrong'; mark = '<span class="mark">✕</span>'; }
+      }
+      opts += '<button type="button" class="' + cls + '" data-act="diag-pick" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="num">' + (i + 1) + '</span><span class="otxt">' + md(q.opts[i]) + '</span>' + mark + '</button>';
+    }
+    var why = '';
+    if (answered) {
+      var good = pick === q.a;
+      why = '<div class="why ' + (good ? 'ok' : 'no') + '" id="quizWhy" role="status"><b>' +
+        (good ? '⭕ 정답이에요!' : '❌ 아쉬워요 — 정답은 ' + (q.a + 1) + '번') + '</b><p>' + md(q.why) + '</p></div>';
+    }
+    var actions = answered
+      ? '<div class="quiz-actions"><button type="button" class="btn-primary btn-block" id="quizNextBtn" data-act="diag-next">' +
+        (pos === total ? '결과 보기 →' : '다음 문제 →') + '</button></div>'
+      : '<p class="hint-line">보기를 누르면 바로 채점되고 해설이 나와요.</p>';
+
+    quizBody.innerHTML = '<article class="qcard" id="quizCard" data-kind="diag">' +
+      '<div class="qtop"><span class="badge">자가진단</span><span class="cpart">' + esc(q.topic) + '</span>' +
+        '<span class="qid" id="qId">' + esc(q.id) + '</span>' +
+        (status[q.id] === 'ok' ? '<span class="pill ok">⭕ 맞음</span>' : status[q.id] === 'no' ? '<span class="pill no">❌ 오답</span>' : '<span class="pill">미풀이</span>') +
+      '</div>' +
+      '<div class="qmeta-row"><span>무료 자가진단 · <span class="pos">' + pos + ' / ' + total + '</span></span><span>카드 ' + esc(q.card) + ' 연계</span></div>' +
+      '<h2 class="qtitle" id="qTitle">' + md(q.q) + '</h2>' +
+      '<div class="opts" id="qOpts">' + opts + '</div>' + why + actions +
+      '<div class="qnav-row">' +
+        '<button type="button" class="nav-btn" id="quizPrevBtn" data-act="diag-prev" aria-label="이전 문제"' + (idx === 0 ? ' disabled' : '') + '>◀</button>' +
+        '<span class="pos">' + pos + ' / ' + total + '</span>' +
+        '<span style="width:48px" aria-hidden="true"></span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function pickDiag(opt) {
+    var q = DIAG[state.diagIdx];
+    if (state.diagPicks[q.id] !== undefined) return;
+    state.diagPicks[q.id] = opt;
+    recordAnswer(q.id, opt === q.a);
+    renderQuiz();
+    var w = $('quizWhy');
+    if (w) { try { w.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+  function nextDiag() {
+    if (state.diagIdx >= DIAG.length - 1) { state.diagDone = true; renderQuiz(); scrollTopOf(quizChips); return; }
+    state.diagIdx++;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function prevDiag() {
+    if (state.diagIdx <= 0) return;
+    state.diagIdx--;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function retryDiag() {
+    DIAG.forEach(function (q) { lsDel(KEY.qPrefix + q.id); delete status[q.id]; });
+    state.diagPicks = {}; state.diagIdx = 0; state.diagDone = false;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+
+  function wrongQuestionListHtml(qs, answers, id) {
+    if (!qs.length) return '';
+    var h = '<ul class="wrong-list" id="' + id + '">';
+    qs.forEach(function (q) {
+      var pick = answers ? answers[q.id] : (q.id[0] === 'D' ? undefined : undefined);
+      h += '<li><div class="wq">' + esc(q.id) + ' · ' + esc(q.topic) + ' — ' + md(q.q) + '</div>' +
+        '<div class="wa">정답 ' + (q.a + 1) + ') ' + md(q.opts[q.a]) + '</div>' +
+        '<div class="ww">' + (pick !== undefined && pick !== null && pick !== q.a ? '내 답 ' + (pick + 1) + ') ' + md(q.opts[pick]) + ' · ' : '') + md(q.why) + '</div></li>';
+    });
+    return h + '</ul>';
+  }
+
+  function renderDiagResult() {
+    var st = diagStats();
+    var pc = Core.passCheck(st.ok, st.total, PASS_SCORE);
+    quizBody.innerHTML = '<div class="panel-card" id="diagResult">' +
+      '<div class="result-hero">' +
+        '<span class="kicker" style="display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px">무료 자가진단 8문항 완료</span>' +
+        '<div class="score-big" id="diagScoreTitle" style="margin-top:8px">' + st.ok + ' / ' + st.total + ' · ' + Math.round(st.ok / st.total * 100) + '점</div>' +
+        '<div class="score-sub">정답률 ' + Math.round(st.ok / st.total * 100) + '% · 합격선 80%(' + pc.need + '문항)</div>' +
+        '<div class="pass-badge ' + (pc.passed ? 'pass' : 'fail') + '">' + (pc.passed ? '🎉 합격선 통과!' : '합격선까지 ' + pc.margin + '문항 남음') + '</div>' +
+      '</div>' +
+      '<div class="score-strip">' +
+        '<div class="score-box ok"><b>' + st.ok + '</b><span>맞음</span></div>' +
+        '<div class="score-box no"><b>' + st.wrong.length + '</b><span>틀림</span></div>' +
+        '<div class="score-box"><b>' + Math.round(st.ok / st.total * 100) + '%</b><span>정답률</span></div>' +
+      '</div>' +
+      (st.wrong.length
+        ? wrongQuestionListHtml(st.wrong, state.diagPicks, 'diagWrong')
+        : '<div class="all-right" id="diagAllRight">🎉 8문항 모두 맞혔어요! 그래도 나머지 17장 카드와 모의고사 15문항으로 최종 점검해 보세요.</div>') +
+      '<div class="check-box" id="diagCheck"><h3>✅ 합격 체크 요약 — 시험장에서 점수가 새는 포인트</h3><ul>' + checklistHtml(5) + '</ul></div>' +
+      offerHtml('diag') +
+      '<div class="result-actions">' +
+        '<button type="button" class="btn-ghost" id="diagRetryBtn" data-act="diag-retry">🔄 자가진단 8문항 다시 풀기</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── 감점 TOP 10 집중 덱 ── */
+  function renderDeckCard() {
+    var idx = Math.max(0, Math.min(state.deckIdx, DECK.length - 1));
+    state.deckIdx = idx;
+    var m = DECK[idx];
+    var pos = idx + 1, total = DECK.length;
+    var st = status[m.id];
+    var pill = st === 'ok' ? '<span class="pill ok">⭕ 알고 있음</span>' : st === 'no' ? '<span class="pill no">❌ 다시 보기</span>' : '<span class="pill">미확인</span>';
+    var body = '<div class="deck-front"><div class="mk" aria-hidden="true">⚠️</div>' +
+      '<span class="dtag">감점 포인트 #' + m.n + '</span>' +
+      '<p class="deck-point" id="deckPoint">' + md(m.point) + '</p></div>';
+    if (!state.deckReveal) {
+      body += '<div class="quiz-actions"><button type="button" class="btn-primary btn-block" id="deckRevealBtn" data-act="deck-reveal">이렇게 막는다 보기 →</button></div>';
+    } else {
+      body += '<div class="deck-fix" id="deckFix"><span class="flabel">💡 이렇게 막는다</span><p>' + md(m.fix) + '</p></div>' +
+        '<div class="grade-row">' +
+          '<button type="button" class="g-btn ok" id="deckOk" data-act="deck-ok">✅ 알고 있었어요</button>' +
+          '<button type="button" class="g-btn no" id="deckNo" data-act="deck-no">😅 다시 볼래요</button>' +
+        '</div>';
+    }
+    quizBody.innerHTML = '<article class="qcard" id="quizCard" data-kind="deck">' +
+      '<div class="qtop"><span class="badge">감점 TOP 10</span><span class="cpart">집중 덱</span>' +
+        '<span class="qid" id="qId">#' + m.n + '</span>' + pill + '</div>' +
+      '<div class="qmeta-row"><span>감점 포인트 집중 덱 · <span class="pos">' + pos + ' / ' + total + '</span></span><span>' + esc(m.id) + '</span></div>' +
+      body +
+      '<div class="qnav">' +
+        '<button type="button" class="nav-btn" id="quizPrevBtn" data-act="deck-prev" aria-label="이전 감점 포인트"' + (idx === 0 ? ' disabled' : '') + '>◀</button>' +
+        '<span class="pos">' + pos + ' / ' + total + '</span>' +
+        '<button type="button" class="nav-btn" id="quizNextBtn" data-act="deck-next" aria-label="다음 감점 포인트"' + (idx === total - 1 ? ' disabled' : '') + '>▶</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function deckReveal() { state.deckReveal = true; renderQuiz(); }
+  function deckGrade(kind) {
+    var m = DECK[state.deckIdx];
+    recordAnswer(m.id, kind === 'ok');
+    showToast(kind === 'ok' ? '✅ 감점 포인트 #' + m.n + ' 확인 완료' : '📌 감점 포인트 #' + m.n + ' — 오답 집중 복습에 담았어요', 1600);
+    if (state.deckIdx < DECK.length - 1) {
+      state.deckIdx++;
+      state.deckReveal = false;
+      renderQuiz();
+      scrollTopOf(quizChips);
+    } else {
+      state.deckDone = true;
+      renderQuiz();
+      scrollTopOf(quizChips);
+    }
+  }
+  function deckNav(d) {
+    var n = state.deckIdx + d;
+    if (n < 0 || n >= DECK.length) return;
+    state.deckIdx = n;
+    state.deckReveal = false;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function renderDeckDone() {
+    var st = deckStats();
+    quizBody.innerHTML = '<div class="panel-card" id="deckDone">' +
+      '<div class="conv-hero"><span class="kicker">감점 TOP 10 한 바퀴 완료</span>' +
+      '<h2>시험장에서 점수가 새는 실수 10가지</h2>' +
+      '<p>다시 볼래요로 표시한 포인트는 오답 집중 복습에 모여요.</p></div>' +
+      '<div class="score-strip">' +
+        '<div class="score-box ok"><b>' + st.ok + '</b><span>알고 있음</span></div>' +
+        '<div class="score-box no"><b>' + st.no + '</b><span>다시 보기</span></div>' +
+        '<div class="score-box"><b>' + st.seen + ' / ' + DECK.length + '</b><span>확인</span></div>' +
+      '</div>' +
+      '<div class="result-actions">' +
+        (st.no > 0 ? '<button type="button" class="btn-primary btn-block" id="deckReviewBtn" data-act="go-review" style="margin-bottom:8px">틀린 포인트 ' + st.no + '개 오답 집중 복습 →</button>' : '') +
+        '<button type="button" class="btn-ghost" id="deckRestartBtn" data-act="deck-restart">🔄 감점 덱 다시 보기</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function deckStats() {
+    var ok = 0, no = 0, seen = 0;
+    DECK.forEach(function (m) {
+      if (status[m.id] === 'ok') { ok++; seen++; }
+      else if (status[m.id] === 'no') { no++; seen++; }
+    });
+    return { ok: ok, no: no, seen: seen };
+  }
+  function deckRestart() {
+    state.deckIdx = 0; state.deckReveal = false; state.deckDone = false;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+
+  /* ── 실전 모의고사 15문항 ── */
+  var MOCK_COUNTS = { 1: 3, 2: 3, 3: 4, 4: 3, 5: 2 };   /* 합계 15문항 */
+  var examTimerId = null;
+
+  function stopExamTimer() { if (examTimerId) { clearInterval(examTimerId); examTimerId = null; } }
+  function examRemainingMs() {
+    if (!state.exam) return 0;
+    return Math.max(0, state.exam.startedAt + state.exam.durationMs - Date.now());
+  }
+  function updateExamTimer() {
+    if (!state.exam || state.exam.ended) return;
+    var el = $('examTimer');
+    if (el) {
+      el.textContent = '⏱ ' + Core.fmtClock(examRemainingMs());
+      if (examRemainingMs() <= 60000) el.classList.add('low');
+    }
+    if (examRemainingMs() <= 0) finishExam('timeout');
+  }
+  function startExamTimer() {
+    stopExamTimer();
+    examTimerId = setInterval(updateExamTimer, 250);
+  }
+
+  function startExam() {
+    var ids = Core.pickMock(MOCK, MOCK_COUNTS, Math.random);
+    state.exam = {
+      ids: ids, answers: {}, startedAt: Date.now(),
+      durationMs: MOCK_MINUTES * 60 * 1000, ended: false, reason: '', score: null, best: null
+    };
+    state.examIdx = 0;
+    state.quizMode = 'exam';
+    startExamTimer();
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+
+  function renderExamIntro() {
+    var best = parseInt(lsGet(KEY.examBest) || '0', 10);
+    quizBody.innerHTML = '<div class="panel-card" id="examIntro">' +
+      '<div class="conv-hero"><span class="kicker">⏱️ 실전 모의고사</span>' +
+      '<h2>실전 모의고사 15문항</h2>' +
+      '<p>5개 파트에서 고르게 뽑은 15문항 · ' + MOCK_MINUTES + '분 타이머 · 제출 후 즉시 채점</p></div>' +
+      '<ul class="intro-list">' +
+        '<li><span class="ic">🎲</span><span>매번 <b>5개 파트에서 고르게 랜덤 15문항</b> (C01–C25 전체 범위)</span></li>' +
+        '<li><span class="ic">⏱️</span><span><b>' + MOCK_MINUTES + '분 타이머</b> — 시간이 끝나면 자동 제출돼요</span></li>' +
+        '<li><span class="ic">🎯</span><span>합격선 <b>80점 = ' + Math.ceil(15 * PASS_SCORE / 100) + ' / 15문항</b> — AICE Associate 합격 기준과 같은 비율</span></li>' +
+        '<li><span class="ic">✏️</span><span>제출 전까지 답 변경·건너뛰기 자유 · 제출 후 문항별 해설 확인</span></li>' +
+        '<li><span class="ic">🔁</span><span>틀린 문항은 <b>오답 집중 복습</b>에 자동으로 쌓여요</span></li>' +
+      '</ul>' +
+      (best > 0 ? '<div class="all-right" id="examBestNote" style="margin-top:10px">🏆 내 최고 기록: <b>' + best + ' / 15</b></div>' : '') +
+      '<div class="quiz-actions"><button type="button" class="btn-primary btn-block" id="examStartBtn" data-act="exam-start">모의고사 시작 →</button></div>' +
+    '</div>';
+  }
+
+  function renderExamQuestion() {
+    var ex = state.exam;
+    var idx = Math.max(0, Math.min(state.examIdx, ex.ids.length - 1));
+    state.examIdx = idx;
+    var q = qById[ex.ids[idx]];
+    var pos = idx + 1, total = ex.ids.length;
+    var sel = ex.answers[q.id];
+    var opts = '';
+    for (var i = 0; i < q.opts.length; i++) {
+      opts += '<button type="button" class="opt' + (sel === i ? ' sel' : '') + '" data-act="exam-pick" data-opt="' + i + '" aria-pressed="' + (sel === i) + '">' +
+        '<span class="num">' + (i + 1) + '</span><span class="otxt">' + md(q.opts[i]) + '</span>' +
+        (sel === i ? '<span class="mark">●</span>' : '') + '</button>';
+    }
+    var sheet = '<div class="exam-sheet" id="examSheet"><h3>답안 현황 · 누르면 바로 이동</h3><div class="sheet-grid">';
+    ex.ids.forEach(function (id, i) {
+      var a = ex.answers[id] !== undefined;
+      sheet += '<button type="button" class="sheet-num' + (a ? ' ans' : '') + (i === idx ? ' cur' : '') + '" data-act="exam-jump" data-i="' + i + '" aria-label="' + (i + 1) + '번 문항' + (a ? ' 답함' : ' 미답') + '">' + (i + 1) + '</button>';
+    });
+    sheet += '</div></div>';
+
+    quizBody.innerHTML = '<article class="qcard" id="quizCard" data-kind="exam">' +
+      '<div class="qtop"><span class="badge">모의고사</span><span class="cpart">' + esc(q.topic) + '</span>' +
+        '<span class="qid" id="qId">' + esc(q.id) + '</span>' +
+        (sel !== undefined ? '<span class="pill ok">답함</span>' : '<span class="pill">미답</span>') + '</div>' +
+      '<div class="qmeta-row"><span>실전 모의고사 · <span class="pos">' + pos + ' / ' + total + '</span></span>' +
+        '<span class="exam-timer" id="examTimer" aria-label="남은 시간">⏱ ' + Core.fmtClock(examRemainingMs()) + '</span></div>' +
+      '<h2 class="qtitle" id="qTitle">' + md(q.q) + '</h2>' +
+      '<div class="opts" id="qOpts">' + opts + '</div>' +
+      '<div class="qnav-row">' +
+        '<button type="button" class="nav-btn" id="quizPrevBtn" data-act="exam-prev" aria-label="이전 문항"' + (idx === 0 ? ' disabled' : '') + '>◀</button>' +
+        '<span class="pos">' + pos + ' / ' + total + '</span>' +
+        '<button type="button" class="nav-btn" id="quizNextBtn" data-act="exam-next" aria-label="다음 문항"' + (idx === total - 1 ? ' disabled' : '') + '>▶</button>' +
+      '</div>' +
+      sheet +
+      '<div class="exam-bar">' +
+        '<button type="button" class="btn-ghost" id="examEndBtn" data-act="exam-end">모의고사 종료</button>' +
+        '<button type="button" class="btn-primary" id="examSubmitBtn" data-act="exam-submit">제출하기 →</button>' +
+      '</div>' +
+    '</article>';
+    var timerEl = $('examTimer');
+    if (timerEl && examRemainingMs() <= 60000) timerEl.classList.add('low');
+  }
+
+  function examPick(opt) {
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    var q = qById[ex.ids[state.examIdx]];
+    ex.answers[q.id] = opt;
+    renderQuiz();
+  }
+  function examJump(i) {
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    var n = Number(i);
+    if (n < 0 || n >= ex.ids.length) return;
+    state.examIdx = n;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function examNav(d) {
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    var n = state.examIdx + d;
+    if (n < 0 || n >= ex.ids.length) return;
+    state.examIdx = n;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function examSubmit() {
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    var unanswered = ex.ids.length - Object.keys(ex.answers).length;
+    openConfirm({
+      title: '모의고사를 제출할까요?',
+      desc: unanswered > 0 ? '아직 ' + unanswered + '문항을 풀지 않았어요. 지금 제출하면 미답 문항은 오답 처리돼요.' : '15문항 모두 풀었어요. 제출하면 바로 채점하고 문항별 해설을 보여 줘요.',
+      okText: '제출하고 채점',
+      okClass: 'btn-danger',
+      onOk: function () { finishExam('submit'); }
+    });
+  }
+  function examEnd() {
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    openConfirm({
+      title: '모의고사를 종료할까요?',
+      desc: '지금까지 답한 내용으로 채점돼요. 답하지 않은 문항은 오답 처리돼요.',
+      okText: '종료하고 채점',
+      okClass: 'btn-danger',
+      onOk: function () { finishExam('end'); }
+    });
+  }
+
+  function finishExam(reason) {
+    stopExamTimer();
+    var ex = state.exam;
+    if (!ex || ex.ended) return;
+    var qs = ex.ids.map(function (id) { return qById[id]; });
+    var g = Core.gradeMC(qs, ex.answers);
+    ex.ended = true;
+    ex.reason = reason || 'submit';
+    ex.score = g.correct;
+    qs.forEach(function (q) {
+      var pick = ex.answers[q.id];
+      var ok = pick !== undefined && Number(pick) === Number(q.a);
+      recordAnswer(q.id, ok);
+    });
+    var best = parseInt(lsGet(KEY.examBest) || '0', 10);
+    if (g.correct > best) { best = g.correct; lsSet(KEY.examBest, String(best)); }
+    ex.best = best;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+
+  function renderExamResult() {
+    var ex = state.exam;
+    var qs = ex.ids.map(function (id) { return qById[id]; });
+    var g = Core.gradeMC(qs, ex.answers);
+    var pc = Core.passCheck(g.correct, g.total, PASS_SCORE);
+    var wrongQs = g.wrong.map(function (id) { return qById[id]; });
+    var head = ex.reason === 'timeout' ? '⏰ 시간 종료 — 자동 제출' : '⏱️ 실전 모의고사 결과';
+    quizBody.innerHTML = '<div class="panel-card" id="examResult">' +
+      '<div class="result-hero">' +
+        '<span class="kicker" style="display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:4px 10px">' + head + '</span>' +
+        '<div class="score-big" id="examScoreTitle" style="margin-top:8px">' + g.correct + ' / ' + g.total + ' · ' + g.pct + '점</div>' +
+        '<div class="score-sub">합격선 80%(' + pc.need + '문항) · 최고 기록 ' + ex.best + ' / ' + g.total + '</div>' +
+        '<div class="pass-badge ' + (pc.passed ? 'pass' : 'fail') + '">' + (pc.passed ? '🎉 합격선 통과!' : '합격선까지 ' + pc.margin + '문항 남음') + '</div>' +
+      '</div>' +
+      '<div class="score-strip">' +
+        '<div class="score-box ok"><b>' + g.correct + '</b><span>맞음</span></div>' +
+        '<div class="score-box no"><b>' + (g.total - g.correct) + '</b><span>틀림 · 미답</span></div>' +
+        '<div class="score-box"><b>' + g.pct + '%</b><span>정답률</span></div>' +
+      '</div>' +
+      (wrongQs.length
+        ? wrongQuestionListHtml(wrongQs, ex.answers, 'examWrong')
+        : '<div class="all-right" id="examAllRight">🎉 15문항 모두 맞혔어요! 합격선 80%를 여유 있게 넘었어요.</div>') +
+      '<div class="result-actions">' +
+        (wrongQs.length ? '<button type="button" class="btn-primary btn-block" id="examReviewBtn" data-act="go-review" style="margin-bottom:8px">틀린 ' + wrongQs.length + '문항 오답 집중 복습 →</button>' : '') +
+        '<button type="button" class="btn-ghost" id="examRetryBtn" data-act="exam-start">🎲 새 15문항 다시 응시</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ── 오답 집중 복습 ── */
+  function renderReview() {
+    var list = wrongList();
+    if (!list.length) {
+      quizBody.innerHTML = '<div class="panel-card empty" id="emptyCard">' +
+        '<div class="emoji" aria-hidden="true">🎉</div>' +
+        '<h2>다시 볼 오답이 없어요</h2>' +
+        '<p>자가진단·모의고사·감점 덱에서 틀린 문항이 여기에 자동으로 모여요. 새 문제를 풀다 틀리면 오답노트에 쌓여요.</p>' +
+        '<button type="button" class="btn-primary btn-block" data-act="go-diag">무료 자가진단 풀기 →</button>' +
+        '<button type="button" class="btn-ghost" data-act="qmode" data-qmode="exam" style="margin-top:8px">실전 모의고사 보기 →</button>' +
+      '</div>';
+      return;
+    }
+    var idx = Math.max(0, Math.min(state.rvIdx, list.length - 1));
+    state.rvIdx = idx;
+    var id = list[idx];
+    var pos = idx + 1, total = list.length;
+
+    if (id[0] === 'D') {
+      var m = deckById[id];
+      var pill = status[m.id] === 'ok' ? '<span class="pill ok">⭕ 해결</span>' : '<span class="pill no">❌ 다시 보기</span>';
+      var body = '<div class="deck-front"><div class="mk" aria-hidden="true">⚠️</div>' +
+        '<span class="dtag">감점 포인트 #' + m.n + ' · 다시 보기</span>' +
+        '<p class="deck-point" id="deckPoint">' + md(m.point) + '</p></div>';
+      if (!state.rvReveal) {
+        body += '<div class="quiz-actions"><button type="button" class="btn-primary btn-block" id="rvRevealBtn" data-act="rv-reveal">이렇게 막는다 보기 →</button></div>';
+      } else {
+        body += '<div class="deck-fix" id="deckFix"><span class="flabel">💡 이렇게 막는다</span><p>' + md(m.fix) + '</p></div>' +
+          '<div class="grade-row">' +
+            '<button type="button" class="g-btn ok" id="rvOk" data-act="rv-ok">✅ 알았어요 — 오답에서 빼기</button>' +
+            '<button type="button" class="g-btn no" id="rvLater" data-act="rv-later">😅 또 볼래요</button>' +
+          '</div>' +
+          '<div class="quiz-actions"><button type="button" class="btn-ghost" data-act="rv-next">다음 오답 →</button></div>';
+      }
+      quizBody.innerHTML = '<article class="qcard" id="quizCard" data-kind="review-deck">' +
+        '<div class="qtop"><span class="badge">오답 집중 복습</span><span class="cpart">감점 덱</span>' +
+          '<span class="qid" id="qId">#' + m.n + '</span>' + pill + '</div>' +
+        '<div class="qmeta-row"><span>오답 집중 복습 · <span class="pos">' + pos + ' / ' + total + '</span></span><span>' + esc(m.id) + '</span></div>' +
+        body +
+        '<div class="qnav-row">' +
+          '<button type="button" class="nav-btn" id="quizPrevBtn" data-act="rv-prev" aria-label="이전 오답"' + (idx === 0 ? ' disabled' : '') + '>◀</button>' +
+          '<span class="pos">' + pos + ' / ' + total + '</span>' +
+          '<button type="button" class="nav-btn" id="quizNextBtn" data-act="rv-next" aria-label="다음 오답"' + (idx === total - 1 ? ' disabled' : '') + '>▶</button>' +
+        '</div>' +
+      '</article>';
+      return;
+    }
+
+    var q = qById[id];
+    var picked = state.rvPick && state.rvPick.qid === q.id ? state.rvPick.idx : undefined;
+    var answered = picked !== undefined;
+    var opts = '';
+    for (var i = 0; i < q.opts.length; i++) {
+      var cls = 'opt';
+      var mark = '';
+      if (answered) {
+        if (i === q.a) { cls += ' correct'; mark = '<span class="mark">✓</span>'; }
+        else if (i === picked) { cls += ' wrong'; mark = '<span class="mark">✕</span>'; }
+      }
+      opts += '<button type="button" class="' + cls + '" data-act="rv-opt" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="num">' + (i + 1) + '</span><span class="otxt">' + md(q.opts[i]) + '</span>' + mark + '</button>';
+    }
+    var why = '';
+    if (answered) {
+      var good = picked === q.a;
+      why = '<div class="why ' + (good ? 'ok' : 'no') + '" id="quizWhy" role="status"><b>' +
+        (good ? '⭕ 정답이에요!' : '❌ 아쉬워요 — 정답은 ' + (q.a + 1) + '번') + '</b><p>' + md(q.why) + '</p></div>' +
+        '<div class="quiz-actions"><button type="button" class="btn-primary btn-block" id="rvNextBtn" data-act="rv-next">' +
+        (pos === total ? '오답 복습 마치기 →' : '다음 오답 →') + '</button></div>';
+    }
+    var kind = id[0] === 'Q' ? '자가진단' : '모의고사';
+    quizBody.innerHTML = '<article class="qcard" id="quizCard" data-kind="review-mc">' +
+      '<div class="qtop"><span class="badge">오답 집중 복습</span><span class="cpart">' + esc(q.topic) + '</span>' +
+        '<span class="qid" id="qId">' + esc(q.id) + '</span><span class="pill no">❌ 다시 보기</span></div>' +
+      '<div class="qmeta-row"><span>오답 집중 복습 · <span class="pos">' + pos + ' / ' + total + '</span></span><span>' + kind + ' · 카드 ' + esc(q.card) + '</span></div>' +
+      '<h2 class="qtitle" id="qTitle">' + md(q.q) + '</h2>' +
+      '<div class="opts" id="qOpts">' + opts + '</div>' + why +
+      (answered ? '' : '<p class="hint-line">정답을 맞히면 오답노트에서 빠져요.</p>') +
+      '<div class="qnav-row">' +
+        '<button type="button" class="nav-btn" id="quizPrevBtn" data-act="rv-prev" aria-label="이전 오답"' + (idx === 0 ? ' disabled' : '') + '>◀</button>' +
+        '<span class="pos">' + pos + ' / ' + total + '</span>' +
+        '<button type="button" class="nav-btn" id="quizNextBtn" data-act="rv-next" aria-label="다음 오답"' + (idx === total - 1 ? ' disabled' : '') + '>▶</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function rvPickOpt(opt) {
+    var list = wrongList();
+    if (!list.length) return;
+    var q = qById[list[Math.min(state.rvIdx, list.length - 1)]];
+    if (!q || state.rvPick && state.rvPick.qid === q.id) return;
+    var good = Number(opt) === Number(q.a);
+    if (good) {
+      recordAnswer(q.id, true);
+      state.rvPick = null; state.rvReveal = false;
+      var rest = wrongList();
+      if (state.rvIdx >= rest.length) state.rvIdx = Math.max(0, rest.length - 1);
+      showToast('✅ 오답노트에서 뺐어요 · 남은 오답 ' + rest.length + '개', 1600);
+      renderQuiz();
+      return;
+    }
+    recordAnswer(q.id, false);
+    state.rvPick = { qid: q.id, idx: Number(opt) };
+    renderQuiz();
+  }
+  function rvNext(d) {
+    var list = wrongList();
+    if (!list.length) { renderQuiz(); return; }
+    var idx = Math.max(0, Math.min(state.rvIdx, list.length - 1)) + (d === undefined ? 1 : d);
+    if (idx >= list.length) idx = list.length - 1;
+    if (idx < 0) idx = 0;
+    state.rvIdx = idx;
+    state.rvPick = null; state.rvReveal = false;
+    renderQuiz();
+    scrollTopOf(quizChips);
+  }
+  function rvDeckOk() {
+    var list = wrongList();
+    if (!list.length) return;
+    var id = list[Math.min(state.rvIdx, list.length - 1)];
+    recordAnswer(id, true);
+    var rest = wrongList();
+    if (state.rvIdx >= rest.length) state.rvIdx = Math.max(0, rest.length - 1);
+    showToast('✅ 오답노트에서 뺐어요 · 남은 오답 ' + rest.length + '개', 1600);
+    state.rvReveal = false;
+    renderQuiz();
+  }
+  function rvDeckLater() {
+    showToast('📌 오답노트에 그대로 남겨 뒀어요', 1500);
+    rvNext(1);
+  }
+
+  /* ════════════════════════════════════════
+   *  치트시트 · A4 인쇄(PRO)
+   * ════════════════════════════════════════ */
+  function renderCheat() {
+    var h = '';
+    CHEAT.forEach(function (g) {
+      h += '<section class="cheat-group" data-group="' + esc(g.group) + '"><h2>' + esc(g.emoji) + ' ' + esc(g.group) + '</h2><div class="cheat-items">';
+      g.items.forEach(function (it) {
+        h += '<div class="cheat-item"><span class="ck">' + esc(it.k) + '</span><pre class="cc">' + esc(it.code) + '</pre><p class="cn">' + md(it.note) + '</p></div>';
+      });
+      h += '</div></section>';
+    });
+
+    if (!state.pro) {
+      h += '<div class="lock-panel" id="cheatLock"><span class="lp-tag">🔒 PRO</span>' +
+        '<h2>A4 인쇄 · PDF 전체 요약 치트시트</h2>' +
+        '<p>25장 카드 전체 코드 · 감점 TOP 10 · 부록 A/B/C 표 · D-7 복습 스케줄을 A4로 인쇄하거나 PDF로 저장할 수 있어요.</p>' +
+        '<ul><li>25장 카드 한 줄 요약 + 전체 코드</li><li>감점 TOP 10 — 이렇게 막는다</li><li>딥러닝 출력층·손실 표, 모델·평가·시각화 표</li><li>D-7 단기 복습 스케줄</li></ul>' +
+        '<button type="button" class="print-btn" id="printCheatBtn" data-act="print-cheat">🖨️ A4 인쇄 · PDF 요약 저장 <span class="lock-tag" id="printLockTag">🔒 PRO</span></button>' +
+      '</div>';
+    } else {
+      h += '<div class="pro-block" id="cheatPro">' +
+        '<div class="pro-head"><h2>📄 PRO 전체 요약 — 25장 · 감점 TOP 10 · 부록</h2><span class="pro-badge-soft">PRO</span></div>' +
+        '<button type="button" class="print-btn" id="printCheatBtn" data-act="print-cheat">🖨️ A4 인쇄 · PDF 요약 저장 <span class="lock-tag free" id="printLockTag">열림</span></button>' +
+        '<div class="pro-head"><h2>25장 한 줄 요약 + 전체 코드</h2></div>' +
+        '<div class="toggle-list" id="cheat25">' +
+        CARDS.map(function (c) {
+          return '<details><summary><span class="tid">' + esc(c.id) + '</span><span class="stitle">' + esc(c.title) + '</span><span class="arrow">▶</span></summary>' +
+            '<div class="td-body"><p class="cn" style="margin:0 0 6px">' + md(c.when) + '</p>' +
+            '<pre class="cc">' + esc(c.code) + '</pre>' +
+            '<p class="cn" style="margin-top:5px">💡 ' + md(c.tip) + '</p></div></details>';
+        }).join('') +
+        '</div>' +
+        '<div class="pro-head"><h2>🔥 감점 TOP 10</h2></div>' +
+        mistakesTableHtml() +
+        APPENDIX.map(function (a) {
+          return '<div class="pro-head"><h2>' + md(a.title) + '</h2></div>' + tableHtml(a.header, a.rows);
+        }).join('') +
+        '<div class="pro-head"><h2>🗓️ D-7 단기 복습 스케줄</h2></div>' +
+        scheduleTableHtml() +
+      '</div>';
+    }
+    cheatBody.innerHTML = h;
+  }
+
+  function tableHtml(header, rows) {
+    var h = '<div class="table-wrap"><table class="stable"><thead><tr>';
+    header.forEach(function (c) { h += '<th>' + md(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr>' + r.map(function (c) { return '<td>' + md(c) + '</td>'; }).join('') + '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function mistakesTableHtml() {
+    return '<div class="table-wrap" id="mistakesTable"><table class="stable"><thead><tr><th>#</th><th>자주 틀리는 포인트</th><th>이렇게 막는다</th></tr></thead><tbody>' +
+      MISTAKES.map(function (m) {
+        return '<tr><td>#' + m.n + '</td><td>' + md(m.point) + '</td><td>' + md(m.fix) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function scheduleTableHtml() {
+    return '<div class="table-wrap" id="scheduleTable"><table class="stable"><thead><tr><th>날짜</th><th>오늘의 목표</th><th>풀어 볼 카드</th></tr></thead><tbody>' +
+      SCHEDULE.map(function (r) {
+        return '<tr><td>' + md(r[0]) + '</td><td>' + md(r[1]) + '</td><td>' + md(r[2]) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function buildCheatPrint() {
+    var h = '<h1>🎓 AICE Associate 25선 — A4 요약 치트시트</h1>' +
+      '<p class="pr-sub">파이썬·판다스 1줄 요약 · C01–C25 전체 코드 · 감점 TOP 10 · 부록 A/B/C · D-7 스케줄 · ' + nowStamp() + ' · AICE 실전 허브 (paid-aice-hub)</p>';
+
+    h += '<h2>0. 시험 한눈에</h2><table><tbody>';
+    EXAMFACTS.forEach(function (r) { h += '<tr><th>' + md(r[0]) + '</th><td>' + md(r[1]) + '</td></tr>'; });
+    h += '</tbody></table>';
+    if (typeof EXAMAREAS !== 'undefined' && EXAMAREAS.length) {
+      h += '<table><thead><tr>' + EXAMAREAS.header.map(function (c) { return '<th>' + md(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      EXAMAREAS.rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + md(c) + '</td>'; }).join('') + '</tr>'; });
+      h += '</tbody></table>';
+    }
+    if (FLOW.length) {
+      h += '<table><thead><tr><th>단계</th><th>유형</th></tr></thead><tbody>';
+      FLOW.forEach(function (r) { h += '<tr><td>' + md(r[0]) + '</td><td>' + md(r[1]) + '</td></tr>'; });
+      h += '</tbody></table>';
+    }
+
+    h += '<h2>1. 파이썬·판다스 핵심 치트시트 (1줄 요약)</h2>';
+    CHEAT.forEach(function (g) {
+      h += '<h3>' + esc(g.emoji) + ' ' + esc(g.group) + '</h3>';
+      g.items.forEach(function (it) {
+        h += '<div class="pr-card"><b>' + esc(it.k) + '</b><pre class="pr-code">' + esc(it.code) + '</pre><div class="pr-meta">' + esc(String(it.note).replace(/`/g, '')) + '</div></div>';
+      });
+    });
+
+    h += '<h2>2. 코드 카드 C01–C25 전체 코드</h2>';
+    CARDS.forEach(function (c) {
+      h += '<div class="pr-card"><div><span class="pr-cid">' + esc(c.id) + '</span> <b>' + esc(c.title) + '</b> <span class="pr-meta">· ' + esc(c.exam) + ' · ' + esc(String(c.when).replace(/`/g, '')) + '</span></div>' +
+        '<pre class="pr-code">' + esc(c.code) + '</pre>' +
+        '<div class="pr-meta">TIP · ' + esc(String(c.tip).replace(/`/g, '')) + '</div></div>';
+    });
+
+    h += '<h2>3. 자주 틀리는 감점 포인트 TOP 10</h2><table><thead><tr><th>#</th><th>자주 틀리는 포인트</th><th>이렇게 막는다</th></tr></thead><tbody>';
+    MISTAKES.forEach(function (m) {
+      h += '<tr><td>' + m.n + '</td><td>' + md(m.point) + '</td><td>' + md(m.fix) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '<h2>4. 부록 — 시험장 퀵 레퍼런스</h2>';
+    APPENDIX.forEach(function (a) {
+      h += '<h3>' + md(a.title) + '</h3><table><thead><tr>' + a.header.map(function (c) { return '<th>' + md(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      a.rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + md(c) + '</td>'; }).join('') + '</tr>'; });
+      h += '</tbody></table>';
+    });
+
+    h += '<h2>5. D-7 단기 복습 스케줄</h2><table><thead><tr><th>날짜</th><th>오늘의 목표</th><th>풀어 볼 카드</th></tr></thead><tbody>';
+    SCHEDULE.forEach(function (r) { h += '<tr><td>' + md(r[0]) + '</td><td>' + md(r[1]) + '</td><td>' + md(r[2]) + '</td></tr>'; });
+    h += '</tbody></table>';
+
+    h += '<p class="pr-note">※ 공개된 출제범위 안의 일반 파이썬 실습 코드를 정리한 독립 학습 자료이며 출제기관 공식 교재가 아닙니다. 실제 시험 문제·답안을 담고 있지 않으며 합격을 보장하지 않습니다. 2027년 회차의 시험 일정·응시료·문항 수·배점·오픈북 규정은 바뀔 수 있으니 접수 전 공식 홈페이지 최신 출제요강을 꼭 확인하세요.</p>' +
+      '<p class="pr-foot">AICE 실전 허브 · paid-aice-hub · 무료 체험 → PRO 1,900원</p>';
+    return h;
+  }
+
+  function printCheat() {
+    if (!state.pro) {
+      openPaywall('A4 인쇄·PDF 요약 치트시트는 PRO 전용이에요. 지금 화면의 1줄 요약은 무료로 계속 볼 수 있어요.');
+      return;
+    }
+    printReport.innerHTML = buildCheatPrint();
+    try { window.print(); } catch (e) {}
+  }
+
+  /* ════════════════════════════════════════
+   *  탭 · 렌더
+   * ════════════════════════════════════════ */
+  function setTab(tab) {
+    state.tab = tab;
+    panelCards.hidden = tab !== 'cards';
+    panelQuiz.hidden = tab !== 'quiz';
+    panelCheat.hidden = tab !== 'cheat';
+    tabCards.setAttribute('aria-selected', String(tab === 'cards'));
+    tabQuiz.setAttribute('aria-selected', String(tab === 'quiz'));
+    tabCheat.setAttribute('aria-selected', String(tab === 'cheat'));
+    tabCards.tabIndex = tab === 'cards' ? 0 : -1;
+    tabQuiz.tabIndex = tab === 'quiz' ? 0 : -1;
+    tabCheat.tabIndex = tab === 'cheat' ? 0 : -1;
+    if (tab === 'cards') renderCards();
+    else if (tab === 'quiz') renderQuiz();
+    else renderCheat();
+  }
+
+  function render() {
+    renderCards();
+    renderQuiz();
+    if (state.tab === 'cheat') renderCheat();
+  }
+
+  /* ════════════════════════════════════════
+   *  이벤트
+   * ════════════════════════════════════════ */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'part') { partChipClick(el.getAttribute('data-filter')); return; }
+    if (act === 'pick-card') { pickCardFromList(el.getAttribute('data-cid')); return; }
+    if (act === 'card-prev') { cardPrev(); return; }
+    if (act === 'card-next') { cardNext(); return; }
+    if (act === 'learn') { toggleLearn(); return; }
+    if (act === 'copy') { copyCurrentCode(); return; }
+    if (act === 'conv-back') { state.showConversion = false; if (isLocked(state.cardId)) state.cardId = 'C08'; renderCards(); scrollTopOf(cardBody); return; }
+    if (act === 'open-code') { openPaywall('이미 결제하셨다면 자동 전달 메시지의 잠금 해제 코드를 아래에 넣어 주세요.', true); return; }
+    if (act === 'go-diag') { setTab('quiz'); setQuizMode('diag'); return; }
+    if (act === 'go-review') { setTab('quiz'); setQuizMode('review'); return; }
+    if (act === 'qmode') { setQuizMode(el.getAttribute('data-qmode')); return; }
+
+    if (act === 'diag-pick') { pickDiag(Number(el.getAttribute('data-opt'))); return; }
+    if (act === 'diag-next') { nextDiag(); return; }
+    if (act === 'diag-prev') { prevDiag(); return; }
+    if (act === 'diag-retry') { retryDiag(); return; }
+
+    if (act === 'deck-reveal') { deckReveal(); return; }
+    if (act === 'deck-ok') { deckGrade('ok'); return; }
+    if (act === 'deck-no') { deckGrade('no'); return; }
+    if (act === 'deck-prev') { deckNav(-1); return; }
+    if (act === 'deck-next') { deckNav(1); return; }
+    if (act === 'deck-restart') { deckRestart(); return; }
+
+    if (act === 'exam-start') { startExam(); return; }
+    if (act === 'exam-pick') { examPick(Number(el.getAttribute('data-opt'))); return; }
+    if (act === 'exam-prev') { examNav(-1); return; }
+    if (act === 'exam-next') { examNav(1); return; }
+    if (act === 'exam-jump') { examJump(el.getAttribute('data-i')); return; }
+    if (act === 'exam-submit') { examSubmit(); return; }
+    if (act === 'exam-end') { examEnd(); return; }
+
+    if (act === 'rv-opt') { rvPickOpt(Number(el.getAttribute('data-opt'))); return; }
+    if (act === 'rv-next') { rvNext(1); return; }
+    if (act === 'rv-prev') { rvNext(-1); return; }
+    if (act === 'rv-reveal') { state.rvReveal = true; renderQuiz(); return; }
+    if (act === 'rv-ok') { rvDeckOk(); return; }
+    if (act === 'rv-later') { rvDeckLater(); return; }
+
+    if (act === 'print-cheat') { printCheat(); return; }
+  });
+
+  /* 탭 */
+  tabCards.addEventListener('click', function () { setTab('cards'); });
+  tabQuiz.addEventListener('click', function () { setTab('quiz'); });
+  tabCheat.addEventListener('click', function () { setTab('cheat'); });
+
+  /* 카드 목록 토글 */
+  cardListToggle.addEventListener('click', function () {
+    state.cardListOpen = !state.cardListOpen;
+    renderCardList();
+  });
+
+  /* 테마 */
+  themeBtn.addEventListener('click', function () {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+  });
+
+  /* 초기화 */
+  resetBtn.addEventListener('click', askReset);
+
+  /* 페이월 폼·닫기 */
+  pwForm.addEventListener('submit', handleSubmitCode);
+  pwClose.addEventListener('click', function () { closeModal(paywallModal); });
+  paywallModal.addEventListener('click', function (ev) { if (ev.target === paywallModal) closeModal(paywallModal); });
+
+  /* 확인 모달 */
+  cfCancel.addEventListener('click', function () { closeConfirm(false); });
+  cfOk.addEventListener('click', function () { closeConfirm(true); });
+  confirmModal.addEventListener('click', function (ev) { if (ev.target === confirmModal) closeConfirm(false); });
+
+  /* ESC */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      var open = openModals();
+      if (open.length) {
+        var top = open[open.length - 1];
+        if (top === confirmModal) closeConfirm(false); else closeModal(top);
+      }
+    }
+  });
+
+  /* ════════════════════════════════════════
+   *  초기화
+   * ════════════════════════════════════════ */
+  function initView() {
+    if (state.pro) {
+      state.cardId = 'C01';
+      state.showConversion = false;
+    } else {
+      var firstUndone = null;
+      for (var i = 0; i < FREE_IDS.length; i++) { if (!cardDone[FREE_IDS[i]]) { firstUndone = FREE_IDS[i]; break; } }
+      if (firstUndone === null) { state.cardId = FREE_IDS[FREE_IDS.length - 1]; state.showConversion = true; }
+      else { state.cardId = firstUndone; state.showConversion = false; }
+    }
+    var firstUngraded = -1;
+    for (var j = 0; j < DIAG.length; j++) { var st = status[DIAG[j].id]; if (st !== 'ok' && st !== 'no') { firstUngraded = j; break; } }
+    state.diagIdx = firstUngraded === -1 ? 0 : firstUngraded;
+  }
+
+  applyTheme(currentTheme, false);
+  initView();
+  render();
+  setTab('cards');
+
+  /* 테스트·디버그용 읽기 전용 스냅샷 */
+  window.__AICE_HUB__ = {
+    snapshot: function () {
+      return {
+        pro: state.pro, tab: state.tab, cardId: state.cardId, cardFilter: state.cardFilter,
+        showConversion: state.showConversion, cardListOpen: state.cardListOpen,
+        cardDone: Object.keys(cardDone),
+        quizMode: state.quizMode, diagIdx: state.diagIdx, diagDone: state.diagDone,
+        deckIdx: state.deckIdx, deckReveal: state.deckReveal, deckDone: state.deckDone,
+        status: JSON.parse(JSON.stringify(status)),
+        wrongList: wrongList(),
+        examIds: state.exam ? state.exam.ids.slice() : null,
+        examAnswers: state.exam ? JSON.parse(JSON.stringify(state.exam.answers)) : null,
+        examEnded: state.exam ? !!state.exam.ended : null,
+        examScore: state.exam && state.exam.ended ? state.exam.score : null,
+        examBest: state.exam && state.exam.ended ? state.exam.best : null,
+        examReason: state.exam ? state.exam.reason : null,
+        examIdx: state.examIdx,
+        rvIdx: state.rvIdx,
+        totalCards: CARDS.length, freeCount: FREE_COUNT,
+        diagCount: DIAG.length, mockPool: MOCK.length, mockMinutes: MOCK_MINUTES,
+        codeHashes: CODE_HASHES.slice(),
+        price: META.price, priceFull: META.priceFull, payUrl: PAY_URL
+      };
+    }
+  };
+})();
+
+</script>
+</body>
+</html>

@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>무료 도구 &amp; 크롬 확장 허브 | Free Tools Hub</title>
-<meta name="description" content="직접 만든 무료 웹 도구(전기기사 실기 100선+KEC 계산기, 슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice), 생활 도구함 스토어(900원~)를 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
+<meta name="description" content="직접 만든 무료 웹 도구(전기기사 실기 100선+KEC 계산기, AICE Associate 25선 실전 합격 허브, 슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice), 생활 도구함 스토어(900원~)를 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
 <meta name="author" content="tjdgml1000">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무료 도구 &amp; 크롬 확장 허브">
 <meta property="og:title" content="무료 도구 &amp; 크롬 확장 허브">
-<meta property="og:description" content="전기기사 실기 100선+KEC 계산기·슬립타임·트립스플릿 무료 웹 도구와 크롬 확장 3종, 생활 도구함 스토어(900원~)를 한곳에. 광고·트래커 0개.">
+<meta property="og:description" content="전기기사 실기 100선+KEC 계산기·AICE Associate 25선 실전 합격 허브·슬립타임·트립스플릿 무료 웹 도구와 크롬 확장 3종, 생활 도구함 스토어(900원~)를 한곳에. 광고·트래커 0개.">
 <meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="무료 도구 &amp; 크롬 확장 허브">
-<meta name="twitter:description" content="무료 웹 도구 2종과 크롬 확장 3종을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
+<meta name="twitter:description" content="무료 웹 도구 4종과 크롬 확장 3종을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
 <link rel="icon" href="data:,">
 <style>
 :root {
@@ -68,6 +68,7 @@
 .t-ytnote    { --accent: #c81e3a; --accent-soft: #fdecef; --on-accent: #ffffff; }
 .t-unitprice { --accent: #047857; --accent-soft: #e6f6ef; --on-accent: #ffffff; }
 .t-elec      { --accent: #b45309; --accent-soft: #fff1de; --on-accent: #ffffff; }
+.t-aice      { --accent: #1d4ed8; --accent-soft: #e3ecff; --on-accent: #ffffff; }
 @media (prefers-color-scheme: dark) {
   .t-sleeptime { --accent: #a5b4fc; --accent-soft: #22264a; --on-accent: #141736; }
   .t-tripsplit { --accent: #5eead4; --accent-soft: #103a35; --on-accent: #04231f; }
@@ -75,6 +76,7 @@
   .t-ytnote    { --accent: #ff93a6; --accent-soft: #3d1a22; --on-accent: #3a0d16; }
   .t-unitprice { --accent: #5fe0a8; --accent-soft: #103125; --on-accent: #04231a; }
   .t-elec      { --accent: #fbbf24; --accent-soft: #3a2c10; --on-accent: #1a1200; }
+  .t-aice      { --accent: #93b4ff; --accent-soft: #1b2a52; --on-accent: #0b1530; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -542,7 +544,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide header-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">T</span>무료 도구 &amp; 크롬 확장 허브</a>
     <nav class="header-nav" aria-label="페이지 바로가기">
-      <a href="#tools">도구 6종</a>
+      <a href="#tools">도구 7종</a>
       <a href="#store">스토어</a>
       <a href="#privacy">개인정보처리방침</a>
     </nav>
@@ -553,9 +555,9 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <section class="hero" aria-labelledby="hub-title">
     <p class="eyebrow">Free Tools · Chrome Extensions</p>
     <h1 id="hub-title">직접 만든 무료 도구와 크롬 확장을 한곳에</h1>
-    <p class="hero-lead">전기기사 실기 100선 퀴즈·KEC 계산기, 수면 계산기, 여행 경비 정산, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 무료 도구는 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
+    <p class="hero-lead">전기기사 실기 100선 퀴즈·KEC 계산기, AICE Associate 25선 실전 합격 허브, 수면 계산기, 여행 경비 정산, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 무료 도구는 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
     <ul class="hero-stats">
-      <li><strong>3</strong> 웹 도구·앱 <span class="badge badge--live">라이브</span></li>
+      <li><strong>4</strong> 웹 도구·앱 <span class="badge badge--live">라이브</span></li>
       <li><strong>3</strong> 크롬 확장 <span class="badge badge--soon">스토어 출시 준비중</span></li>
       <li><strong>900원~</strong> 생활 도구함 스토어</li>
       <li><strong>0</strong> 광고·트래커</li>
@@ -573,7 +575,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
 
   <section class="section" id="tools" aria-labelledby="tools-title">
     <div class="section-head">
-      <h2 id="tools-title">만든 도구 6종</h2>
+      <h2 id="tools-title">만든 도구 7종</h2>
       <p>웹 도구는 바로 사용, 크롬 확장은 스토어 출시 준비중입니다.</p>
     </div>
 
@@ -602,6 +604,31 @@ main { padding-top: 28px; padding-bottom: 44px; }
             <a class="link-sub" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 결제하고 바로 열기 (2,900원) →</a>
             <a class="link-sub" href="elec-hub/guides/">전기기사 실기·KEC 가이드 10편 보기 →</a>
             <a class="link-sub" href="elec-hub/calc/">전기기사 계산기 5종 무료로 쓰기 →</a>
+          </div>
+        </div>
+      </article>
+      <!-- AICE Associate 25선 실전 합격 허브 (웹 앱 · 무료 8카드+진단 퀴즈 / PRO 1,900원) -->
+      <article class="tool-card tool-card--feature t-aice" id="aice-hub">
+        <a class="thumb" href="aice-hub/" tabindex="-1" aria-hidden="true">
+          <img src="hub/thumb-aice-hub.webp" width="600" height="315" alt="" decoding="async">
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="badge badge--live">라이브</span>
+            <span class="kind">웹 앱 · 무료 8카드+진단 퀴즈 / PRO 1,900원</span>
+          </div>
+          <h3>AICE Associate 25선 실전 합격 허브</h3>
+          <p class="sub">AICE Hub — 파이썬·판다스 코드 카드 25장 &amp; 실전 모의고사 15문항</p>
+          <p class="desc">AICE Associate 대비 파이썬·판다스 코드 카드 25선(C01–C25)을 무료 8장과 자가진단 8문항으로 먼저 체험하고, PRO(1,900원)에서 나머지 17장·감점 TOP 10 집중 덱·실전 모의고사 15문항(15분 타이머)·오답 집중 복습·A4 인쇄 치트시트를 엽니다.</p>
+          <ul class="tags">
+            <li>무료 카드 8장</li>
+            <li>자가진단 8문항</li>
+            <li>모의고사 15문항</li>
+            <li>PRO 1,900원</li>
+          </ul>
+          <div class="card-actions">
+            <a class="btn" href="aice-hub/">무료 8카드·진단 퀴즈 체험하기 →</a>
+            <a class="link-sub" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 결제하고 바로 열기 (1,900원) →</a>
           </div>
         </div>
       </article>
@@ -759,7 +786,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide">
     <nav class="footer-tools" aria-label="다른 무료 도구">
       <span>다른 무료 도구:</span>
-      <a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a>
+      <a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="aice-hub/">AICE Associate 25선 실전 합격 허브</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a>
     </nav>
     <p class="footer-tools"><span>유료 자료:</span> <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~)</a></p>
     <p>문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
