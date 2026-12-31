@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>무료 도구 &amp; 크롬 확장 허브 | Free Tools Hub</title>
-<meta name="description" content="직접 만든 무료 웹 도구(전기기사 실기 100선+KEC 계산기, AICE Associate 25선 실전 합격 허브, 부가세 10초 계산기·견적서 A4 인쇄기, 손익분기점(BEP) 계산기, 슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice), 생활 도구함 스토어(900원~)를 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
+<meta name="description" content="직접 만든 무료 웹 도구(전기기사 실기 100선+KEC 계산기, AICE Associate 25선 실전 합격 허브, 부가세 10초 계산기·견적서 A4 인쇄기, 손익분기점(BEP) 계산기, 자영업 원가·배달 마진 계산기, 슬립타임 수면주기 계산기, 트립스플릿 여행 경비 정산기)와 크롬 확장 프로그램(ChatPack, YT Note, UnitPrice), 생활 도구함 스토어(900원~)를 모은 허브. 광고·추적 없이 브라우저 안에서만 동작하며, 확장 프로그램 3종의 개인정보처리방침을 제공합니다.">
 <meta name="author" content="tjdgml1000">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무료 도구 &amp; 크롬 확장 허브">
 <meta property="og:title" content="무료 도구 &amp; 크롬 확장 허브">
-<meta property="og:description" content="전기기사 실기 100선+KEC 계산기·AICE Associate 25선 실전 합격 허브·부가세 10초 계산기·손익분기점(BEP) 계산기·슬립타임·트립스플릿 무료 웹 도구와 크롬 확장 3종, 생활 도구함 스토어(900원~)를 한곳에. 광고·트래커 0개.">
+<meta property="og:description" content="전기기사 실기 100선+KEC 계산기·AICE Associate 25선 실전 합격 허브·부가세 10초 계산기·손익분기점(BEP) 계산기·자영업 원가·배달 마진 계산기·슬립타임·트립스플릿 무료 웹 도구와 크롬 확장 3종, 생활 도구함 스토어(900원~)를 한곳에. 광고·트래커 0개.">
 <meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="무료 도구 &amp; 크롬 확장 허브">
-<meta name="twitter:description" content="무료 웹 도구 6종과 크롬 확장 3종을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
+<meta name="twitter:description" content="무료 웹 도구 7종과 크롬 확장 3종을 한곳에. 광고·트래커 0개, 데이터 수집 없음.">
 <link rel="icon" href="data:,">
 <style>
 :root {
@@ -71,6 +71,7 @@
 .t-aice      { --accent: #1d4ed8; --accent-soft: #e3ecff; --on-accent: #ffffff; }
 .t-b2bquote  { --accent: #1f4e79; --accent-soft: #e3edf7; --on-accent: #ffffff; }
 .t-b2bbep    { --accent: #1f6e5a; --accent-soft: #e1f1ec; --on-accent: #ffffff; }
+.t-b2bmargin { --accent: #c2410c; --accent-soft: #fce9e1; --on-accent: #ffffff; }
 @media (prefers-color-scheme: dark) {
   .t-sleeptime { --accent: #a5b4fc; --accent-soft: #22264a; --on-accent: #141736; }
   .t-tripsplit { --accent: #5eead4; --accent-soft: #103a35; --on-accent: #04231f; }
@@ -81,6 +82,7 @@
   .t-aice      { --accent: #93b4ff; --accent-soft: #1b2a52; --on-accent: #0b1530; }
   .t-b2bquote  { --accent: #7fb0e0; --accent-soft: #16283c; --on-accent: #0a1a2c; }
   .t-b2bbep    { --accent: #5cc9a7; --accent-soft: #123129; --on-accent: #04231a; }
+  .t-b2bmargin { --accent: #ff8a5c; --accent-soft: #3a2318; --on-accent: #1b1109; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -568,7 +570,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide header-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">T</span>무료 도구 &amp; 크롬 확장 허브</a>
     <nav class="header-nav" aria-label="페이지 바로가기">
-      <a href="#tools">도구 9종</a>
+      <a href="#tools">도구 10종</a>
       <a href="#store">스토어</a>
       <a href="#privacy">개인정보처리방침</a>
     </nav>
@@ -579,9 +581,9 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <section class="hero" aria-labelledby="hub-title">
     <p class="eyebrow">Free Tools · Chrome Extensions</p>
     <h1 id="hub-title">직접 만든 무료 도구와 크롬 확장을 한곳에</h1>
-    <p class="hero-lead">전기기사 실기 100선 퀴즈·KEC 계산기, AICE Associate 25선 실전 합격 허브, 수면 계산기, 여행 경비 정산, B2B 견적·부가세 계산기, 손익분기점(BEP) 계산기, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 무료 도구는 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
+    <p class="hero-lead">전기기사 실기 100선 퀴즈·KEC 계산기, AICE Associate 25선 실전 합격 허브, 수면 계산기, 여행 경비 정산, B2B 견적·부가세 계산기, 손익분기점(BEP) 계산기, 자영업 원가·배달 마진 계산기, AI 대화 내보내기, 유튜브 노트, 단위당 가격 배지. 무료 도구는 광고·추적·데이터 수집 없이 브라우저 안에서만 동작합니다.</p>
     <ul class="hero-stats">
-      <li><strong>6</strong> 웹 도구·앱 <span class="badge badge--live">라이브</span></li>
+      <li><strong>7</strong> 웹 도구·앱 <span class="badge badge--live">라이브</span></li>
       <li><strong>3</strong> 크롬 확장 <span class="badge badge--soon">스토어 출시 준비중</span></li>
       <li><strong>900원~</strong> 생활 도구함 스토어</li>
       <li><strong>0</strong> 광고·트래커</li>
@@ -599,7 +601,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
 
   <section class="section" id="tools" aria-labelledby="tools-title">
     <div class="section-head">
-      <h2 id="tools-title">만든 도구 9종</h2>
+      <h2 id="tools-title">만든 도구 10종</h2>
       <p>웹 도구는 바로 사용, 크롬 확장은 스토어 출시 준비중입니다.</p>
     </div>
 
@@ -780,11 +782,11 @@ main { padding-top: 28px; padding-bottom: 44px; }
       </article>
     </div>
 
-    <!-- B2B·창업자 무료 계산기 2종 (견적·부가세 / 손익분기점 BEP) -->
+    <!-- B2B·창업자·자영업 무료 계산기 3종 (견적·부가세 / 손익분기점 BEP / 자영업 원가·배달 마진) -->
     <div class="subgroup" id="b2b">
       <div class="subgroup-head">
-        <h3 id="b2b-title">B2B·창업자 무료 계산기 2종</h3>
-        <p>사장님·프리랜서가 바로 쓰는 견적·부가세 계산기와 손익분기점(BEP) 계산기 — 둘 다 무료, 브라우저에서만 계산합니다.</p>
+        <h3 id="b2b-title">B2B·창업자·자영업 무료 계산기 3종</h3>
+        <p>사장님·프리랜서가 바로 쓰는 견적·부가세, 손익분기점(BEP), 자영업 원가·배달 마진 계산기 — 셋 다 무료, 브라우저에서만 계산합니다.</p>
       </div>
       <div class="tool-grid" aria-labelledby="b2b-title">
         <!-- 부가세 10초 계산기 · 견적서 A4 인쇄기 -->
@@ -835,6 +837,31 @@ main { padding-top: 28px; padding-bottom: 44px; }
             </div>
           </div>
         </article>
+        <!-- 자영업 원가·배달 마진 계산기 -->
+        <article class="tool-card tool-card--web t-b2bmargin" id="b2b-margin">
+          <a class="thumb" href="b2b/margin/" tabindex="-1" aria-hidden="true">
+            <img src="hub/thumb-b2b-margin.webp" width="600" height="315" alt="" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge badge--live">라이브</span>
+              <span class="kind">웹 계산기 · 무료 / 엑셀 8시트 5,900원</span>
+            </div>
+            <h4>자영업 원가·배달 마진 계산기</h4>
+            <p class="sub">Owner Margin — 주문 1건 진짜 남는 돈 &amp; 채널별 손익 비교</p>
+            <p class="desc">판매가·재료원가·중개·결제 수수료·배달비·포장비를 넣으면 주문 1건의 통장 입금·남는 돈·마진율을 10초에 계산합니다. 홀·포장·배달앱 A/B/C 3사 비교, 목표 마진 적정 판매가 역산, 월 손익분기 주문 수까지 한 번에 확인하세요.</p>
+            <ul class="tags">
+              <li>1건 남는 돈·마진율</li>
+              <li>채널 5종 비교</li>
+              <li>적정 판매가 역산</li>
+              <li>월 손익분기</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn" href="b2b/margin/">무료 계산기 바로 쓰기 →</a>
+              <a class="link-sub" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">전 메뉴 원가·배달 마진 엑셀 8시트 (5,900원) →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -868,7 +895,7 @@ main { padding-top: 28px; padding-bottom: 44px; }
   <div class="wrap wrap--wide">
     <nav class="footer-tools" aria-label="다른 무료 도구">
       <span>다른 무료 도구:</span>
-      <a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="aice-hub/">AICE Associate 25선 실전 합격 허브</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/quote/">부가세·견적서 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/bep/">손익분기점(BEP) 계산기</a>
+      <a href="elec-hub/">전기기사 실기 100선</a><span class="footer-sep" aria-hidden="true">·</span><a href="aice-hub/">AICE Associate 25선 실전 합격 허브</a><span class="footer-sep" aria-hidden="true">·</span><a href="elec-hub/guides/">전기기사·KEC 가이드 10편</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/sleeptime/">슬립타임</a><span class="footer-sep" aria-hidden="true">·</span><a href="https://tjdgml1000.github.io/tripsplit/">트립스플릿</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/quote/">부가세·견적서 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/bep/">손익분기점(BEP) 계산기</a><span class="footer-sep" aria-hidden="true">·</span><a href="b2b/margin/">자영업 원가·배달 마진 계산기</a>
     </nav>
     <p class="footer-tools"><span>유료 자료:</span> <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어 (900원~)</a></p>
     <p>문의 / Contact: <a class="email" href="mailto:tjdgml1000@gmail.com">tjdgml1000@gmail.com</a></p>
