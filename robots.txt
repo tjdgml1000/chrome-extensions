@@ -1,0 +1,19 @@
+# 전기 실무 허브 (GitHub Pages) robots.txt
+# 검색엔진과 AI 검색·인용 봇의 페이지 접근을 허용합니다.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://tjdgml1000.github.io/chrome-extensions/sitemap.xml

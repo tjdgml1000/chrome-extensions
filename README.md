@@ -6,6 +6,8 @@
 
 - 허브: https://tjdgml1000.github.io/chrome-extensions/
 - 전기기사 실기 100선 + KEC 계산기 (무료 15문항 체험 · PRO 2,900원): https://tjdgml1000.github.io/chrome-extensions/elec-hub/
+- 전기기사 실기·KEC 가이드 10편 (2027 시험일정·전압강하·접지·차단기·변압기·역률·%Z·조명·허용전류·감점 TOP 10): https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/
+- sitemap.xml · robots.txt · llms.txt (AI 검색 인용용 색인): https://tjdgml1000.github.io/chrome-extensions/llms.txt
 - 슬립타임 (수면주기 계산기): https://tjdgml1000.github.io/sleeptime/
 - 트립스플릿 v1.1 (일본 여행 환전 정산): https://tjdgml1000.github.io/tripsplit/
 - 생활 도구함 스토어 (실무 PDF·템플릿 900원~): https://litt.ly/dailykitlab
@@ -31,6 +33,8 @@
 .
 ├── index.html                # 무료 도구 & 크롬 확장 허브 (단일 HTML + 인라인 CSS, 외부 요청 0)
 ├── elec-hub/                 # 전기기사 실기 100선 + KEC 계산기 (단일 정적 HTML · favicon.svg · og-image.png)
+│   └── guides/               # 전기기사·KEC 가이드 10편 + 목차 허브 (정적 HTML · Article/FAQPage JSON-LD)
+├── sitemap.xml · robots.txt · llms.txt   # 검색·AI 봇용 색인 (가이드 11개 URL 포함)
 ├── hub/                      # 허브 카드용 스크린샷 썸네일 6종 (WebP, 저장소 내 원본에서 축소)
 ├── chatpack.html · yt-note.html · unitprice.html   # 개인정보처리방침 정적 페이지 (GitHub Pages 루트)
 ├── 01-yt-transcript-note/    # YT Note 확장 소스 · README · PRIVACY.md · store/

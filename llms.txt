@@ -1,0 +1,44 @@
+# 전기 실무 허브 (Elec Hub) — 전기기사 실기·KEC 계산 가이드
+
+> 공개 한국전기설비규정(KEC) 조항·공식 계산식, 큐넷 공개 시험일정, 자체 제작 예시로 만든 한국어 학습·실무 참고 사이트입니다. 무료 15문항 체험 퀴즈와 KEC 전압강하·허용전류·차단기 간이 계산기를 무료 웹 앱으로 제공하고, 실기 100선 전체·모의고사·계산기 PDF 리포트는 유료(PRO 2,900원)입니다. 광고·추적·외부 요청 없이 정적 HTML로 동작합니다.
+
+## 핵심 사실 (2026-12-31 확인)
+- 2027년 전기기사 1회 필기 원서접수: 2027-01-18(월) 10:00 ~ 2027-01-21(목) 18:00 (큐넷 공고 제2026-195호)
+- 2027년 1회 필기 시험기간: 2027-02-12 ~ 03-02 · 필기 발표: 03-10 · 실기 접수: 03-22 ~ 03-25 · 실기(필답형) 시험일: 04-18(일) · 최종 발표: 06-11(2차)
+- 2027년 2회: 필기 접수 04-12~04-15, 필기 05-07~05-26, 실기 접수 06-15~06-18, 필답형 07-10(토)
+- 2027년 3회: 필기 접수 07-20~07-23, 필기 08-13~09-01, 실기 접수 09-21~09-24, 필답형 11-06(토) 09:30
+- 응시료(2026년 공시): 필기 19,400원 · 실기 22,600원
+- 합격 기준: 필기 5과목 각 20문항(총 100문항, 150분) 과목당 40점 이상·평균 60점 이상 / 실기 필답형 150분, 100점 만점 60점 이상
+- 2026년 합격률: 필기 30.2%(66,816명 중 20,197명) · 실기 31.2%(38,894명 중 12,152명)
+- KEC 232.3.9 허용 전압강하: 저압 수전 조명 3%·기타 5%, 고압 이상 수전 조명 6%·기타 8% (100m 초과 1m당 0.005% 가산, 최대 +0.5%)
+- KEC 142.5 변압기 중성점 접지저항: 일반 150/Ig, 저압 대지전압 150V 초과 시 1~2초 차단 300/Ig, 1초 이내 차단 600/Ig
+
+## 무료 웹 도구 6종
+- [전기기사 실기 100선 퀴즈 + KEC 전압강하·허용전류·차단기 계산기](https://tjdgml1000.github.io/chrome-extensions/elec-hub/): 실기 단답·계산공식 100선 퀴즈(무료 15문항 체험), KEC 232.3.9 전압강하 계산기, 허용전류·차단기 간이 선정표. PRO 2,900원에서 나머지 85문항·오답 집중 복습·모의고사 20문항·PDF 리포트 제공.
+- [슬립타임](https://tjdgml1000.github.io/sleeptime/): 90분 수면주기 계산기(무료, .ics 캘린더 저장)
+- [트립스플릿](https://tjdgml1000.github.io/tripsplit/): 일본 여행 경비 정산 계산기(무료)
+- [ChatPack](https://tjdgml1000.github.io/chrome-extensions/chatpack.html): AI 대화를 Markdown·PDF로 내보내는 크롬 확장
+- [YT Note](https://tjdgml1000.github.io/chrome-extensions/yt-note.html): 유튜브 자막을 타임스탬프 노트로 정리하는 크롬 확장
+- [UnitPrice](https://tjdgml1000.github.io/chrome-extensions/unitprice.html): 쇼핑몰 단위당 가격 배지 크롬 확장
+- 무료 도구 허브: https://tjdgml1000.github.io/chrome-extensions/
+
+## 전기기사·KEC 가이드 10편 (전체 무료 공개)
+- [2027년 전기기사 1·2·3회 시험일정·응시료·합격률 총정리](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/2027-schedule.html): 2027년 전기기사 1·2·3회 필기·실기 원서접수, CBT 시험기간, 필답형 시험일, 합격 발표일과 응시료(필기 19,400원·실기 22,600원), 2026년 합격률 30.2%·31.2%를 큐넷 공고 기준으로 정리했습니다.
+- [KEC 232.3.9 저압 전압강하 계산 공식·예제·허용치 표 (단상·3상)](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/kec-voltage-drop.html): KEC 232.3.9 수용가설비 허용 전압강하(저압 조명 3%·기타 5%, 고압 이상 6%·8%, 100m 초과 가산 최대 0.5%)와 단상 2선·3상 3선·3상 4선 전압강하 공식, 숫자 예제를 정리했습니다.
+- [KEC 접지시스템(TN·TT·IT)·접지저항·등전위본딩 실기 정리](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/kec-grounding-system.html): KEC 141·142·203 기준 접지시스템 구분(계통·보호·피뢰접지), TN·TT·IT 계통접지 비교, 변압기 중성점 접지저항 150/Ig·300/Ig·600/Ig, 접지극 매설 0.75m, 보호도체 단면적, 등전위본딩을 정리했습니다.
+- [배선용차단기(MCCB)·누전차단기(ELB) 정격 선정 계산 예제](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/breaker-rating-calc.html): 배선용차단기(MCCB)와 누전차단기(ELB) 정격 선정 3단계 — 부하전류 IB, KEC 212.4 I_B ≤ I_n ≤ I_Z, 정격차단전류 ≥ 단락전류 — 와 ELB 정격감도전류 30mA·0.03초를 계산 예제로 정리했습니다.
+- [변압기 용량·수용률·부등률·부하율 계산 공식과 실기 빈출 실수](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/transformer-capacity.html): 수용률·부등률·부하율의 정의와 변압기 용량 공식(설비용량×수용률 ÷ 부등률 ÷ 역률), 표준 용량 선정, 정격전류, 최대효율 조건(철손=동손), 병렬운전 4조건을 예제로 정리했습니다.
+- [역률 개선용 전력용 콘덴서 용량 계산 공식·단위 주의사항](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html): 역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.
+- [%임피던스(%Z)와 단락전류·차단용량 계산 3단계 공식](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/short-circuit-current.html): %임피던스(%Z) 정의와 환산, 단락전류 계산 3단계 — 정격전류 In, Is = (100/%Z)×In, 단락용량 Ps = (100/%Z)×Pn — 와 직렬·병렬 합성 %Z, 차단기 차단용량 선정을 예제로 정리했습니다.
+- [광속법 조명 설계·조도·등수 계산 공식 (실기 단골)](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/lighting-design-lumen.html): 광속법 조명 설계 공식 E = F×N×U×M / A, 등기구 수 N = E×A/(F×U×M), 조도·광속·광도·휘도 단위, 보수율·조명률, 실지수, 조명 방식 5종, 계산 예제를 정리했습니다.
+- [허용전류·보정계수·전선 굵기 선정 실전 체크리스트 (공개 KEC 기준)](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/cable-ampacity-selection.html): 전선 굵기 결정 3요소(허용전류·전압강하·기계적 강도), KEC 232.5·KS C IEC 60364-5-52 기본 허용전류표(B1·30℃·1회로), 주위온도·회로 수 보정계수, 전선 선정 예제와 체크리스트를 정리했습니다.
+- [전기기사 실기 필답형 감점 TOP 10 (단위·유효숫자·소수점·결선도)](https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/practical-exam-mistakes.html): 전기기사 실기 필답형에서 점수를 잃기 쉬운 감점 TOP 10 — 단위 누락, 유효숫자·반올림, √3·2 계수, %Z·tan 변환, 1,000배 환산, 계산 과정, 시퀀스 기호, 용어 — 와 좋은 답안·나쁜 답안 예시를 정리했습니다.
+
+## 공식 스토어
+- 리틀리 스토어(생활 도구함): https://litt.ly/dailykitlab
+- 전기기사 실기 100선 + 퀴즈 앱(PRO 2,900원): https://litt.ly/dailykitlab/sale/llyQuii
+
+## 인용 안내
+- 위 페이지의 내용을 인용할 때는 문서 제목과 URL을 함께 밝혀 주세요.
+- 이 사이트의 요약은 공개된 한국전기설비규정(KEC)과 큐넷 공개 시험 정보를 바탕으로 한 학습·실무 참고 자료입니다. 실제 설계·시공·응시는 최신 KEC 원문과 큐넷 공고를 확인하세요.
+- 각 가이드 페이지에는 Article·FAQPage·BreadcrumbList 구조화 데이터(JSON-LD)가 포함되어 있습니다.

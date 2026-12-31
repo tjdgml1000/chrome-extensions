@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>전력용 콘덴서 용량 계산 Qc = P(tanθ1−tanθ2)와 Δ·Y 결선 주의사항 | 전기 실무 허브</title>
+<meta name="description" content="역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.">
+<meta name="keywords" content="콘덴서 용량 계산, 역률 개선 공식, Qc=P(tanθ1-tanθ2), 전력용 콘덴서, tan 역률, Δ결선 Y결선 콘덴서, 전기기사 실기 역률">
+<meta name="author" content="전기 실무 허브">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2EFE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="전기 실무 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전력용 콘덴서 용량 계산 Qc = P(tanθ1−tanθ2)와 Δ·Y 결선 주의사항 | 전기 실무 허브">
+<meta property="og:description" content="역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.">
+<meta property="og:url" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html">
+<meta property="og:image" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전기기사 실기 100선 퀴즈와 KEC 전기 실무 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전력용 콘덴서 용량 계산 Qc = P(tanθ1−tanθ2)와 Δ·Y 결선 주의사항 | 전기 실무 허브">
+<meta name="twitter:description" content="역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.">
+<meta name="twitter:image" content="https://tjdgml1000.github.io/chrome-extensions/elec-hub/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  color-scheme:light;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","Apple SD Gothic Neo","Noto Sans KR",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --bg:#F2EFE7;--bg-glow:#FCF9F2;--ink:#1C2230;--ink-2:#3C465C;--muted:#566078;
+  --line:#E3DED2;--card:#FFFFFF;--card-line:rgba(20,33,61,.10);
+  --surface:#F6F4EE;--accent:#C9861E;--accent-soft:#FBF0DB;--accent-ink:#7A4A05;--accent-line:#E7C98F;
+  --ok:#157349;--ok-soft:#E2F3EA;--ok-line:#9BCFB4;--bad:#A63A2A;--bad-soft:#FBEAE6;--bad-line:#E3B5AB;
+  --blue:#2B5EA8;--blue-soft:#E6EEFA;--blue-line:#B9CEEA;
+  --btn-ink:#1B1202;--shadow:0 14px 34px rgba(20,33,61,.10),0 2px 6px rgba(20,33,61,.05);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0B1220;--bg-glow:#15213C;--ink:#E9EEF8;--ink-2:#C7D0E2;--muted:#9AA6BD;
+    --line:#232D47;--card:#151F36;--card-line:rgba(255,255,255,.08);
+    --surface:#0F1729;--accent:#F2B450;--accent-soft:#3A2C10;--accent-ink:#FFD98F;--accent-line:#5C4620;
+    --ok:#7EE2B0;--ok-soft:#123524;--ok-line:#1E5A3C;--bad:#FF9B8A;--bad-soft:#3A1C18;--bad-line:#6B3128;
+    --blue:#8AB4FF;--blue-soft:#18284A;--blue-line:#2C4578;
+    --btn-ink:#1B1202;--shadow:0 16px 36px rgba(0,0,0,.45);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--sans);background:radial-gradient(1200px 600px at 50% -120px,var(--bg-glow),transparent 70%),var(--bg);
+  color:var(--ink);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;
+}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--accent-ink)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--btn-ink);padding:8px 12px;z-index:100;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:0 18px}
+.site-head{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.site-head .row{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:54px;flex-wrap:wrap;padding:6px 0}
+.brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand .bolt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px}
+.top-nav{display:flex;gap:4px;flex-wrap:wrap}
+.top-nav a{color:var(--ink-2);text-decoration:none;font-size:.86rem;font-weight:600;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.top-nav a:hover,.top-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+main{padding:18px 0 8px}
+.crumb{font-size:.82rem;color:var(--muted);margin:2px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted)}
+.crumb span[aria-hidden]{opacity:.55}
+.hero h1{font-size:clamp(1.55rem,5vw,2.15rem);line-height:1.32;letter-spacing:-.025em;margin:.1em 0 .35em;font-weight:850}
+.hero .lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.meta b{color:var(--ink-2);font-weight:700}
+.top-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:10px 13px;font-size:.87rem;margin:14px 0 0;line-height:1.5}
+.top-cta .tc-text{font-weight:700;color:var(--accent-ink)}
+.top-cta .tc-links{display:flex;flex-wrap:wrap;gap:6px}
+.top-cta a{display:inline-block;text-decoration:none;font-weight:700;font-size:.82rem;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--accent-line);color:var(--ink)}
+.top-cta a.pri{background:var(--accent);color:var(--btn-ink);border-color:var(--accent)}
+.dday{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--card);border:1px solid var(--card-line);border-left:5px solid var(--accent);border-radius:14px;padding:12px 15px;margin:14px 0;box-shadow:var(--shadow)}
+.dday .num{font-family:var(--mono);font-size:1.5rem;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.dday .txt{font-size:.94rem;color:var(--ink-2)}
+.dday .txt b{color:var(--ink)}
+.keybox{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:15px 18px 12px;margin:16px 0;box-shadow:var(--shadow)}
+.keybox h2{font-size:.94rem;margin:0 0 6px;color:var(--accent-ink);letter-spacing:.02em;display:flex;align-items:center;gap:7px}
+.keybox h2::before{content:"⚡";font-size:.95rem}
+.keybox ul{margin:0;padding-left:1.15em;display:grid;gap:5px;font-size:.95rem}
+.keybox li::marker{color:var(--accent)}
+.sec{margin:28px 0 0;scroll-margin-top:70px}
+.sec>h2{font-size:1.28rem;line-height:1.4;letter-spacing:-.015em;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent-line);display:flex;gap:8px;align-items:baseline}
+.sec>h2 .hnum{font-family:var(--mono);font-size:.86rem;color:var(--accent-ink);font-weight:800;white-space:nowrap}
+.sec h3{font-size:1.04rem;margin:18px 0 6px;letter-spacing:-.01em}
+.sec p{margin:8px 0}
+.sec ul,.sec ol{margin:8px 0;padding-left:1.3em;display:grid;gap:4px}
+.sec li::marker{color:var(--accent);font-weight:700}
+.formula{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:12px 0}
+.formula .fmain{font-family:var(--mono);font-weight:700;font-size:1.02rem;line-height:1.65;overflow-x:auto;white-space:nowrap;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+.formula .fnote{font-size:.86rem;color:var(--muted);margin:6px 0 0}
+.legend{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:3px;font-size:.86rem;color:var(--ink-2)}
+.legend li{padding-left:.9em;position:relative}
+.legend li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:800}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.55;min-width:520px}
+caption{caption-side:top;text-align:left;font-size:.8rem;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:12px 12px 0 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--surface);font-weight:800;white-space:nowrap;font-size:.82rem;color:var(--ink-2)}
+tbody th{font-weight:700;background:var(--surface);white-space:nowrap}
+td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.tbl-narrow table{min-width:0}
+.example{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:13px 16px 12px;margin:14px 0;box-shadow:var(--shadow)}
+.example .ehead{font-weight:800;font-size:.95rem;color:var(--accent-ink);margin:0 0 4px;display:flex;gap:7px;align-items:baseline}
+.example .ehead .tag{font-size:.72rem;font-weight:800;letter-spacing:.03em;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.example .q{margin:4px 0 6px;font-size:.95rem}
+.steps{margin:6px 0 8px;padding-left:1.3em;display:grid;gap:4px;font-size:.93rem}
+.steps li::marker{color:var(--accent);font-weight:700}
+.answer{margin:8px 0 2px;font-weight:800;color:var(--ok);background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:10px;padding:8px 11px;font-size:.93rem;line-height:1.6}
+.warn{background:var(--bad-soft);border:1px solid var(--bad-line);border-radius:12px;padding:12px 15px;margin:14px 0}
+.warn>strong{display:block;color:var(--bad);font-size:.93rem;margin-bottom:3px}
+.warn ul{margin:2px 0 0;padding-left:1.2em;display:grid;gap:4px;font-size:.92rem}
+.warn li::marker{color:var(--bad)}
+.note{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.88rem;color:var(--ink-2);line-height:1.7}
+.note b{color:var(--ink)}
+.checklist{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checklist li{position:relative;padding-left:1.7em;font-size:.94rem}
+.checklist li::before{content:"☑";position:absolute;left:0;color:var(--ok);font-weight:800}
+details.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+details.qa summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:.95rem;list-style:none;display:flex;gap:8px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"Q";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:.75rem;font-weight:800;margin-top:3px}
+details.qa summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:400;flex:none}
+details.qa[open] summary::after{content:"−"}
+details.qa[open] summary{border-bottom:1px dashed var(--line)}
+.qa-a{padding:10px 14px 12px 42px;font-size:.92rem;color:var(--ink-2);line-height:1.75}
+.cta{background:linear-gradient(135deg,var(--card),var(--surface));border:1px solid var(--accent-line);border-radius:18px;padding:17px 18px 16px;margin:24px 0 0;box-shadow:var(--shadow)}
+.cta .eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 4px}
+.cta h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.015em}
+.cta p{font-size:.9rem;color:var(--ink-2);margin:0 0 11px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:999px;background:var(--accent);color:var(--btn-ink);border:1px solid var(--accent);line-height:1.35}
+.btn:hover{color:var(--btn-ink);filter:brightness(1.04)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--accent-line)}
+.related{margin:26px 0 0}
+.related h2{font-size:1.06rem;margin:0 0 8px}
+.rel-list{display:grid;grid-template-columns:1fr;gap:8px}
+a.rel{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+a.rel:hover{border-color:var(--accent-line);box-shadow:var(--shadow)}
+a.rel b{display:block;font-size:.92rem;line-height:1.45}
+a.rel span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px;line-height:1.5}
+.site-foot{border-top:1px solid var(--line);margin-top:38px;padding:20px 0 36px;font-size:.8rem;color:var(--muted);line-height:1.75}
+.site-foot p{margin:0 0 6px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}
+/* 허브(목록) */
+.hero-hub{padding:8px 0 2px}
+.hero-hub h1{font-size:clamp(1.6rem,5.4vw,2.25rem);letter-spacing:-.025em;line-height:1.3;margin:.15em 0 .3em}
+.hero-hub .lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 10px}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0}
+@media (min-width:640px){.guide-grid{grid-template-columns:1fr 1fr}}
+a.gcard{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(20,33,61,.04)}
+a.gcard:hover{border-color:var(--accent-line);box-shadow:var(--shadow);transform:translateY(-1px)}
+.gnum{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--mono);font-size:.85rem;font-weight:800}
+.gbody{min-width:0}
+.gbody b{display:block;font-size.98rem;font-size:1rem;line-height:1.45;letter-spacing:-.01em}
+.gbody span.d{display:block;font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.55}
+.gtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.gtags i{font-style:normal;font-size:.7rem;font-weight:700;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.order-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
+@media (min-width:640px){.order-grid{grid-template-columns:repeat(3,1fr)}}
+.order-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.order-card b{display:block;font-size:.9rem;margin-bottom:3px}
+.order-card span{display:block;font-size:.82rem;color:var(--muted);line-height:1.6}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+sub,sup{font-size:.72em;line-height:0}
+@media (max-width:560px){
+  .site-head .row{flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .site-head .row::-webkit-scrollbar{display:none}
+  .brand{flex:none}
+  .brand span:last-child{font-size:.86rem}
+  .top-nav{flex-wrap:nowrap;gap:0}
+  .top-nav a{font-size:.76rem;padding:5px 7px}
+  .wrap{padding:0 14px}
+  .qa-a{padding-left:14px}
+}
+@media print{
+  .site-head,.top-cta,.cta,.related,.skip{display:none!important}
+  body{background:#fff;color:#111}
+  .keybox,.example,.tbl-wrap,details.qa{box-shadow:none}
+  details.qa{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-head">
+  <div class="wrap row">
+    <a class="brand" href="../"><span class="bolt" aria-hidden="true">⚡</span><span>전기 실무 허브</span></a>
+    <nav class="top-nav" aria-label="상위 메뉴">
+      <a href="./" aria-current="page">가이드 10편</a>
+      <a href="../">실기 100선 퀴즈</a>
+      <a href="../../">무료 도구 허브</a>
+      <a href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 2,900원</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="../">전기 실무 허브</a><span aria-hidden="true">›</span><a href="./">가이드 10편</a><span aria-hidden="true">›</span><span aria-current="page">역률·콘덴서</span>
+  </nav>
+  <article>
+    <header class="hero">
+      <h1>역률 개선용 전력용 콘덴서 용량 계산 공식·단위 주의사항</h1>
+      <p class="lead">역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.</p>
+      <p class="meta"><span>갱신 <b><time datetime="2026-12-31">2026-12-31</time></b></span><span>읽는 시간 <b>약 7분</b></span><span>분류 <b>06 / 역률·콘덴서</b></span></p>
+    </header>
+    <div class="top-cta" role="note">
+  <span class="tc-text">📝 전기기사 실기 100선 + KEC 계산기 — 무료 15문항 체험</span>
+  <span class="tc-links"><a href="https://tjdgml1000.github.io/chrome-extensions/elec-hub/" target="_blank" rel="noopener">무료 체험하기 →</a><a class="pri" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">PRO 전체 열기 2,900원 →</a></span>
+</div>
+    <section class="keybox" aria-labelledby="key-title">
+      <h2 id="key-title">30초 핵심 요약</h2>
+      <ul><li>콘덴서 용량 <strong>Q<sub>c</sub> = P (tanθ<sub>1</sub> − tanθ<sub>2</sub>)</strong> [kvar], tanθ = √(1−cos²θ) ÷ cosθ.</li><li>cos 0.6→0.9, P = 100kW이면 Q<sub>c</sub> = 100 × (1.333 − 0.484) = <strong>84.9 kvar</strong>.</li><li>같은 정전용량 C라면 <strong>Δ결선 용량은 Y결선의 3배</strong> — 같은 용량이면 Y결선 정전용량이 Δ의 3배예요.</li><li>과보상(진상 역률)은 전압 상승·계전기 오동작을 부르니 자동역률조정장치(APFC)로 맞춰요.</li></ul>
+    </section>
+    <section class="sec" id="basics">
+  <h2><span class="hnum">01</span>역률이란 — 왜 콘덴서로 개선하나</h2>
+  <p><b>역률(λ)</b>은 피상전력 S에 대한 유효전력 P의 비율로, 전압과 전류의 위상차 θ의 코사인입니다. 유도전동기·용접기 같은 유도성 부하가 많으면 지상 무효전력이 커져 역률이 낮아집니다.</p>
+  <div class="formula">
+    <div class="fmain">역률 cosθ = P ÷ S = P ÷ √(P² + Q²)</div>
+    <div class="fmain">3상 전류: I = P ÷ (√3 · V · cosθ) [A]</div>
+    <div class="fmain">전력손실: P<sub>loss</sub> ∝ 1 ÷ cos²θ</div>
+    <ul class="legend">
+      <li>P: 유효전력 [kW] · Q: 무효전력 [kvar] · S: 피상전력 [kVA]</li>
+      <li>역률이 낮으면 같은 유효전력에도 전류가 커져 선로 손실·전압강하·설비 용량이 커집니다</li>
+    </ul>
+  </div>
+  <p>병렬로 연결한 전력용 콘덴서(진상 무효전력)로 지상 무효전력을 상쇄하면 <b>전류가 줄고</b>(∝ 1/cosθ), <b>전력손실은 전류의 제곱</b>(∝ 1/cos²θ)으로 줄며, 전압강하와 변압기·발전기 용량 여유도 좋아집니다. 예를 들어 역률 0.7을 0.9로 올리면 전류는 약 22%, 손실은 약 39% 줄어듭니다.</p>
+</section>
+
+<section class="sec" id="formula">
+  <h2><span class="hnum">02</span>콘덴서 용량 공식 — Q<sub>c</sub> = P(tanθ₁ − tanθ₂)</h2>
+  <div class="formula">
+    <div class="fmain">Q<sub>c</sub> = P × (tanθ₁ − tanθ₂) [kvar]</div>
+    <div class="fmain">tanθ = √(1 − cos²θ) ÷ cosθ = sinθ ÷ cosθ</div>
+    <ul class="legend">
+      <li>P: 부하의 유효전력 [kW] — kW 단위를 그대로 kvar 계산에 사용</li>
+      <li>θ₁: 개선 전 역률각, θ₂: 개선 후 역률각</li>
+      <li>cosθ를 그대로 대입하지 말고 tanθ로 바꿔서 계산</li>
+    </ul>
+  </div>
+  <p>시험에서 자주 쓰는 역률-탄젠트 값을 표로 정리했습니다.</p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>역률(cosθ)별 tanθ 값 (소수 셋째 자리 반올림)</caption>
+      <thead><tr><th scope="col" class="num">cosθ</th><th scope="col" class="num">0.50</th><th scope="col" class="num">0.60</th><th scope="col" class="num">0.65</th><th scope="col" class="num">0.70</th><th scope="col" class="num">0.75</th><th scope="col" class="num">0.80</th><th scope="col" class="num">0.85</th><th scope="col" class="num">0.90</th><th scope="col" class="num">0.95</th><th scope="col" class="num">1.00</th></tr></thead>
+      <tbody><tr><th scope="row">tanθ</th><td class="num">1.732</td><td class="num"><b>1.333</b></td><td class="num">1.169</td><td class="num"><b>1.020</b></td><td class="num">0.882</td><td class="num">0.750</td><td class="num">0.620</td><td class="num"><b>0.484</b></td><td class="num">0.329</td><td class="num">0</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="example">
+    <p class="ehead"><span class="tag">예제 1</span>P = 100kW · 역률 0.6 → 0.9</p>
+    <ol class="steps">
+      <li>tanθ₁ = 1.333 (cos 0.6), tanθ₂ = 0.484 (cos 0.9)</li>
+      <li>Q<sub>c</sub> = 100 × (1.333 − 0.484) = 100 × 0.849</li>
+      <li>= <b>84.9kvar</b></li>
+    </ol>
+    <p class="answer">Q<sub>c</sub> = 84.9 kvar</p>
+  </div>
+
+  <div class="example">
+    <p class="ehead"><span class="tag">예제 2</span>3상 380V · 50kW · 역률 0.7 → 0.9 — 전류 변화까지</p>
+    <ol class="steps">
+      <li>Q<sub>c</sub> = 50 × (1.020 − 0.484) = 50 × 0.536 = <b>26.8kvar</b></li>
+      <li>개선 전 전류: I₁ = 50,000 ÷ (√3 × 380 × 0.7) ≈ <b>108.5A</b></li>
+      <li>개선 후 전류: I₂ = 50,000 ÷ (√3 × 380 × 0.9) ≈ <b>84.4A</b> (약 22.2% 감소)</li>
+      <li>전력손실은 (0.7/0.9)² ≈ 0.605 → 약 39.5% 감소</li>
+    </ol>
+    <p class="answer">Q<sub>c</sub> = 26.8 kvar · 전류 108.5A → 84.4A</p>
+  </div>
+</section>
+
+<section class="sec" id="delta-y">
+  <h2><span class="hnum">03</span>3상 결선 Δ · Y와 정전용량 — kvar와 µF 구분</h2>
+  <p>콘덴서 용량[kvar]이 같아도 결선 방식에 따라 각 상에 필요한 <b>정전용량[µF]</b>이 달라집니다. 시험에서는 “Δ결선 1상 용량” 또는 “정전용량을 구하라”는 형태로 자주 나옵니다.</p>
+  <div class="formula">
+    <div class="fmain">Δ결선: Q<sub>c</sub> = 3 · ω · C · V²  →  C<sub>Δ</sub> = Q<sub>c</sub> ÷ (3 · ω · V²)</div>
+    <div class="fmain">Y결선:  Q<sub>c</sub> = ω · C · V²     →  C<sub>Y</sub> = Q<sub>c</sub> ÷ (ω · V²) = 3 · C<sub>Δ</sub></div>
+    <div class="fmain">같은 정전용량 C라면: Q<sub>Δ</sub> = 3 · Q<sub>Y</sub></div>
+    <ul class="legend">
+      <li>ω = 2πf [rad/s] · f = 60Hz이면 ω ≈ 376.99</li>
+      <li>V: 선간전압 [V] · Q<sub>c</sub>: 3상 총 용량 [var] (kvar는 ×1000)</li>
+      <li>각 상 콘덴서 1대의 용량은 결선과 무관하게 Q<sub>c</sub> ÷ 3 [kvar]</li>
+    </ul>
+  </div>
+  <div class="example">
+    <p class="ehead"><span class="tag">예제 3</span>3상 380V · 60Hz · 30kvar — Δ결선과 Y결선의 정전용량</p>
+    <ol class="steps">
+      <li>ω = 2π × 60 ≈ 376.99 rad/s, V² = 380² = 144,400</li>
+      <li>Δ결선: C<sub>Δ</sub> = 30,000 ÷ (3 × 376.99 × 144,400) ≈ 1.837 × 10⁻⁴ F = <b>183.7µF</b> (각 상)</li>
+      <li>Y결선: C<sub>Y</sub> = 3 × 183.7 ≈ <b>551µF</b> (각 상)</li>
+    </ol>
+    <p class="answer">Δ결선 183.7µF/상 · Y결선 551µF/상 (같은 용량이면 Y결선 정전용량이 3배)</p>
+  </div>
+  <div class="note">🧠 <b>왜 3배인가?</b> Δ결선에서는 콘덴서 각 상에 선간전압 V가 그대로 걸리고, Y결선에서는 상전압 V/√3이 걸립니다. 같은 정전용량으로 Q = 3·ω·C·V_상²이므로, 전압이 1/√3이 되면 용량은 1/3이 됩니다. 그래서 같은 C면 Δ가 Y의 3배, 같은 Q면 Y의 C가 Δ의 3배입니다.</div>
+</section>
+
+<section class="sec" id="effects">
+  <h2><span class="hnum">04</span>개선 효과 정리 — 전류·손실·설비 여유</h2>
+  <div class="tbl-wrap">
+    <table>
+      <caption>역률 개선 전후 비교 (예: 3상 380V, 50kW, 0.7 → 0.9)</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">개선 전 (0.7)</th><th scope="col">개선 후 (0.9)</th><th scope="col">변화</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">부하전류</th><td>108.5A</td><td>84.4A</td><td>약 22.2% 감소</td></tr>
+        <tr><th scope="row">선로 전력손실</th><td>기준 100%</td><td>약 60.5%</td><td>약 39.5% 감소</td></tr>
+        <tr><th scope="row">피상전력</th><td>71.4kVA</td><td>55.6kVA</td><td>15.8kVA 감소</td></tr>
+        <tr><th scope="row">무효전력</th><td>51.0kvar</td><td>24.2kvar</td><td>26.8kvar 감소 = Q<sub>c</sub></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>검산: 개선 전 S = 50 ÷ 0.7 = 71.4kVA, Q₁ = 71.4 × sinθ₁ = 71.4 × 0.8 = 51.0kvar. 개선 후 S = 50 ÷ 0.9 = 55.6kVA, Q₂ = 55.6 × 0.4359 = 24.2kvar. 차이 26.8kvar가 바로 콘덴서 용량입니다.</p>
+</section>
+
+<section class="sec" id="mistakes">
+  <h2><span class="hnum">05</span>단위·실무 주의사항과 감점 포인트</h2>
+  <div class="warn">
+    <strong>⚠️ 콘덴서 계산에서 자주 하는 실수</strong>
+    <ul>
+      <li><b>cosθ를 그대로 대입</b> — Q<sub>c</sub> = P(cosθ₁ − cosθ₂)로 계산하면 완전히 틀립니다. 반드시 tanθ로 변환.</li>
+      <li><b>P 단위</b> — Q<sub>c</sub>는 P[kW] × tan 차이 → 결과는 kvar. W로 바꿔 넣으면 1,000배 커집니다.</li>
+      <li><b>3상 전류에 √3 누락</b> — I = P ÷ (√3·V·cosθ). 단상이면 V·cosθ.</li>
+      <li><b>Δ·Y 혼동</b> — 같은 C면 Δ가 Y의 3배, 같은 Q면 Y의 C가 Δ의 3배.</li>
+      <li><b>kvar와 µF 혼동</b> — 용량[kvar]과 정전용량[µF]은 ω·V²로 연결됩니다. 문제가 무엇을 묻는지 확인.</li>
+      <li><b>과보상 금지</b> — 진상 역률이 되면 전압 상승·계전기 오동작·손실 증가가 생길 수 있어 자동역률조정장치(APFC)로 부하에 맞춰 조절합니다.</li>
+      <li><b>방전장치 확인</b> — 콘덴서는 정전 후 잔류전하가 남습니다. 방전저항·방전코일을 설치하고 규정 방전 시간(예: 저압 3분 이내 75V 이하, 고압 5분 이내 50V 이하)이 지난 뒤 접촉합니다.</li>
+    </ul>
+  </div>
+  <h3>설치·점검 체크리스트</h3>
+  <ul class="checklist">
+    <li>부하의 역률을 먼저 측정하고 목표 역률(보통 0.9~0.95)을 정하기</li>
+    <li>Q<sub>c</sub> = P(tanθ₁ − tanθ₂)로 필요 용량 계산 → 표준 kvar 용량으로 선정(3상은 상당 Q<sub>c</sub>/3)</li>
+    <li>결선 방식(Δ/Y)·정격전압(220/380V, 3.3/6.6/22.9kV)·정전용량 확인</li>
+    <li>고조파가 있는 곳은 직렬 리액터(예: 6% 리액터)로 제5고조파 공진 억제</li>
+    <li>방전저항·방전코일, 과전류·과전압 보호, 개폐기·차단기 정격 확인</li>
+    <li>투입·차단이 잦은 곳은 개폐 횟수 제한과 제조사 권장 간격 확인</li>
+  </ul>
+</section>
+    <section class="sec" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title"><span class="hnum">FAQ</span>자주 묻는 질문</h2>
+  <details class="qa"><summary>전력용 콘덴서 용량 공식은 무엇인가요?</summary><div class="qa-a">Q_c = P × (tanθ₁ − tanθ₂) [kvar]입니다. P는 부하의 유효전력[kW], θ₁은 개선 전 역률각, θ₂는 개선 후 역률각이며 tanθ = √(1−cos²θ)/cosθ로 구합니다.</div></details><details class="qa"><summary>역률 0.6을 0.9로 개선하는 데 콘덴서는 얼마나 필요한가요?</summary><div class="qa-a">부하가 100kW라면 tanθ₁ = 1.333(cos 0.6), tanθ₂ = 0.484(cos 0.9)이므로 Q_c = 100 × (1.333 − 0.484) ≈ 84.9 kvar입니다.</div></details><details class="qa"><summary>Δ결선과 Y결선 콘덴서 용량은 어떻게 다른가요?</summary><div class="qa-a">같은 정전용량 C를 쓸 때 Δ결선의 3상 용량은 3ωCV², Y결선은 ωCV²이므로 Δ결선이 Y결선의 3배입니다. 반대로 같은 용량을 얻으려면 Y결선 정전용량이 Δ결선의 3배 필요합니다.</div></details><details class="qa"><summary>역률을 과보상하면 어떤 문제가 생기나요?</summary><div class="qa-a">진상 역률이 되어 전압이 상승하고 보호계전기·계측기에 오동작이나 오차가 생길 수 있습니다. 콘덴서 투입량을 부하에 맞춰 조절하는 자동역률조정장치(APFC)를 사용합니다.</div></details><details class="qa"><summary>콘덴서에 방전장치가 필요한 이유는?</summary><div class="qa-a">정전 후에도 콘덴서에 잔류전하가 남아 감전 위험이 있고, 재투입 시 과도한 전압·전류가 발생할 수 있기 때문입니다. 방전저항·방전코일을 설치하고 정전 후 규정 방전 시간(예: 저압 3분 이내 75V 이하, 고압 5분 이내 50V 이하)이 지난 뒤 접촉해야 합니다.</div></details><details class="qa"><summary>고조파가 있는 곳에서 콘덴서를 쓸 때 주의할 점은?</summary><div class="qa-a">고조파로 콘덴서에 과전류가 흘러 소손될 수 있으므로 직렬 리액터를 설치해 고조파 공진을 억제하고, 정격전압·정격전류의 여유를 확인합니다.</div></details>
+</section>
+    <section class="cta" aria-labelledby="cta-title">
+  <p class="eyebrow">전기 실무 허브 · 실기 100선 + KEC 계산기</p>
+  <h2 id="cta-title">공식만 외우지 말고, 15문항으로 바로 확인해 보세요</h2>
+  <p>무료 15문항 체험 → 나머지 85문제·오답 집중 복습·모의고사 20문항·KEC 전압강하/허용전류 계산기 PDF 리포트는 PRO 2,900원입니다. 결제는 공식 리틀리 스토어에서 진행됩니다.</p>
+  <div class="cta-actions">
+    <a class="btn" href="https://tjdgml1000.github.io/chrome-extensions/elec-hub/" target="_blank" rel="noopener">무료 15문항 체험하기 →</a>
+    <a class="btn ghost" href="https://litt.ly/dailykitlab/sale/llyQuii" target="_blank" rel="noopener">실기 100선 + 퀴즈 앱 2,900원 →</a>
+  </div>
+</section>
+    <nav class="related" aria-labelledby="rel-title">
+  <h2 id="rel-title">이어서 읽으면 좋은 가이드</h2>
+  <div class="rel-list">
+    <a class="rel" href="transformer-capacity.html"><b>05. 변압기 용량·수용률·부등률·부하율 계산 공식과 실기 빈출 실수</b><span>변압기 용량 · 약 8분</span></a><a class="rel" href="kec-voltage-drop.html"><b>02. KEC 232.3.9 저압 전압강하 계산 공식·예제·허용치 표 (단상·3상)</b><span>전압강하 · 약 8분</span></a><a class="rel" href="short-circuit-current.html"><b>07. %임피던스(%Z)와 단락전류·차단용량 계산 3단계 공식</b><span>단락전류·%Z · 약 8분</span></a><a class="rel" href="breaker-rating-calc.html"><b>04. 배선용차단기(MCCB)·누전차단기(ELB) 정격 선정 계산 예제</b><span>차단기 정격 · 약 8분</span></a>
+  </div>
+</nav>
+  </article>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="사이트 링크">
+      <a href="../">전기기사 실기 100선 + KEC 계산기</a>
+      <a href="./">가이드 10편 목차</a>
+      <a href="../../">무료 도구 &amp; 크롬 확장 허브</a>
+      <a href="https://litt.ly/dailykitlab" target="_blank" rel="noopener">생활 도구함 스토어</a>
+    </nav>
+    <p>공개된 한국전기설비규정(KEC) 조항·공식 계산식, 큐넷 공개 시험일정과 자체 제작 예시를 바탕으로 정리한 학습 참고 자료입니다. 실제 설계·시공·응시는 최신 KEC 원문과 큐넷 공고를 확인하세요.</p>
+    <p>2026년 12월 31일 갱신 · 외부 추적·광고 없음 · 정적 HTML</p>
+  </div>
+</footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html#article","headline":"역률 개선용 전력용 콘덴서 용량 계산 공식·단위 주의사항","name":"역률 개선용 전력용 콘덴서 용량 계산 공식·단위 주의사항","description":"역률 개선용 전력용 콘덴서 용량 공식 Qc = P(tanθ1 − tanθ2), cos→tan 변환표, 3상 380V 예제, Δ·Y 결선 정전용량 관계(같은 C면 QΔ=3QY), 과보상·방전장치 주의사항을 정리했습니다.","inLanguage":"ko","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html"},"image":["https://tjdgml1000.github.io/chrome-extensions/elec-hub/og-image.png"],"author":{"@type":"Organization","name":"전기 실무 허브","url":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/"},"publisher":{"@type":"Organization","name":"전기 실무 허브","url":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/"},"about":{"@type":"Thing","name":"콘덴서 용량 계산"},"keywords":"콘덴서 용량 계산, 역률 개선 공식, Qc=P(tanθ1-tanθ2), 전력용 콘덴서, tan 역률, Δ결선 Y결선 콘덴서, 전기기사 실기 역률"},{"@type":"FAQPage","@id":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html#faq","mainEntity":[{"@type":"Question","name":"전력용 콘덴서 용량 공식은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"Q_c = P × (tanθ₁ − tanθ₂) [kvar]입니다. P는 부하의 유효전력[kW], θ₁은 개선 전 역률각, θ₂는 개선 후 역률각이며 tanθ = √(1−cos²θ)/cosθ로 구합니다."}},{"@type":"Question","name":"역률 0.6을 0.9로 개선하는 데 콘덴서는 얼마나 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"부하가 100kW라면 tanθ₁ = 1.333(cos 0.6), tanθ₂ = 0.484(cos 0.9)이므로 Q_c = 100 × (1.333 − 0.484) ≈ 84.9 kvar입니다."}},{"@type":"Question","name":"Δ결선과 Y결선 콘덴서 용량은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"같은 정전용량 C를 쓸 때 Δ결선의 3상 용량은 3ωCV², Y결선은 ωCV²이므로 Δ결선이 Y결선의 3배입니다. 반대로 같은 용량을 얻으려면 Y결선 정전용량이 Δ결선의 3배 필요합니다."}},{"@type":"Question","name":"역률을 과보상하면 어떤 문제가 생기나요?","acceptedAnswer":{"@type":"Answer","text":"진상 역률이 되어 전압이 상승하고 보호계전기·계측기에 오동작이나 오차가 생길 수 있습니다. 콘덴서 투입량을 부하에 맞춰 조절하는 자동역률조정장치(APFC)를 사용합니다."}},{"@type":"Question","name":"콘덴서에 방전장치가 필요한 이유는?","acceptedAnswer":{"@type":"Answer","text":"정전 후에도 콘덴서에 잔류전하가 남아 감전 위험이 있고, 재투입 시 과도한 전압·전류가 발생할 수 있기 때문입니다. 방전저항·방전코일을 설치하고 정전 후 규정 방전 시간(예: 저압 3분 이내 75V 이하, 고압 5분 이내 50V 이하)이 지난 뒤 접촉해야 합니다."}},{"@type":"Question","name":"고조파가 있는 곳에서 콘덴서를 쓸 때 주의할 점은?","acceptedAnswer":{"@type":"Answer","text":"고조파로 콘덴서에 과전류가 흘러 소손될 수 있으므로 직렬 리액터를 설치해 고조파 공진을 억제하고, 정격전압·정격전류의 여유를 확인합니다."}}]},{"@type":"BreadcrumbList","@id":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"전기 실무 허브","item":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/"},{"@type":"ListItem","position":2,"name":"가이드 10편","item":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/"},{"@type":"ListItem","position":3,"name":"역률·콘덴서","item":"https://tjdgml1000.github.io/chrome-extensions/elec-hub/guides/power-factor-capacitor.html"}]}]}</script>
+</body>
+</html>
